@@ -627,8 +627,8 @@ $("spin").onclick=async()=>{
   if(busy)return;busy=true;const rid=RUNID;
   if(!(G.first&&!G.spun)){if((G.gold||0)<SPIN){busy=false;return}G.gold-=SPIN;META.gold=G.gold;metaSave()}
   G.spun=true;$("spin").disabled=true;$("next").disabled=true;$("res").style.display="none";pend=null;document.querySelectorAll(".reel canvas").forEach(c=>{c._s=0;c._l=0});
-  const cvs=[...document.querySelectorAll(".reel canvas")],rr=rollRar(),ps=POOL[rr][rnd(POOL[rr].length)],fin=mkFin(rr,ps),stop=[900,1400,1900],t0=Date.now();
-  await new Promise(done=>{const iv=setInterval(()=>{const e=Date.now()-t0;cvs.forEach((c,i)=>{if(e<stop[i]){drawGl(c,rnd(PETS.length));if(e-c._l>85){c._l=e;tick()}}else{drawGl(c,fin[i]);if(!c._s){c._s=1;stopSnd()}}});if(e>stop[2]+60){clearInterval(iv);done()}},90)});
+  const cvs=[...document.querySelectorAll(".reel canvas")],rr=rollRar(),ps=POOL[rr][rnd(POOL[rr].length)],fin=mkFin(rr,ps),stop=[360,560,760],t0=Date.now();
+  await new Promise(done=>{const iv=setInterval(()=>{const e=Date.now()-t0;cvs.forEach((c,i)=>{if(e<stop[i]){drawGl(c,rnd(PETS.length));if(e-c._l>50){c._l=e;tick()}}else{drawGl(c,fin[i]);if(!c._s){c._s=1;stopSnd()}}});if(e>stop[2]+40){clearInterval(iv);done()}},45)});
   
   
   if(rid!==RUNID){busy=false;return}pend=mkPet(ps);if(rr>=2)await reveal(rr,ps);else if(rr===1)sfxGood();showRes();busy=false;
@@ -640,7 +640,7 @@ function showRes(){
   '<p class="sub" style="text-align:left;margin:8px 0">스킬: '+PETS[g.sym].sk.map(s=>s.n).join(" · ")+'</p><p class="sub" style="text-align:left;margin:8px 0">'+(cur?"현재 동료: "+cur.name+" (지혜 "+cur.st.ins+" 인내 "+cur.st.foc+" 체력 "+cur.st.men+" 행운 "+cur.st.luk+")":"아직 동료 펫이 없어요")+'</p><div class="row"><button class="pri" id="eq">동료로 맞이하기</button><button id="kp">'+(cur?"그대로 두기":"보내주기")+'</button></div>';
   drawGl($("rc"),g.sym);
   const fin=eq=>{if(eq)G.gl=g;pend=null;$("res").innerHTML="<h2>"+(eq?"✅ "+g.name+" 합류!":"👌 "+(cur?cur.name+" 유지":"보냈어요"))+"</h2>"+(G.gl?statHtml(G.gl):"");$("next").disabled=!G.gl;$("slSub").textContent=G.first?"펫을 동료로 맞이하면 시작할 수 있어요":"SPIN 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";$("spin").disabled=(G.gold||0)<SPIN};
-  $("eq").onclick=()=>fin(true);$("kp").onclick=()=>fin(false);
+  $("eq").onclick=()=>fin(true);$("kp").onclick=()=>{fin(false);if(cur&&(G.gold||0)>=SPIN)$("spin").click()};
 }
 $("next").onclick=()=>startStage();
 
