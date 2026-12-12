@@ -684,7 +684,7 @@ async function use(i,wp,wk){
   if(busy2||(!wp&&cd[i]>0))return;busy2=true;btns();const s=wp?{n:wp.n,p:wp.p,cd:wp.cd,fx:wp.fx}:sk(i),e=eff();
   let dmg=pw(s),crit=false;if(wp)dmg=Math.round(dmg*(1+.25*cardN("wpn")));if(isBoss(G.stage))dmg=Math.round(dmg*(1+.2*cardN("boss")));if(G.atkB>0)dmg=Math.round(dmg*1.5);if(abFlat("opener")&&G.turn===0)dmg=Math.round(dmg*(1+abFlat("opener")/100));if(abFlat("rage")&&G.hp<G.max*.4)dmg=Math.round(dmg*(1+abFlat("rage")/100));
   if(dmg>0){crit=Math.random()<Math.min(.9,e.luk*.08+.1*cardN("crit")+(G.critB?.3:0))||(s.crit&&Math.random()<.5);if(crit)dmg=Math.round(dmg*(1.6+.3*cardN("cdmg")))}
-  FX={k:s.fx,f:0,dmg,self:s.fx==="wave"||s.fx==="shield"};
+  FX={k:s.fx,f:0,dmg,crit,self:s.fx==="wave"||s.fx==="shield"};
   logIt(wp?wp.e+" ‘"+s.n+"’ 공격!":G.gl.name+"의 ‘"+s.n+"’ 발사!");sfxLaunch(s.fx);
   await wait(40);
   if(dmg>0){sfxHit(crit);if(cardN("leech"))G.hp=Math.min(G.max,G.hp+Math.max(1,Math.round(dmg*.1*cardN("leech"))));mon.hp=Math.max(0,mon.hp-dmg);shake=10;popups.push({t:"-"+dmg+(crit?"!":""),x:104,y:30,f:0,c:crit?"#ffd34d":"#fff"});logIt((wp?wp.e+" ":G.gl.name+"의 ")+"‘"+s.n+"’! "+dmg+" 피해"+(crit?" (치명타!)":""))}
@@ -736,24 +736,158 @@ function petPos(){
   return[x,y]
 }
 function fxDraw(c){
-  if(!FX)return;const f=FX.f,F=FXD[FX.k];
-  if(F.t==="proj")for(let i=0;i<5;i++){const q=(f-12-i*3)/24;if(q<=0||q>=1)continue;R(c,62+q*46,54+Math.sin(q*6.28+i)*5,F.s,F.s,F.c[i%F.c.length])}
-  if(F.t==="beam"&&f>=14&&f<=46){const L=Math.min(1,(f-14)/8)*50,h=3+Math.abs(Math.sin(f))*3;R(c,62,52-h/2,L,h,F.c[0]);R(c,62,52-h/4,L,h/2,F.c[1])}
-  if(F.t==="claw"&&f>=34&&f<=50)for(let k=0;k<3;k++)for(let i=0;i<12;i++)R(c,98+k*7+i,32+i*1.6,2,2,F.c[0]);
-  if(F.t==="quake"&&f>=34&&f<=52){if(f===34)shake=14;for(let i=0;i<6;i++)R(c,86+i*9,64-Math.sin((f-34)/18*3.14)*(6+i%3*3),3,3,F.c[i%2]);R(c,80,64,70,1,"#3a2a1f")}
-  if(F.t==="ring"&&f>=14&&f<=44){const r=(f-14)*1.6;c.strokeStyle=F.c[0];c.lineWidth=2;c.strokeRect(60-r*.2,52-r*.4,r+10,r*.8+4)}
-  if(F.t==="wave"&&f>=12&&f<=46)for(let i=0;i<6;i++){const q=((f-12)/34+i/6)%1;R(c,24+i*3,66-q*30,2,2,F.c[i%2])}
-  if(F.t==="shield"&&f>=12){c.fillStyle="rgba(111,184,255,.3)";c.fillRect(18,34,36,32);c.strokeStyle=F.c[0];c.lineWidth=2;c.strokeRect(18,34,36,32)}
-  if(F.t==="bolt"&&f>=30&&f<=44){if(f<36){c.fillStyle="rgba(255,255,200,.35)";c.fillRect(0,0,160,90)}for(let y=0;y<56;y+=4)R(c,112+((y/4)%2?4:-4),y,3,4,"#fff3a0")}
-  if(F.t==="meteor"&&f>=18&&f<=44){const q=(f-18)/22,x=60+q*52,y=-10+q*58;R(c,x-8,y-8,5,5,"#ff7a1a");R(c,x-4,y-4,5,5,"#ffb347");R(c,x,y,8,8,"#ffb347");R(c,x+2,y+2,4,4,"#fff3a0")}
-  if(F.t==="slash"&&f>=30&&f<=50){const n=Math.min(26,Math.floor((f-30)*2.6));for(let i=0;i<n;i++)R(c,90+i*1.7,20+i*1.7,4,4,F.c[i%2])}
-  if(f>=40&&f<=52&&!FX.self&&FX.dmg>0){const q=(f-40)/12*10;R(c,112-q,48,q*2,2,"#fff");R(c,112,48-q,2,q*2,"#fff")}
+  if(!FX)return;const f=FX.f,F=FXD[FX.k],c0=F.c[0],c1=F.c[1]||"#fff";
+  // 1. 시전 차지 오라 (공격 전 기 모으기)
+  if(f<15&&!FX.self){
+    const pp=petPos(),cx=pp[0]+10,cy=pp[1]-8,rad=16-f;
+    c.fillStyle=c0;c.globalAlpha=.28;c.fillRect(cx-rad/2-2,cy-rad/2-2,rad+4,rad+4);c.globalAlpha=1;
+    for(let i=0;i<6;i++){
+      const a=i*1.047+f*.22,px=cx+Math.cos(a)*rad,py=cy+Math.sin(a)*rad;
+      R(c,px,py,2,2,i%2?c1:c0);
+    }
+    R(c,cx-2,cy-2,4,4,"#fff");
+  }
+  // 2. 대시 잔상 & 충격파
+  if(F.t==="dash"&&f>=12&&f<=48){
+    const q=f<40?(f-12)/28:1-(f-40)/12;
+    for(let g=1;g<=3;g++){
+      const gx=48+48*Math.max(0,q-g*.12);
+      c.globalAlpha=.28/g;R(c,gx,50,14,14,c0);
+    }
+    c.globalAlpha=1;
+    for(let i=0;i<4;i++)R(c,30+i*14+((f*3)%10),52+i*3,10,1,c1);
+    if(f>=34&&f<=46){const r=(f-34)*2.2;c.strokeStyle=c0;c.lineWidth=2;c.strokeRect(114-r/2,48-r/2,r,r)}
+  }
+  // 3. 투사체 (거대 에너지탄 + 불꽃 꼬리 + 폭발)
+  if(F.t==="proj"){
+    if(f>=12&&f<=38){
+      const q=(f-12)/26,x=60+q*54,y=50-Math.sin(q*3.14)*8;
+      for(let i=1;i<=6;i++){
+        const tx=x-i*4.5,ty=y+Math.sin(q*9+i)*3,sz=Math.max(2,7-i);
+        R(c,tx,ty,sz,sz,i%2?c1:c0);
+      }
+      R(c,x-3,y-3,10,10,c0);R(c,x-1,y-1,6,6,c1);R(c,x+1,y+1,3,3,"#fff");
+    }
+    if(f>=36&&f<=54){
+      const r=(f-36)*1.8;
+      c.fillStyle=c0;c.globalAlpha=.45*(1-(f-36)/18);c.fillRect(114-r/2,48-r/2,r,r);c.globalAlpha=1;
+      for(let i=0;i<8;i++){const a=i*.785+f*.1;R(c,114+Math.cos(a)*r*.6,48+Math.sin(a)*r*.6,3,3,i%2?c1:"#fff")}
+    }
+  }
+  // 4. 빔 (다층 메가 레이저 + 펄스 링)
+  if(F.t==="beam"&&f>=13&&f<=48){
+    const L=Math.min(1,(f-13)/6)*56,h=8+Math.abs(Math.sin(f*.8))*5;
+    R(c,58,50-h/2-2,10,h+4,c0);R(c,60,50-h/2,6,h,"#fff");
+    c.globalAlpha=.35;R(c,62,50-h/2-2,L,h+4,c0);c.globalAlpha=1;
+    R(c,62,50-h/2,L,h,c0);
+    R(c,62,50-h/4,L,h/2,c1);
+    R(c,62,49,L,2,"#fff");
+    for(let i=0;i<3;i++){const rx=66+((f*5+i*18)%Math.max(10,L));R(c,rx,50-h/2-2,2,h+4,"#fff")}
+    if(f>=20){for(let i=0;i<5;i++){const a=f*.4+i*1.25;R(c,114+Math.cos(a)*10,50+Math.sin(a)*10,3,3,i%2?c1:"#fff")}}
+  }
+  // 5. 할퀴기 (거대 3중 발톱 참격 + 파편)
+  if(F.t==="claw"&&f>=30&&f<=52){
+    const p=Math.min(1,(f-30)/8);
+    for(let k=0;k<3;k++){
+      const len=Math.floor(24*p);
+      for(let i=0;i<len;i++){
+        const x=94+k*8+i*1.2,y=24+i*1.5;
+        R(c,x-1,y-1,4,4,c0);
+        R(c,x,y,2,2,"#fff");
+      }
+    }
+    if(f>=36)for(let i=0;i<8;i++){const q=f-36;R(c,114+(i-4)*q*.6,48+Math.sin(i*2)*q*.7,2,2,i%2?c1:c0)}
+  }
+  // 6. 지진 (대지 융기 바위 기둥 + 충격파)
+  if(F.t==="quake"&&f>=30&&f<=54){
+    if(f===30)shake=18;
+    const p=Math.sin(Math.min(1,(f-30)/20)*3.14);
+    for(let i=0;i<7;i++){
+      const h=Math.round((10+((i*7)%14))*p),bx=82+i*11;
+      R(c,bx,66-h,7,h,"#5a4232");R(c,bx+1,66-h,3,h-2,c0);R(c,bx+1,66-h,5,2,c1);
+    }
+    R(c,76,65,80,3,"#2a1a12");
+    for(let i=0;i<6;i++)R(c,84+i*12,62-p*(14+(i%3)*6),3,3,i%2?c1:c0);
+  }
+  // 7. 파동/포효 (다중 충격파 링 + 에너지 파편)
+  if(F.t==="ring"&&f>=14&&f<=48){
+    for(let k=0;k<3;k++){
+      const age=f-14-k*5;if(age<0)continue;
+      const r=age*2.2;
+      c.strokeStyle=k%2?c1:c0;c.lineWidth=k===0?3:2;
+      c.strokeRect(64-r*.15,50-r*.45,r+14,r*.9+6);
+    }
+    for(let i=0;i<8;i++){const r=(f-14)*1.9,a=i*.785+f*.15;R(c,88+Math.cos(a)*r*.5,48+Math.sin(a)*r*.35,2,2,c1)}
+  }
+  // 8. 치유 (신성한 빛기둥 + 상승 룬)
+  if(F.t==="wave"&&f>=10&&f<=48){
+    c.fillStyle=c0;c.globalAlpha=.25;c.fillRect(20,10,36,56);c.globalAlpha=1;
+    for(let i=0;i<10;i++){const q=((f-10)/30+i/10)%1;R(c,20+i*3.4,66-q*46,2,3,i%2?"#fff":c0)}
+  }
+  // 9. 방벽 (육각 에너지 돔 + 회전 방패 결정)
+  if(F.t==="shield"&&f>=10){
+    c.fillStyle="rgba(111,184,255,.32)";c.fillRect(16,30,40,36);
+    c.strokeStyle=c0;c.lineWidth=2;c.strokeRect(16,30,40,36);
+    c.strokeStyle="#fff";c.lineWidth=1;c.strokeRect(18,32,36,32);
+    for(let i=0;i<4;i++){const a=f*.18+i*1.57;R(c,35+Math.cos(a)*20,48+Math.sin(a)*16,3,3,"#fff")}
+  }
+  // 10. 번개 (폭풍 섬광 + 굵은 갈래 번개 + 지면 감전)
+  if(F.t==="bolt"&&f>=26&&f<=48){
+    if(f<32){c.fillStyle="rgba(255,255,220,.45)";c.fillRect(0,0,160,90)}
+    for(let y=0;y<62;y+=4){
+      const x=114+Math.sin(y*.4+f)*6;
+      R(c,x-3,y,9,4,c0);R(c,x-1,y,5,4,"#fff");
+      if(y>20&&y%12===0)R(c,x+(y%24?8:-12),y+2,6,2,c1);
+    }
+    if(f>=30){for(let i=0;i<8;i++)R(c,98+i*4+rnd(3),60-rnd(8),2,2,i%2?"#fff":c0)}
+  }
+  // 11. 메테오 (거대 불타는 운석 + 대폭발)
+  if(F.t==="meteor"){
+    if(f>=14&&f<=40){
+      const q=(f-14)/26,x=48+q*66,y=-12+q*64;
+      for(let i=1;i<=5;i++)R(c,x-i*5,y-i*5,10-i,10-i,i%2?"#ff4500":"#ff9900");
+      R(c,x-4,y-4,14,14,"#ff3b1f");R(c,x-1,y-1,10,10,"#ffb347");R(c,x+2,y+2,5,5,"#fff3a0");
+    }
+    if(f>=38&&f<=54){
+      if(f===38)shake=18;
+      const r=(f-38)*2.4;
+      c.fillStyle="#ff5a1f";c.globalAlpha=.55*(1-(f-38)/16);c.fillRect(114-r/2,52-r/2,r,r);c.globalAlpha=1;
+      for(let i=0;i<10;i++){const a=i*.628;R(c,114+Math.cos(a)*r*.65,52+Math.sin(a)*r*.65,3,3,i%2?"#fff3a0":"#ff5a1f")}
+    }
+  }
+  // 12. 참격 (X자 2연속 대검 참격 + 섬광)
+  if(F.t==="slash"&&f>=26&&f<=52){
+    const n1=Math.min(28,Math.floor((f-26)*3.2));
+    for(let i=0;i<n1;i++){
+      R(c,88+i*1.8,18+i*1.8,5,5,c0);
+      R(c,89+i*1.8,19+i*1.8,2,2,"#fff");
+    }
+    if(f>=33){
+      const n2=Math.min(28,Math.floor((f-33)*3.2));
+      for(let i=0;i<n2;i++){
+        R(c,138-i*1.8,18+i*1.8,5,5,c1);
+        R(c,139-i*1.8,19+i*1.8,2,2,"#fff");
+      }
+    }
+  }
+  // 13. 타격 임팩트 (대형 스타버스트 + 크리티컬 황금 링)
+  if(f>=38&&f<=54&&!FX.self&&FX.dmg>0){
+    const age=f-38,q=age/16*16;
+    R(c,114-q,47,q*2,3,FX.crit?"#ffd34d":"#fff");
+    R(c,113,48-q,3,q*2,FX.crit?"#ffd34d":"#fff");
+    for(let i=0;i<8;i++){
+      const a=i*.785+.3,d=4+age*1.4;
+      R(c,114+Math.cos(a)*d,48+Math.sin(a)*d,2,2,i%2?c0:"#fff");
+    }
+    if(FX.crit){c.strokeStyle="#ffd34d";c.lineWidth=2;c.strokeRect(114-q*.9,48-q*.9,q*1.8,q*1.8)}
+  }
 }
 function draw(){
   if(!$("sBattle").classList.contains("on"))return;requestAnimationFrame(draw);t++;
   const c=$("cB").getContext("2d");c.setTransform(1,0,0,1,0,0);
   if(shake>0){c.translate(rnd(3)-1,rnd(3)-1);shake--}
   nature(c,t);
+  if(FX&&!FX.self&&FX.f>=6&&FX.f<=50){c.fillStyle="rgba(8,6,24,.42)";c.fillRect(0,0,160,90)}
   const hurt=hurtT>0&&(t>>1)%2;if(hurtT>0)hurtT--;
   if(dead)drawDead(c);else spr(c,STU,Object.assign({},ST,{B:hurt?"#ff5555":ST.B}),22,40+Math.floor(Math.sin(t/20))-hopY(0),2);
   const pp=petPos();drawPet(c,G.gl.sym,pp[0],pp[1]+(FX?0:Math.floor(Math.sin(t/12)))-hopY(.8),2);
