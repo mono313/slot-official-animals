@@ -71,6 +71,8 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 .lg,.lg2{text-shadow:none;filter:drop-shadow(3px 3px 0 #1d4a3a) drop-shadow(6px 6px 0 #0f2a22)}
 .intro-t p,.blink{text-shadow:none;filter:drop-shadow(2px 2px 0 #0f2a22)}
 .blink{bottom:6%}
+.ihint{display:none;width:max-content;max-width:88vw;margin:14px auto 0;padding:5px 12px;color:#eafff0;font-size:13px;line-height:1.3;background:rgba(7,26,20,.74);border:2px solid #6fc07e;box-shadow:2px 2px 0 #0a2018;animation:ihp 1.6s steps(2) infinite}
+@keyframes ihp{50%{opacity:.7}}
 .istart{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;font-size:22px;padding:12px 30px;white-space:nowrap;animation:pulse 1.4s steps(2) infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.06)}}
 #iIcon{width:27px;height:33px;border:0;background:transparent;image-rendering:pixelated}
@@ -532,7 +534,7 @@ body.forest #itemBtn{background:#ffd34d;color:#2b2118;border-color:#111;--hi:#ff
     <div class="ldPct" id="ldPct">0%</div>
   </div></div>
 </div>
-<div class="scr on" id="sIntro"><canvas id="cI"></canvas><div class="intro-t"><div class="tname"><canvas class="tgrass" id="tGrass" aria-hidden="true"></canvas><div class="lg">Slot</div><div class="lg2">Animals</div><canvas class="tfire" id="tFire" aria-hidden="true"></canvas></div><p>펫과 함께 숲을 지키는 모험</p></div><button class="pxb w istart" id="iStart"><canvas id="iIcon" width="9" height="11"></canvas><span>게임 시작</span></button><div class="irow"><button class="pxb red isec2" id="iShop">🛒 상점</button><button class="pxb yellow isec2" id="iMer">🌾 상인</button><button class="pxb brown isec2" id="iUp">⬆ 무기 강화</button></div><div class="icoin" id="iCoin"></div><div class="irow2"><button class="pxb violet isec2" id="iAb">✨ Ability</button><button class="pxb isec2" id="iHow">📖 도감</button></div><div class="blink" id="iHint" style="display:none">🔊 소리가 안 들리면 화면을 한 번 터치해 주세요</div></div>
+<div class="scr on" id="sIntro"><canvas id="cI"></canvas><div class="intro-t"><div class="tname"><canvas class="tgrass" id="tGrass" aria-hidden="true"></canvas><div class="lg">Slot</div><div class="lg2">Animals</div><canvas class="tfire" id="tFire" aria-hidden="true"></canvas></div><p>펫과 함께 숲을 지키는 모험</p><div class="ihint" id="iHint" style="display:none">🔊 소리가 안 들리면 화면을 한 번 터치해 주세요</div></div><button class="pxb w istart" id="iStart"><canvas id="iIcon" width="9" height="11"></canvas><span>게임 시작</span></button><div class="irow"><button class="pxb red isec2" id="iShop">🛒 상점</button><button class="pxb yellow isec2" id="iMer">🌾 상인</button><button class="pxb brown isec2" id="iUp">⬆ 무기 강화</button></div><div class="icoin" id="iCoin"></div><div class="irow2"><button class="pxb violet isec2" id="iAb">✨ Ability</button><button class="pxb isec2" id="iHow">📖 도감</button></div></div>
 
 <div class="scr" id="sTitle">
   <h1>🐾 Slot<br>Animals</h1>
@@ -830,15 +832,95 @@ $("start").onclick=()=>{aInit();begin()};
 
 /* ---------- 픽셀 숲 & 스킬 모션 ---------- */
 function nature(c,tt){
-  R(c,0,0,160,52,"#8fd0ff");R(c,0,30,160,22,"#a8dcff");R(c,0,42,160,10,"#c3e8ff");
-  R(c,128,6,12,12,"#ffe45c");R(c,130,4,8,16,"#ffe45c");R(c,126,8,16,8,"#ffe45c");
-  [[0,12],[90,22]].forEach(p=>{const x=((tt/8+p[0]*1.7)%200)-30;R(c,x,p[1],18,5,"#fff");R(c,x+4,p[1]-3,10,4,"#fff")});
-  for(let x=0;x<160;x+=4){const h=Math.floor(9+5*Math.sin(x/19));R(c,x,48-h,4,h+6,"#6bbf6b")}
-  for(let x=0;x<160;x+=6){const h=Math.floor(5+3*Math.sin(x/9+2));R(c,x,50-h,6,h+4,"#4fa84f")}
-  R(c,0,52,160,38,"#58b04a");for(let y=58;y<90;y+=7)R(c,0,y,160,1,"#4a9a3e");
-  for(let i=0;i<26;i++){const x=(i*37)%158,y=56+(i*53)%32;R(c,x,y,1,2,"#7fd36a");R(c,x+2,y+1,1,2,"#3f8c35")}
-  [[10,40],[140,38]].forEach(p=>{R(c,p[0]+3,p[1]+10,4,10,"#7a4a2a");R(c,p[0]-1,p[1]+3,12,8,"#2f8f3a");R(c,p[0]+1,p[1],8,5,"#3aa24a")});
-  [[30,78,"#ff6b8a"],[70,84,"#ffd34d"],[118,80,"#fff"],[146,74,"#ff6b8a"]].forEach(f=>{R(c,f[0],f[1],2,2,f[2]);R(c,f[0],f[1]+2,1,2,"#2f8f3a")});
+  const T=tt||0;
+  /* ---------- 하늘 ---------- */
+  R(c,0,0,160,90,"#e6f2b4");
+  [["#7cc6ec",0,13],["#93d7f2",13,9],["#b2e6ea",22,8],["#d5f0c8",30,8],["#eef6b8",38,10]].forEach(s=>R(c,0,s[1],160,s[2],s[0]));
+  c.globalAlpha=.45;R(c,0,37,160,15,"#e2efc4");c.globalAlpha=1;
+  /* 해와 빛무리 */
+  fgDisc(c,24,9,8,"#ffe98a");fgDisc(c,24,9,6,"#fff6c0");fgDisc(c,24,9,4,"#fffde8");
+  c.globalAlpha=.12;R(c,10,0,29,29,"#fff2a8");c.globalAlpha=1;
+  /* ---------- 나뭇잎 사이로 내리쬐는 햇살 ---------- */
+  c.globalAlpha=.13;
+  [[13,2,54],[28,1,42],[42,3,32]].forEach(([sx,o,len])=>{
+    for(let i=0;i<len;i+=2)R(c,sx+Math.round(i*.55)+Math.round(Math.sin(T*.01+i*.05)),o+i,3,3,"#fff6c0");
+  });
+  c.globalAlpha=1;
+  /* ---------- 원경: 안개 낀 산맥 2겹 ---------- */
+  for(let x=0;x<160;x++){const m1=Math.round(36-8*Math.abs(Math.sin(x*.037+.6))-3*Math.sin(x*.11));R(c,x,m1,1,Math.max(1,50-m1),"#9cc4b2")}
+  c.globalAlpha=.5;
+  for(let x=0;x<160;x++){const m2=Math.round(41-6*Math.abs(Math.sin(x*.063+2.2))-2*Math.sin(x*.17));R(c,x,m2,1,Math.max(1,54-m2),"#78a894")}
+  c.globalAlpha=1;
+  /* ---------- 원경 소나무 숲 ---------- */
+  c.globalAlpha=.9;
+  for(let i=0;i<24;i++)fgPine(c,Math.round((i*6.9+1)%160),49,6+((i*7)%5),"#57976f","#69ab84");
+  c.globalAlpha=1;
+  /* ---------- 중경: 덤불 띠 ---------- */
+  for(let x=0;x<160;x++){const m=Math.round(50+2*Math.sin(x*.09+1));R(c,x,m,1,Math.max(1,62-m),"#3c7c55")}
+  for(let i=0;i<14;i++){
+    const x=Math.round((i*11.7+3)%160);
+    fgLeaf(c,x,48+(i%2),3,"#2f7a4a","#4f9c5e",i);
+  }
+  /* 중경 큰 나무 두 그루 */
+  [[17,58,8],[121,58,9]].forEach(([x,by,cr],i)=>{
+    fgTrunk(c,x,44,by,3,"#6b4a2c","#8b6338","#4a3220");
+    fgLeaf(c,x+1,44-cr,cr,"#2f7a4a","#4f9c5e",i);
+    fgLeaf(c,x-6,44-cr+3,Math.max(2,cr-3),"#2a6f43","#489055",i+3);
+    fgLeaf(c,x+5,44-cr+5,Math.max(2,cr-5),"#2a6f43","#489055",i+6);
+  });
+  /* ---------- 숲 바닥 ---------- */
+  R(c,0,58,160,32,"#4f9c46");
+  R(c,0,58,160,2,"#63b155");
+  /* 지평선 풀숲 경계 (딱딱한 선 완화) */
+  for(let i=0;i<70;i++){
+    const x=(i*5+2)%160,g=2+((i*7)%3);
+    R(c,x,58-g,1,g+1,"#4f9c46");R(c,x,57-g,1,1,"#63b155");
+    if(i%3===0)R(c,x+2,58-g-1,1,2,"#6fb85a");
+  }
+  for(let x=0;x<160;x++){const g=Math.round(60+3*Math.sin(x*.09));R(c,x,g,1,Math.max(1,90-g),"#59a94c")}
+  c.globalAlpha=.3;
+  for(let i=0;i<7;i++){const x=(i*29+11)%160,y=70+(i*13)%14;R(c,x,y,10,3,"#3b7d38")}
+  c.globalAlpha=1;
+  /* 숲길 */
+  c.globalAlpha=.5;
+  for(let x=0;x<160;x++){const y=Math.round(72+2.5*Math.sin(x*.05));R(c,x,y,1,3,"#a9905e")}
+  c.globalAlpha=.26;
+  for(let x=0;x<160;x++){const y=Math.round(71+2.5*Math.sin(x*.05));R(c,x,y,1,1,"#cdb782")}
+  c.globalAlpha=1;
+  /* 양지 얼룩 */
+  c.globalAlpha=.16;
+  [[28,63],[66,68],[104,61],[136,70]].forEach(([x,y])=>{R(c,x,y,13,3,"#eef6a8");R(c,x-3,y+3,19,2,"#eef6a8")});
+  c.globalAlpha=1;
+  /* 풀·이끼 */
+  for(let i=0;i<46;i++){const x=(i*47+13)%158,y=62+(i*31)%24;R(c,x,y,1,2,"#79c85e");R(c,x+1,y+1,1,1,"#31762f")}
+  /* 버섯·돌·꽃 */
+  [[14,74],[58,80],[92,72],[140,78],[126,64]].forEach(([x,y],i)=>fgMush(c,x,y,i%2?"#e0524a":"#d8843c"));
+  [[8,68],[70,66],[104,84],[150,66]].forEach(([x,y])=>fgRock(c,x,y));
+  [[34,70,"#ffd34d"],[86,88,"#ff9ec4"],[120,86,"#ffffff"],[46,86,"#ff9ec4"],[146,86,"#ffd34d"]].forEach(([x,y,col])=>fgFlower(c,x,y,col));
+  /* ---------- 반딧불이 ---------- */
+  for(let i=0;i<6;i++){
+    const ph=T*.02+i*1.7,x=14+((i*29)%132)+Math.sin(ph)*7,y=30+((i*17)%34)+Math.cos(ph*1.3)*6;
+    const a=.35+.65*Math.abs(Math.sin(T*.05+i));
+    c.globalAlpha=a*.5;R(c,x-1,y-1,3,3,"#ffe96a");c.globalAlpha=a;R(c,x,y,1,1,i%2?"#fff6b0":"#ffd34d");
+  }
+  c.globalAlpha=1;
+  /* ---------- 떨어지는 나뭇잎 ---------- */
+  for(let i=0;i<4;i++){
+    const q=((T*.4+i*40)%120)/120,x=(i*41+T*.18)%160,y=Math.round(8+q*76);
+    R(c,x+Math.sin(q*7+i)*3,y,2,1,i%2?"#c98a3a":"#a8c24a");
+  }
+  /* ---------- 근경: 화면을 감싸는 큰 나무 두 그루 ---------- */
+  [[0,7],[153,7]].forEach(([x,tw],i)=>{
+    fgTrunk(c,x,0,90,tw,"#2b4d38","#436f50","#16301f");
+    const ex=i?150:2;
+    fgLeaf(c,ex,0,10,"#163a29","#2a5f44",i+2);
+    fgLeaf(c,ex+(i?-6:6),8,6,"#173e2c","#265a41",i+5);
+    fgLeaf(c,ex+(i?-2:2),15,3,"#173e2c","#265a41",i+8);
+  });
+  /* 위쪽에서 드리운 잎 */
+  fgLeaf(c,42,0,4,"#1e5a38","#2f7a4a",1);
+  fgLeaf(c,72,0,3,"#1e5a38","#2f7a4a",2);
+  fgLeaf(c,98,0,3,"#215f3b","#327e4e",4);
 }
 function drawPet(c,sym,x,y,s){const P=PETS[sym];spr(c,P.rows,P.pal,x,Math.round(y-P.rows.length*s),s)}
 function petPos(){
@@ -1182,18 +1264,128 @@ $("best").textContent=lsGet("bestw")?"🏅 최고 기록 WAVE "+lsGet("bestw"):"
 /* ---------- 인트로 (픽셀 숲) ---------- */
 function pine(c,x,y,col){R(c,x-1,y-3,3,4,"#4a2f1a");for(let i=0;i<4;i++){const ww=2+i*2;R(c,x-ww,y-16+i*4,ww*2+1,5,col)}R(c,x,y-18,1,2,col)}
 function drawIntro(c,w,h,tt){
-  const sky=["#0c2230","#12313f","#1a4450","#265a55","#3a7660","#5d9467","#8fb06a"];sky.forEach((col,i)=>R(c,0,i*h*.62/sky.length,w,h*.62/sky.length+1,col));
-  for(let i=0;i<34;i++){if(Math.sin(tt/20+i*5)>-.4)R(c,(i*47)%w,(i*29)%(h*.35),1,1,"#fff")}
-  R(c,w*.78-5,h*.1,10,10,"#fff6c4");R(c,w*.78-3,h*.1-2,6,14,"#fff6c4");R(c,w*.78-7,h*.1+2,14,6,"#fff6c4");
-  for(let x=0;x<w;x++){const m=Math.floor(h*.5-8*Math.abs(Math.sin(x/17))-5*Math.sin(x/7+1));R(c,x,m,1,h*.62-m,"#1a4a48")}
-  [[.05,"#1d4a3a",.62,11],[.14,"#17382d",.7,13],[.28,"#0f2a22",.78,15]].forEach(([sp,col,by,gap])=>{for(let k=-1;k<w/gap+2;k++){const x=Math.round(((k*gap-tt*sp)%(w+gap)+w+gap)%(w+gap))-gap/2;pine(c,x,Math.round(h*by)+(k%2)*2,col)}});
-  R(c,0,h*.82,w,h*.18+1,"#2f5a2a");R(c,0,h*.82,w,2,"#4a8a3a");
-  for(let i=0;i<24;i++){const x=(i*37)%w,y=h*.84+(i*19)%(h*.15);R(c,x,y,1,2,"#4a8a3a");R(c,x+2,y+1,1,1,"#6fb84f")}
-  [[3,.14],[5,.34],[0,.56],[8,.76]].forEach(([s,px],i)=>{const P=PETS[s],y=Math.round(h*.93)+Math.round(Math.sin(tt/18+i*2));spr(c,P.rows,P.pal,Math.round(w*px)-10,y-P.rows.length*2,2)});
-  for(let i=0;i<16;i++){const x=(i*53+Math.sin(tt/40+i)*10+tt*.1)%w,y=h*.4+(i*37)%(h*.4)+Math.cos(tt/30+i*2)*6;if(Math.sin(tt/9+i*3)>-.2)R(c,x,y,1,1,"#ffe96a")}
-  for(let i=0;i<10;i++){const x=((i*29+tt*.25+Math.sin(tt/30+i)*6)%w+w)%w,y=(i*41+tt*.45)%h;R(c,x,y,2,1,"#d98a3a");R(c,x+1,y+1,1,1,"#a8602a")}
+  const Q=Math.round,T=tt||0;
+  R(c,0,0,w,h,"#0a1c26");
+  /* ---- 밤하늘 ---- */
+  const sky=[["#081d2a",0],["#0c2b36",.09],["#113b42",.18],["#174e4c",.26],["#20634f",.34],["#2f7a55",.41],["#4a9059",.47],["#79a95f",.52],["#a7c06a",.56]];
+  for(let i=0;i<sky.length;i++){
+    const y0=Q(sky[i][1]*h), y1=Q((sky[i+1]?sky[i+1][1]:sky[i][1]+.06)*h);
+    R(c,0,y0,w,Math.max(1,y1-y0),sky[i][0]);
+  }
+  /* ---- 별 ---- */
+  for(let i=0;i<46;i++){
+    if(Math.sin(T*.02+i*5)>-.4){c.globalAlpha=.25+.75*Math.abs(Math.sin(T*.03+i*1.3));R(c,(i*47)%w,(i*29)%Math.max(2,Q(h*.30)),1,1,i%5?"#dff6ff":"#fff6c4")}
+  }
+  c.globalAlpha=1;
+  /* ---- 달 ---- */
+  const mx=Q(w*.85),my=Q(h*.105),mr=Math.max(5,Q(h*.038));
+  c.globalAlpha=.07;fgDisc(c,mx,my,mr+Q(h*.055),"#fff6c4");
+  c.globalAlpha=.12;fgDisc(c,mx,my,mr+Q(h*.024),"#fff6c4");c.globalAlpha=1;
+  fgDisc(c,mx,my,mr,"#fff6c4");fgDisc(c,mx,my,Math.max(2,mr-2),"#fffdf0");
+  R(c,mx-Q(mr*.5),my-Q(mr*.5),Math.max(2,Q(mr*.4)),Math.max(2,Q(mr*.35)),"#f4e9a8");
+  /* ---- 안개 띠 ---- */
+  c.globalAlpha=.13;R(c,0,Q(h*.335),w,Q(h*.13),"#cfe4c8");c.globalAlpha=1;
+  /* ---- 먼 산맥 3겹 ---- */
+  [[.395,.045,.034,.6,"#2c6155",.95],[.440,.035,.058,2.1,"#204d43",1],[.480,.028,.083,3.4,"#173a33",1]].forEach(([f0,amp,fr,ph,col,al])=>{
+    c.globalAlpha=al;
+    for(let x=0;x<w;x++){
+      const y=Q(f0*h-amp*h*Math.abs(Math.sin(x*fr+ph))-amp*.35*h*Math.sin(x*fr*2.7+ph));
+      R(c,x,y,1,Math.max(1,Q(h*.64)-y),col);
+    }
+    c.globalAlpha=1;
+  });
+  /* ---- 넓은 잎 수관 띠 (숲의 윤곽) ---- */
+  fgCrown(c,0,w,Q(h*.515),Q(h*.035),"#2a5f4b",Math.max(4,Q(w*.055)));
+  /* ---- 소나무 숲 3겹: 크기·간격·높이를 조금씩 흔들어 자연스럽게 ---- */
+  [[.508,9,.05,"#33684f","#43805f",.105,.85],[.545,14,.12,"#204d3c","#2f6a4e",.165,.95],[.588,22,.24,"#123428","#204a38",.29,1]].forEach(([bf,ht0,vx,col,hi,gf,al],ri)=>{
+    c.globalAlpha=al;const by=Q(bf*h),gap=Math.max(4,Q(w*gf));
+    for(let k=-2;k<w/gap+3;k++){
+      const hh=Math.max(4,Q(ht0*(.72+.55*fgH(k*3.1+ri*7))));
+      const x=Math.round(((k*gap-T*vx)%(w+gap*2)+w+gap*2)%(w+gap*2)-gap);
+      fgPine(c,x,by+Q((fgH(k*1.7+ri)-.5)*2.4),hh,col,hi);
+    }
+    c.globalAlpha=1;
+  });
+  /* ---- 앞쪽 큰 나무 두 그루 (화면을 감싸는 줄기) ---- */
+  [[.045,.715,9],[.955,.735,10]].forEach(([fx,by,tw],i)=>{
+    const x=Q(w*fx),y0=Q(h*by),top=Q(h*(by-.165));
+    fgTrunk(c,x,top,y0,tw,"#2b5440","#4d7f60","#16301f");
+    /* 뿌리 */
+    R(c,x-tw-2,y0-4,tw+4,4,"#25492f");R(c,x-1,y0-2,tw+2,2,"#1c3c27");
+    fgLeaf(c,x+(i?-4:4),top-4,15,"#1f5038","#337a56",i+2);
+    fgLeaf(c,x+(i?-tw-7:tw+7),top+2,8,"#1c4833","#2c6a4b",i+5);
+    fgLeaf(c,x+(i?-3:3),top+Q(h*.03),5,"#1c4833","#2c6a4b",i+8);
+  });
+  /* ---- 잎 사이로 내리쬐는 빛줄기 ---- */
+  c.globalAlpha=.07;
+  [[.70,.16,30],[.60,.12,22]].forEach(([fx,fy,len])=>{
+    for(let i=0;i<Q(len*h*.02);i++){
+      R(c,Q(w*fx-i*w*.008),Q(h*fy+i*h*.011),Math.max(3,Q(w*.055)),1,"#eaffc8");
+    }
+  });
+  c.globalAlpha=1;
+  /* ---- 빈터: 흙길 · 풀 · 덤불 ---- */
+  c.globalAlpha=.30;
+  for(let x=0;x<w;x++){const y=Q(h*.705+Math.sin(x*.16)*3);R(c,x,y,1,2,"#8a7548")}
+  c.globalAlpha=1;
+  for(let i=0;i<Q(w*.55);i++){
+    const x=Q((i*19+5)%w),y=Q(h*.655+(i*29)%Math.max(2,Q(h*.075)));
+    R(c,x,y,1,2,"#5aa04c");R(c,x+1,y+1,1,1,"#2f6b2f");
+  }
+  [[.09,.665,7],[.27,.690,6],[.47,.670,5],[.64,.700,7],[.84,.675,6]].forEach(([fx,fy,r],i)=>{
+    const x=Q(w*fx),y=Q(h*fy);
+    fgLeaf(c,x,y-r,r,"#22593c","#377f56",i);
+    fgLeaf(c,x-r+1,y-r+1,Math.max(2,r-2),"#1c4c33","#2f7350",i+4);
+  });
+  [[.35,.712],[.73,.722],[.53,.726]].forEach(([fx,fy])=>{
+    const x=Q(w*fx),y=Q(h*fy);
+    R(c,x,y-3,1,3,"#2f6b2f");R(c,x-2,y-4,2,1,"#3f8a3c");R(c,x+1,y-4,2,1,"#3f8a3c");
+    R(c,x-1,y-5,1,1,"#63b04e");R(c,x+1,y-5,1,1,"#63b04e");
+  });
+  /* ---- 숲 바닥 ---- */
+  for(let x=0;x<w;x++){
+    const e=Q(h*.735+2.2*Math.sin(x*.21)+1.4*Math.sin(x*.07+2));
+    R(c,x,e,1,Math.max(1,h-e),"#2f6b34");
+    R(c,x,e-1,1,2,"#468a42");
+    R(c,x,e-2,1,1,"#3d7c3a");
+  }
+  for(let i=0;i<Q(w*.8);i++){
+    const x=(i*23+7)%w,y=Q(h*.75)+(i*31)%Math.max(1,Q(h*.24));
+    R(c,x,y,1,2,"#7cc45e");R(c,x+1,y+1,1,1,"#2f6b2f");
+  }
+  /* ---- 바닥 소품: 버섯·꽃·돌 ---- */
+  [[.08,.80],[.30,.83],[.66,.79],[.90,.84],[.44,.86]].forEach(([fx,fy],i)=>fgMush(c,Q(w*fx),Q(h*fy),i%2?"#e0524a":"#e0954a"));
+  [[.16,.755],[.38,.775],[.58,.752],[.84,.762],[.24,.79],[.72,.80]].forEach(([fx,fy],i)=>fgFlower(c,Q(w*fx),Q(h*fy),["#ff8fb0","#ffd34d","#eaffea","#c9a8ff","#ffb347","#ff8fb0"][i]));
+  [[.12,.95],[.50,.955],[.86,.945],[.34,.925]].forEach(([fx,fy])=>fgRock(c,Q(w*fx),Q(h*fy)));
+  /* ---- 풀숲 테두리 ---- */
+  for(let i=0;i<Q(w*.25);i++){
+    const x=(i*37+11)%w,y=Q(h*.94)+((i*13)%Math.max(1,Q(h*.058)));
+    R(c,x,y,1,2,"#3f8a3c");R(c,x+1,y-1,1,2,"#63b04e");
+  }
+  /* ---- 동물 퍼레이드 ---- */
+  [[3,.14],[5,.34],[0,.56],[8,.76]].forEach(([s,fx],i)=>{
+    const pt=PETS[s],x=Q(w*fx)-10,y=Q(h*.962)+Q(Math.sin(T/18+i*2));
+    c.globalAlpha=.22;R(c,x+3,y,14,2,"#10301c");c.globalAlpha=1;
+    spr(c,pt.rows,pt.pal,x,y-pt.rows.length*2,2);
+  });
+  /* ---- 반딧불이 ---- */
+  for(let i=0;i<12;i++){
+    const ph=T*.03+i*1.7;
+    const x=Q((w*.06+(i*13)%Math.max(2,Q(w*.9))+Math.sin(ph)*5+w)%w);
+    const y=Q(h*.30+((i*17)%Math.max(2,Q(h*.42)))+Math.cos(ph*1.4)*5);
+    const a=.3+.7*Math.abs(Math.sin(T*.05+i*2));
+    c.globalAlpha=a*.4;R(c,x-1,y-1,3,3,"#ffe96a");c.globalAlpha=a;R(c,x,y,1,1,i%3?"#fff6b0":"#ffd34d");
+  }
+  c.globalAlpha=1;
+  /* ---- 떨어지는 나뭇잎 ---- */
+  for(let i=0;i<7;i++){
+    const q=((T*.45+i*34)%150)/150;
+    const x=Q((i*37+T*.25+Math.sin(q*8+i)*4)%w),y=Q(h*.06+q*h*.86);
+    R(c,x,y,2,1,i%2?"#d08a3a":"#a8c24a");
+    if(i%3===0)R(c,x+1,y+1,1,1,"#8a5a2a");
+  }
 }
-function introLoop(){if(!$("sIntro").classList.contains("on"))return;requestAnimationFrame(introLoop);const cv=$("cI"),w=Math.ceil(innerWidth/4),h=Math.ceil(innerHeight/4);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext("2d");drawIntro(c,w,h,performance.now()/16)}
+function introLoop(){if(!$("sIntro").classList.contains("on"))return;requestAnimationFrame(introLoop);const cv=$("cI"),w=Math.ceil(innerWidth/3),h=Math.ceil(innerHeight/3);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const c=cv.getContext("2d");drawIntro(c,w,h,performance.now()/16)}
 
 introLoop();
 
@@ -1710,16 +1902,128 @@ muted=lsGet("mute")==="1";if(MG)MG.gain.value=muted?0:1;drawMute();
 /* ---------- 픽셀 숲 배경 (웨이브·상점 등 인게임 화면) ---------- */
 const FORESTSCR=["sSlot","sBattle","sShop","sUp","sDex","sTitle"];
 var bgOn=false,bgF=0;
+/* ---------- 픽셀 숲 공용 헬퍼 (배경·인트로·전투 공통) ---------- */
+function fgPine(c,x,by,ht,col,hi){
+  const t=Math.max(2,Math.round(ht/4.5));
+  R(c,x,by-2,1,2,"#54371f");
+  for(let i=0;i<4;i++){
+    const w=Math.max(1,Math.round((4-i)*ht/9));
+    const yy=by-2-Math.round((i+1)*t*.8);
+    R(c,x-w,yy,w*2+1,t,col);
+    if(hi&&i<3)R(c,x-w,yy,Math.max(1,w),1,hi);
+  }
+}
+function fgTrunk(c,x,yTop,yBot,w,col,hi,dark){
+  R(c,x,yTop,w,Math.max(1,yBot-yTop),col);
+  if(hi)R(c,x,yTop,1,Math.max(1,yBot-yTop),hi);
+  if(dark)R(c,x+w-1,yTop,1,Math.max(1,yBot-yTop),dark);
+  for(let y=yTop+3;y<yBot;y+=5)R(c,x,y,1,2,dark||"#3d2717");
+}
+function fgLeaf(c,cx,y,r,col,hi,seed){
+  for(let j=0;j<r;j++){
+    const w=Math.max(1,Math.round((r-j)*(.85+.25*Math.sin(seed+j*1.7))));
+    R(c,cx-w,y+j,w*2+1,1,col);
+    if(hi&&j<r-1&&w>1)R(c,cx-w+1,y+j,Math.max(1,w-1),1,hi);
+  }
+}
+function fgCrown(c,x0,x1,baseY,r,col,step){
+  for(let x=Math.round(x0);x<=x1;x+=step){
+    const rr=Math.max(2,Math.round(r*(.78+.34*Math.sin(x*.83+1.3))));
+    fgDisc(c,x,baseY-Math.round(rr*.4),rr,col);
+  }
+  R(c,Math.round(x0),baseY-Math.round(r*.6),Math.max(1,x1-Math.round(x0)+1),Math.round(r*.6)+2,col);
+}
+function fgH(k){const x=Math.sin(k*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+function fgDisc(c,cx,cy,r,col){
+  for(let y=-r;y<=r;y++){
+    const w=Math.round(Math.sqrt(Math.max(0,r*r-y*y*1.15)));
+    R(c,cx-w,cy+y,w*2+1,1,col);
+  }
+}
+function fgMush(c,x,y,cap){R(c,x,y-2,3,2,cap);R(c,x+1,y-3,1,1,"#fff2d0");R(c,x+1,y,1,2,"#f4e2c0");R(c,x+1,y,1,1,"#d8c29c")}
+function fgFlower(c,x,y,col){R(c,x,y,2,2,col);R(c,x,y+2,1,2,"#2f7a3a")}
+function fgRock(c,x,y){R(c,x,y,3,2,"#9aa3a0");R(c,x,y,1,1,"#c3ccc8");R(c,x+2,y+1,1,1,"#7c8583")}
 function drawForestBg(c,w,h,tt){
-  const hz=Math.floor(h*.5);["#8fd0ff","#a6dcff","#bfe6ff","#d3eeff"].forEach((col,i,a)=>R(c,0,i*hz/a.length,w,hz/a.length+1,col));
-  R(c,w*.82-5,h*.06,10,10,"#ffe45c");R(c,w*.82-3,h*.06-2,6,14,"#ffe45c");R(c,w*.82-7,h*.06+2,14,6,"#ffe45c");
-  [[0,h*.1],[w*.5,h*.2],[w*.2,h*.3]].forEach((p,i)=>{const x=((tt*.15*(i+1)+p[0])%(w+30))-20;R(c,x,p[1],16,4,"#fff");R(c,x+4,p[1]-3,9,4,"#fff")});
-  for(let x=0;x<w;x++){const m=Math.floor(h*.46-5*Math.abs(Math.sin(x/15))-3*Math.sin(x/6+1));R(c,x,m,1,h*.62-m,"#79c77a")}
-  [[.04,"#2a7a35",.60,12],[.1,"#2f8f3a",.70,14],[.2,"#3aa24a",.80,16]].forEach(a=>{for(let k=-1;k<w/a[3]+2;k++){const x=Math.round(((k*a[3]-tt*a[0])%(w+a[3])+w+a[3])%(w+a[3]))-a[3]/2;pine(c,x,Math.round(h*a[2])+(k%2)*2,a[1])}});
-  R(c,0,h*.84,w,h*.16+1,"#58b04a");R(c,0,h*.84,w,2,"#7fd36a");
-  for(let i=0;i<40;i++){const x=(i*37)%w,y=h*.86+(i*19)%(h*.13);R(c,x,y,1,2,"#7fd36a");R(c,x+2,y+1,1,1,"#3f8c35")}
-  [[.1,"#ff6b8a"],[.3,"#ffd34d"],[.55,"#fff"],[.8,"#ff6b8a"]].forEach((f,i)=>{const x=Math.round(w*f[0]),y=Math.round(h*(.9+(i%2)*.04));R(c,x,y,2,2,f[1]);R(c,x,y+2,1,2,"#2f8f3a")});
-  for(let i=0;i<6;i++){const x=(i*29+tt*.3+Math.sin(tt/20+i)*5)%w,y=h*.5+(i*41)%(h*.3)+Math.cos(tt/25+i)*4;R(c,x,y,2,1,Math.sin(tt/6+i)>0?"#ffd34d":"#ff9bd8")}}
+  const T=tt||0,Q=Math.round,hz=Q(h*.52),G=Q(h*.79);
+  R(c,0,0,w,h,"#d9ecb0");
+  /* ---------- 하늘 ---------- */
+  ["#7cc6ec","#93d7f3","#b4e5ec","#d8f0c8","#eef5b6"].forEach((col,i,a)=>R(c,0,Q(i*hz/a.length),w,Q(hz/a.length)+1,col));
+  /* 해 */
+  const sr=Math.max(4,Q(h*.032)),sx=Q(w*.78),sy=Q(h*.07);
+  c.globalAlpha=.12;fgDisc(c,sx,sy,sr*2,"#fff2a8");c.globalAlpha=1;
+  fgDisc(c,sx,sy,sr,"#ffe45c");fgDisc(c,sx,sy,Math.max(2,Q(sr*.6)),"#fff6c0");
+  /* 구름 */
+  [[0,h*.10],[w*.5,h*.19],[w*.2,h*.30]].forEach((p,i)=>{
+    const x=((T*.12*(i+1)+p[0])%(w+40))-20,y=Q(p[1]),cw=Math.max(6,Q(w*.18));
+    R(c,x,y,cw,Math.max(2,Q(h*.014)),"#fff");R(c,x+Q(cw*.3),y-Math.max(2,Q(h*.012)),Q(cw*.55),Math.max(2,Q(h*.014)),"#fff");
+  });
+  /* 비스듬한 햇살 */
+  c.globalAlpha=.05;
+  [[.66,.12,.30],[.46,.10,.22]].forEach(([fx,fy,fl])=>{
+    const x0=Q(w*fx),y0=Q(h*fy),n=Q(h*fl),bw=Math.max(3,Q(w*.035));
+    for(let i=0;i<n;i++)R(c,x0-Q(i*w*.006),y0+i,bw,1,"#fff6c0");
+  });
+  c.globalAlpha=1;
+  /* ---------- 원경: 안개 낀 산맥 2겹 ---------- */
+  for(let x=0;x<w;x++){const m=Q(h*.44-Math.max(2,Q(h*.03))*Math.abs(Math.sin(x/Q(Math.max(4,w*.06)))));R(c,x,m,1,Math.max(1,hz+Q(h*.02)-m),"#9cc4b2")}
+  c.globalAlpha=.5;
+  for(let x=0;x<w;x++){const m=Q(h*.47-Math.max(2,Q(h*.02))*Math.abs(Math.sin(x/Q(Math.max(3,w*.04))+2)));R(c,x,m,1,Math.max(1,hz+Q(h*.02)-m),"#78a894")}
+  c.globalAlpha=1;
+  /* ---------- 원경 소나무 숲 띠 ---------- */
+  [["#4f8f74","#63a884",.030,.13],["#2f6350","#3f7a60",.045,.19]].forEach(([col,hi,htf,gf],ri)=>{
+    const ht=Math.max(3,Q(h*htf)),gap=Math.max(5,Q(w*gf)),by=Q(h*(.50+ri*.02));
+    for(let k=-1;k<w/gap+2;k++)fgPine(c,Q(((k*gap-T*.04*(ri+1))%(w+gap*2)+w+gap*2)%(w+gap*2)-gap),by+(k%2),Math.max(3,Q(ht*(.8+.4*fgH(k+ri*5)))),col,hi);
+  });
+  /* ---------- 중경 들판 ---------- */
+  [["#a9cf86",.52,.10],["#93c274",.62,.10],["#7fb864",.71,.09]].forEach(([col,f0,d])=>R(c,0,Q(f0*h),w,Q(d*h)+1,col));
+  for(let i=0;i<Q(w*.9);i++){
+    const x=(i*23+5)%Math.max(1,w),y=Q(h*.555)+(i*29)%Q(h*.22);
+    R(c,x,y,Math.max(1,Q(w*.012)),1,"#c9e6a2");
+  }
+  /* 중경 덤불 */
+  [[.16,.70],[.55,.66],[.86,.72],[.38,.75]].forEach(([fx,fy],i)=>{
+    const x=Q(w*fx),y=Q(h*fy),r=Math.max(3,Q(w*.05));
+    fgLeaf(c,x,y-r,r,"#3d8355","#57a06e",i);
+    fgLeaf(c,x-Q(r*.5),y-Q(r*.4),Math.max(2,Q(r*.7)),"#357a4e","#4d9663",i+3);
+  });
+  /* ---------- 중경 나무 (양옆) ---------- */
+  [[.08,.64],[.30,.66],[.70,.65],[.92,.64]].forEach(([fx,by],i)=>{
+    const x=Q(w*fx),base=Q(h*.797),top=Q(h*by),tw=Math.max(2,Q(h*.012)),cr=Math.max(4,Q(h*.035));
+    fgTrunk(c,x,top,base,tw,"#6b4a2c","#8b6338","#4a3220");
+    fgLeaf(c,x+1,top-cr,cr,"#2f7a4a","#4f9c5e",i);
+    fgLeaf(c,x-Q(cr*.7),top-Q(cr*.35),Math.max(3,Q(cr*.8)),"#2a6f43","#489055",i+3);
+    fgLeaf(c,x+Q(cr*.5),top-Q(cr*.55),Math.max(2,Q(cr*.6)),"#2a6f43","#489055",i+6);
+  });
+  /* ---------- 숲 바닥 ---------- */
+  for(let x=0;x<w;x++){
+    const e=Q(G+Math.max(1,Q(h*.006))*Math.sin(x/Q(Math.max(4,w*.08))));
+    R(c,x,e,1,Math.max(1,h-e),"#4f9c46");
+    R(c,x,e-1,1,2,"#63b155");
+  }
+  c.globalAlpha=.28;
+  for(let i=0;i<8;i++){const x=Q((i*13+5)%w),y=Q(h*.84+(i*7)%Q(h*.12));R(c,x,y,Q(w*.1),Math.max(2,Q(h*.014)),"#3b7d38")}
+  c.globalAlpha=1;
+  /* 숲길 */
+  c.globalAlpha=.45;
+  for(let x=0;x<w;x++){const y=Q(h*.90+Math.sin(x/Q(Math.max(5,w*.09)))*Q(h*.01));R(c,x,y,1,Math.max(2,Q(h*.012)),"#a9905e")}
+  c.globalAlpha=1;
+  /* 풀·버섯·꽃·돌 */
+  for(let i=0;i<Q(w*1.4);i++){
+    const x=(i*17+3)%Math.max(1,w),y=Q(h*.81)+(i*29)%Math.max(1,h-Q(h*.83));
+    R(c,x,y,1,2,"#79c85e");R(c,x+1,y+1,1,1,"#31762f");
+  }
+  [[.14,.925],[.44,.88],[.72,.94],[.9,.90]].forEach(([fx,fy],i)=>fgMush(c,Q(w*fx),Q(h*fy),i%2?"#e0524a":"#d8843c"));
+  [[.26,.965],[.58,.975],[.8,.955],[.36,.90]].forEach(([fx,fy],i)=>fgFlower(c,Q(w*fx),Q(h*fy),["#ff6b8a","#ffd34d","#ffffff","#c58bff"][i]));
+  [[.3,.92],[.64,.92],[.94,.975]].forEach(([fx,fy])=>fgRock(c,Q(w*fx),Q(h*fy)));
+  /* 반딧불이 · 떨어지는 잎 */
+  for(let i=0;i<7;i++){
+    const ph=T*.03+i*1.7,x=(i*29+w*.1+T*.22+Math.sin(ph)*8)%w,y=h*.42+(i*37)%(h*.36)+Math.cos(ph*1.3)*6;
+    const a=.3+.7*Math.abs(Math.sin(T*.06+i));
+    c.globalAlpha=a*.45;R(c,x-1,y-1,3,3,"#ffe96a");c.globalAlpha=a;R(c,x,y,1,1,"#fff6b0");
+  }
+  c.globalAlpha=1;
+  for(let i=0;i<5;i++){const q=((T*.5+i*40)%140)/140,x=(i*41+T*.2)%w,y=Q(h*.1+q*h*.8);R(c,x+Math.sin(q*7+i)*2,y,2,1,i%2?"#c98a3a":"#a8c24a")}
+}
 function bgLoop(){if(!bgOn)return;requestAnimationFrame(bgLoop);if((++bgF)%2)return;const cv=$("bgf"),w=Math.ceil(innerWidth/4),h=Math.ceil(innerHeight/4);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}drawForestBg(cv.getContext("2d"),w,h,performance.now()/16)}
 function forestSet(on){document.body.classList.toggle("forest",on);$("bgf").style.display=on?"block":"none";if(on&&!bgOn){bgOn=true;bgLoop()}else if(!on)bgOn=false}
 {const os=scr;scr=function(id){os(id);forestSet(FORESTSCR.includes(id))}}
@@ -1902,8 +2206,47 @@ if(typeof MutationObserver!=="undefined")new MutationObserver(ms=>{
 }).observe(document.body,{childList:true,subtree:true,characterData:true});
 if(document.body&&document.body.childNodes){trNode(document.body);trAttrs();document.querySelectorAll("[data-px]").forEach(pxRestore)}
 /* ---------- Realistic skill FX (high-res glow/particle overlay) + Mario-style button sounds ---------- */
-function fxDraw(c){}
+function pxRay(c,x0,y0,x1,y1,a,col,w,f){
+  if(a<=0)return;
+  const dir=x1>=x0?1:-1,n=Math.max(1,Math.abs(x1-x0));
+  for(let i=0;i<=n;i++){
+    const x=x0+dir*i,q=i/n;
+    const y=Math.round(y0+(y1-y0)*q);
+    c.globalAlpha=Math.min(1,a*.2);R(c,x,y-w-2,1,w*2+5,col);
+    c.globalAlpha=Math.min(1,a*.68);R(c,x,y-w,1,w*2+1,col);
+    c.globalAlpha=Math.min(1,a);R(c,x,y-1,1,3,"#ffffff");
+    if(((i+Math.floor(f*2))%14)<2){c.globalAlpha=Math.min(1,a);R(c,x,y-w-1,1,w*2+3,"#ffffff")}
+  }
+  c.globalAlpha=1;
+  const ex=x1,ey=Math.round(y1);
+  c.globalAlpha=Math.min(1,a*.9);
+  R(c,ex-3,ey-1,7,3,"#ffffff");R(c,ex-1,ey-4,3,9,"#ffffff");
+  R(c,ex-6,ey,4,1,col);R(c,ex+3,ey,4,1,col);R(c,ex,ey-6,1,3,col);R(c,ex,ey+4,1,3,col);
+  c.globalAlpha=1;
+}
+function laserPx(c){
+  if(!FX||FX.self||!(FX.dmg>0))return;
+  const f=FX.f,F=FXD[FX.k]||{},col=(F.c||["#aee9ff"])[0],beam=F.t==="beam";
+  const pp=petPos(),ox=Math.round(pp[0]+13),oy=Math.round(pp[1]-13);
+  let a=0,b=0;
+  if(beam){
+    /* 1타: 오른쪽 */
+    a=f<8?0:f<15?(f-8)/7:(f<22?1:(f<30?(30-f)/8:0));
+    /* 2타: 왼쪽 */
+    b=f<30?0:f<37?(f-30)/7:(f<42?1:(f<50?(50-f)/8:0));
+    if(a>0)pxRay(c,ox,oy,126,45,a,col,3,f);
+    if(b>0)pxRay(c,ox,oy-5,-3,58,b,col,3,f+7);
+  }else{
+    /* 마무리 2연타: 오른쪽 → 왼쪽 */
+    a=f<40?0:f<45?(f-40)/5:(f<46?1:(f<50?(50-f)/4:0));
+    b=f<51?0:f<56?(f-51)/5:(f<57?1:(f<61?(61-f)/4:0));
+    if(a>0)pxRay(c,ox,oy,126,46,a*.8,col,2,f);
+    if(b>0)pxRay(c,ox,oy-4,-3,58,b*.8,col,2,f+9);
+  }
+}
+function fxDraw(c){laserPx(c)}
 const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const fxHex=h=>h&&h.length===4?("#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]):h;
 const rg=(c,a)=>"rgba("+c[0]+","+c[1]+","+c[2]+","+Math.max(0,Math.min(1,a))+")";
 let PT=[],fxCtx=null,fxS=1;
 const O_=[62,52],M_=[112,48],S_=[32,52];
@@ -1918,6 +2261,46 @@ function drawBeam(cs,f){const a=Math.min(1,(f-12)/6)*(f>40?Math.max(0,1-(f-40)/8
   fxCtx.globalCompositeOperation="lighter";fxCtx.lineCap="round";
   [[26,.14,c0],[14,.3,c0],[7,.6,c0],[3.2,.95,[255,255,255]]].forEach(b=>{fxCtx.strokeStyle=rg(b[2],b[1]*a);fxCtx.lineWidth=b[0]*fxS*.18*(1+.12*Math.sin(f*2));fxCtx.beginPath();fxCtx.moveTo(x0,y0);fxCtx.lineTo(x1,y1);fxCtx.stroke()});
   glow(O_[0],O_[1],11,c0,.8*a);glow(M_[0],M_[1],9,[255,255,255],.5*a*e)}
+function beamRay(cs,f,a0,a1,hold,sx,sy,ex,ey,wk){
+  const c0=rgb(fxHex(cs[0]));
+  const gr=Math.min(1,(f-a0)/7);
+  const a=gr*(f>hold?Math.max(0,1-(f-hold)/Math.max(1,a1-hold)):1);
+  if(a<=0)return;
+  const x1=sx+(ex-sx)*gr, y1=sy+(ey-sy)*gr;
+  fxCtx.globalCompositeOperation="lighter";fxCtx.lineCap="round";
+  [[26,.14],[14,.3],[7,.6],[3.4,.95]].forEach(b=>{
+    fxCtx.strokeStyle=rg(c0,b[1]*a);
+    fxCtx.lineWidth=b[0]*fxS*.18*wk*(1+.12*Math.sin(f*2));
+    fxCtx.beginPath();fxCtx.moveTo(sx*fxS,sy*fxS);fxCtx.lineTo(x1*fxS,y1*fxS);fxCtx.stroke();
+  });
+  fxCtx.strokeStyle=rg([255,255,255],.85*a);
+  fxCtx.lineWidth=1.5*fxS*.18*wk;
+  fxCtx.beginPath();fxCtx.moveTo(sx*fxS,sy*fxS);fxCtx.lineTo(x1*fxS,y1*fxS);fxCtx.stroke();
+  glow(sx,sy,10,c0,.75*a);glow(x1,y1,10,[255,255,255],.55*a*gr);
+  if(gr>.85){
+    emitP(1,x1,y1,{c:[255,255,255],v0:.4,v1:1.6,life:16,s:1.6});
+    if(Math.random()<.7)emitP(1,sx+(x1-sx)*Math.random(),sy+(y1-sy)*Math.random(),{a0:-.7,a1:.7,v0:.2,v1:.9,life:13,s:1.3,c:c0});
+  }
+  fxCtx.globalCompositeOperation="source-over";
+}
+function laserVolley(F){
+  const t=F.f,dd=FXD[F.k]||{},cs=dd.c||["#ffffff"],T=dd.t;
+  const pp=petPos(),sx=pp[0]+13,sy=pp[1]-13;
+  if(T==="beam"){
+    /* 1타: 오른쪽으로 쭉 */
+    if(t>=8&&t<=30)beamRay(cs,t,8,30,22,sx,sy,124,46,1);
+    /* 2타: 이어서 왼쪽으로 쭉 */
+    if(t>=30&&t<=50)beamRay(cs,t,30,50,42,sx,sy-5,-10,58,.9);
+    if(t===15&&shake<8)shake=8;
+    if(t===37&&shake<11)shake=11;
+  }else if(!F.self&&F.dmg>0&&T!=="dash"){
+    /* 다른 공격 스킬: 명중 뒤 마무리 2연타 레이저 */
+    if(t>=40&&t<=50)beamRay(cs,t,40,50,46,sx,sy,124,46,.55);
+    if(t>=51&&t<=61)beamRay(cs,t,51,61,56,sx,sy-4,-10,58,.5);
+    if(t===45&&shake<5)shake=5;
+    if(t===56&&shake<6)shake=6;
+  }
+}
 function drawSlash(c0,f,big){const p=(f-32)/12;if(p<0||p>1.4)return;const a=Math.max(0,1-Math.max(0,p-.6)/.8);fxCtx.globalCompositeOperation="lighter";
   [[0,1],[.18,.55]].forEach((o,i)=>{const cx=(M_[0]+(i?6:0))*fxS,cy=(M_[1]-2)*fxS,r=(24+(big?8:0))*fxS,st=-2.3+o[0],en=st+Math.min(1.4,p*2)*1.3;
     for(let k=0;k<5;k++){fxCtx.strokeStyle=rg(k>3?[255,255,255]:c0,(.12+.2*k/4)*a*o[1]);fxCtx.lineWidth=(10-k*2)*fxS*.2;fxCtx.beginPath();fxCtx.arc(cx,cy,r,st,en);fxCtx.stroke()}});
@@ -1942,7 +2325,7 @@ function impactFx(k){const c=FXHC[k]||[255,255,255];emitP(34,M_[0],M_[1],{v0:.5,
 function drawImpact(f,k){const p=(f-40)/14,c=FXHC[k]||[255,255,255];fxCtx.globalCompositeOperation="lighter";glow(M_[0],M_[1],8+p*22,c,.9*(1-p));fxCtx.strokeStyle=rg(c,.7*(1-p));fxCtx.lineWidth=(3-p*2)*fxS*.3;fxCtx.beginPath();fxCtx.arc(M_[0]*fxS,M_[1]*fxS,(4+p*30)*fxS,0,6.2832);fxCtx.stroke();fxCtx.globalCompositeOperation="source-over"}
 function stepFx(F){const f=F.f,k=F.k,T=FXD[k].t,cs=FXD[k].c||["#ffffff"];
   if(T==="proj"){if(f>=12&&f<40){const q=(f-12)/28;projFx(k,O_[0]+(M_[0]-O_[0])*q,O_[1]+(M_[1]-O_[1])*q-Math.sin(q*3.14)*6,q,rgb(cs[0]),rgb(cs[1]||cs[0]))}}
-  else if(T==="beam")drawBeam(cs,f);
+  else if(T==="beam"){}
   else if(T==="claw"||T==="slash"){if(f===36&&T==="claw")emitP(10,M_[0],M_[1],{v0:1,v1:3,life:14,s:1.2,c:[255,255,255]});drawSlash(rgb(cs[0]),f,k==="slashK")}
   else if(T==="quake"){if(f===34){shake=14;emitP(26,M_[0],62,{a0:-3.1,a1:0,v0:.6,v1:2.4,life:34,s:2.4,c:[200,170,120],g:.05,k:2});emitP(10,M_[0],62,{k:1,a0:-3.1,a1:0,v1:1,life:44,s:4})}drawQuake(f)}
   else if(T==="ring")drawRing(cs,f);
@@ -1951,6 +2334,7 @@ function stepFx(F){const f=F.f,k=F.k,T=FXD[k].t,cs=FXD[k].c||["#ffffff"];
   else if(T==="bolt")drawBolt(f);
   else if(T==="meteor")drawMeteor(f);
   else if(T==="dash"&&f>=12&&f<40){const p=petPos();emitP(2,p[0]+10,p[1]-8,{c:k==="spin"?[200,255,200]:[255,255,255],v1:.4,life:14,s:3.2,k:2})}
+  laserVolley(F);
   if(f===40&&!F.self&&F.dmg>0)impactFx(k);
   if(f>=40&&f<=54&&!F.self&&F.dmg>0)drawImpact(f,k)}
 function realFx(){const cv=$("cFx");if(!cv)return;const r=$("cB").getBoundingClientRect();if(!r.width)return;
