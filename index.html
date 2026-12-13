@@ -171,11 +171,11 @@ button.skb small{color:#4a4a5e}
 body.forest{--panel:#fff8e6;--tx:#3b3d4e;--sub:#6a6d80;--bd:#2b2118}
 body.forest .scr>h1,body.forest .scr>h2,body.forest .scr>.sub{color:#fff!important;text-shadow:2px 2px 0 #0f2a22}
 body.forest .hud,body.forest #log{background:rgba(255,248,230,.94);color:#2b2118;border:3px solid #111;padding:5px 9px}
-#tut{position:fixed;z-index:50;display:none;left:calc(50% - 76px);width:152px;pointer-events:none}
+#tut{position:fixed;z-index:50;display:none;left:calc(50% - 92px);width:184px;pointer-events:none}
 #tut.up{animation:tutUp .65s steps(10) both}
 @keyframes tutUp{from{transform:translateY(var(--from))}to{transform:none}}
-.tbox{width:152px;height:152px;background:#fff;border:3px solid #111;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #cfd3dd;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))}
-.tutT{width:122px;font-size:15px;color:#111;text-align:center;font-weight:400;line-height:1.3;display:block}
+.tbox{width:184px;min-height:54px;height:auto;padding:10px 12px;background:#fff;border:3px solid #111;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #cfd3dd;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))}
+.tutT{width:100%;font-size:13px;color:#111;text-align:center;font-weight:400;line-height:1.35;display:block}
 #tutHL{position:fixed;z-index:49;display:none;pointer-events:none;border:4px solid #ffd34d;animation:hlb .8s steps(2) infinite}
 @keyframes hlb{50%{border-color:#fff}}
 .scr:not(#sIntro):not(#sAsk){padding-top:50px}
@@ -1690,7 +1690,7 @@ function tutMark(id){tutDone[id]=1;lsSet("tut5",JSON.stringify(tutDone))}
 function hlPlace(sel){const el=document.querySelector(sel),h=$("tutHL");if(!el){h.style.display="none";return}const r=el.getBoundingClientRect();if(!r.width){h.style.display="none";return}h.style.display="block";h.style.left=(r.left-5)+"px";h.style.top=(r.top-5)+"px";h.style.width=(r.width+10)+"px";h.style.height=(r.height+10)+"px"}
 function tutHide(){tutAct=null;$("tut").style.display="none";$("tutHL").style.display="none"}
 function tutShow(id){const T=TUTS[id],box=$("tut");tutAct=id;tutT0=Date.now();box.style.display="block";$("tutT").textContent=T.t;
-  const el=document.querySelector(T.sel),r=el?el.getBoundingClientRect():{top:innerHeight*.6,bottom:innerHeight*.7},H=152,rb=(r.bottom!==undefined?r.bottom:r.top+(r.height||0));let top=r.top-H-18;if(top<56)top=rb+18;top=Math.max(56,Math.min(innerHeight-H-12,top));
+  const el=document.querySelector(T.sel),r=el?el.getBoundingClientRect():{top:innerHeight*.6,bottom:innerHeight*.7},H=box.offsetHeight||68,rb=(r.bottom!==undefined?r.bottom:r.top+(r.height||0));let top=r.top-H-14;if(top<56)top=rb+14;top=Math.max(56,Math.min(innerHeight-H-12,top));
   box.style.top=top+"px";box.style.setProperty("--from",(innerHeight-top+20)+"px");box.classList.remove("up");void box.offsetWidth;box.classList.add("up");hlPlace(T.sel)}
 function tutTick(){if(!tutOn){if(tutAct)tutHide();return}if(cdvOn()&&!tutDone.card&&tutAct!=="card"){tutHide();tutShow("card");return}
   if(tutAct){const T=TUTS[tutAct];if(T.done()){tutMark(tutAct);tutHide()}else{hlPlace(T.sel);return}}
