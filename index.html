@@ -2332,8 +2332,8 @@ function skillCutIn(name,fx){
     const band=document.createElement("div");
     band.style.cssText="position:absolute;left:0;right:0;top:50%;height:0;transform:translateY(-50%);opacity:0;overflow:hidden;background-color:#06060b;background-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,"+C(.12)+" 17%,"+C(.12)+" 83%,rgba(0,0,0,.92) 100%),linear-gradient(180deg,"+C(.32)+" 0%,"+C(.12)+" 46%,"+C(.08)+" 54%,"+C(.28)+" 100%)";
     const edgeBase="position:absolute;left:0;right:0;height:5px;";
-    const eT=document.createElement("div");eT.style.cssText=edgeBase+"top:0;background:linear-gradient(180deg,"+C(1)+" 0 3px,rgba(255,255,255,.96) 3px 5px)";
-    const eB=document.createElement("div");eB.style.cssText=edgeBase+"bottom:0;background:linear-gradient(0deg,"+C(1)+" 0 3px,rgba(255,255,255,.96) 3px 5px)";
+    const eT=document.createElement("div");eT.style.cssText=edgeBase+"top:0;background:"+C(1)+";box-shadow:inset 0 -2px 0 rgba(255,255,255,.96)";
+    const eB=document.createElement("div");eB.style.cssText=edgeBase+"bottom:0;background:"+C(1)+";box-shadow:inset 0 2px 0 rgba(255,255,255,.96)";
     band.appendChild(eT);band.appendChild(eB);
     const wrap=document.createElement("div");
     wrap.style.cssText="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;will-change:transform,opacity";
