@@ -234,7 +234,7 @@ button.violet{background:#7b4dd9;color:#fff}
 /* ---------- 웨이브 클리어 → 도트 숲 로딩 화면 ---------- */
 #loadOv{position:fixed;inset:0;z-index:58;display:none;overflow:hidden;background:#8fd0ff;opacity:0}
 #loadOv.on{display:block;opacity:1}
-#loadOv.on.out{opacity:0;transition:opacity .26s steps(6);pointer-events:none}
+#loadOv.on.out{opacity:0;transition:opacity .15s steps(4);pointer-events:none}
 #loadOv.on.stage2 .ldWrap{opacity:0}
 #loadC{position:absolute;inset:0;width:100%;height:100%;border:0;background:#8fd0ff;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .ldWrap{position:absolute;left:0;right:0;top:63%;transform:translateY(-50%);display:flex;justify-content:center;padding:0 16px;font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace;pointer-events:none;transition:opacity .12s linear}
@@ -2227,7 +2227,7 @@ $("poModal").onclick = e => { if(e.target===$("poModal")) $("poModal").classList
 $("iCoin").onclick = e => { if(e&&e.stopPropagation) e.stopPropagation(); openPoShop(); };
 
 /* ================= 웨이브 클리어 → 도트 숲 로딩 화면 ================= */
-const LD_MS=4000;
+const LD_MS=1200;
 let ldOn=false,ldRaf=0,ldNext=null,ldWave=2,ldDots=1,ldDotIv=0,ldOutT=0;
 const ldEn=()=>((typeof curLang!=="undefined"?curLang:"ko")==="en");
 function ldRng(seed){let s=(seed>>>0)||1;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
@@ -2476,13 +2476,13 @@ function finishWaveLoad(){
   clearTimeout(ldOutT);
   ldOutT=setTimeout(()=>{                /* 2) 숲 배경을 걷어 다음 웨이브 화면을 드러낸다 */
     ov.classList.add("out");
-    ldOutT=setTimeout(()=>{              /* 3) 페이드(.26s)가 끝난 뒤 오버레이를 완전히 내린다 */
+    ldOutT=setTimeout(()=>{              /* 3) 페이드(.15s)가 끝난 뒤 오버레이를 완전히 내린다 */
       ov.classList.remove("on");ov.classList.remove("out");ov.classList.remove("stage2");
       ov.setAttribute("aria-hidden","true");
       const cv=$("loadC");try{cv.getContext("2d").clearRect(0,0,cv.width,cv.height)}catch(e){}
       ldOn=false;
-    },300);
-  },130);
+    },180);
+  },70);
 }
 {
   const __stBase=startStage;
