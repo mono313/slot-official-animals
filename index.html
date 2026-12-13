@@ -368,6 +368,32 @@ body.forest #itemBtn{background:#ffd34d;color:#2b2118;border-color:#111;--hi:#ff
 #stNext{padding:5px 14px;font-size:13px;line-height:1.2;background:#ffd34d;color:#241a05;border:3px solid #07090f;box-shadow:3px 3px 0 rgba(0,0,0,.55);--hi:#fff3c4;--lo:#c99a15;white-space:nowrap}
 #stNext:active{box-shadow:none;transform:translate(2px,2px)}
 @media(min-width:820px){#stTxt{font-size:18px;min-height:3.2em}#stBox{padding:18px 20px 12px}#stSkip{font-size:13px;padding:8px 16px}#stNext{font-size:15px;padding:7px 18px}#stName{font-size:13px;top:-19px}}
+/* ================= ⬆️ 웨이브 업그레이드 시스템 CSS ================= */
+#upRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#upRow .skipw{margin:0}
+#upBtn{display:flex;align-items:center;gap:6px;padding:6px 10px;font-size:13px;background:#ffd34d;color:#3a2a00;--hi:#fff3c4;--lo:#c99a15;white-space:nowrap}
+#upBtn b{font-size:13px;font-weight:700;line-height:1.1}
+#upBtn canvas{width:20px;height:20px;flex:0 0 auto;border:0;background:transparent;image-rendering:pixelated;image-rendering:crisp-edges}
+#upPip{font-size:10px;background:#3a2a00;color:#ffe96a;padding:1px 5px;border:2px solid #111;line-height:1.25;white-space:nowrap}
+#upBtn.done{background:#cfc7b2;color:#5a5446;--hi:#e6dfcb;--lo:#a89f88}
+#upBtn.done #upPip{background:#5a5446;color:#fff3c4}
+#upBtn.ready{animation:upPulse .9s steps(2) infinite}
+@keyframes upPulse{50%{filter:brightness(1.16) drop-shadow(0 0 7px #ffd34d)}}
+#upBadges{flex:1 1 100%;display:none;gap:7px;justify-content:center;align-items:center}
+#upBadges.on{display:flex}
+.upb{display:flex;align-items:center;gap:3px;background:#241a3a;color:#ffe96a;border:2px solid #111;padding:0 5px 0 2px;font-size:11px;line-height:1.5}
+.upb canvas{width:16px;height:16px;border:0;background:transparent;image-rendering:pixelated;image-rendering:crisp-edges}
+#upRow.pop{animation:upPop .55s steps(4) both}
+@keyframes upPop{0%{transform:translateY(14px) scale(.72);opacity:0}60%{transform:translateY(-3px) scale(1.05);opacity:1}100%{transform:none;opacity:1}}
+#uv{position:fixed;inset:0;z-index:26;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,3,12,.86);padding:12px;gap:14px}
+#uv.on{display:flex}
+#uvT{color:#ffe96a;font-size:17px;text-align:center;text-shadow:2px 2px 0 #000;line-height:1.3}
+#uvRow{display:flex;gap:10px;width:100%;max-width:560px;justify-content:center}
+#uvS{color:#d8cff5;font-size:11.5px;text-align:center;line-height:1.5;max-width:420px}
+#uvC{padding:6px 18px;font-size:13px;background:#fff8e6;color:#14142b;--hi:#fff;--lo:#d4cbb2}
+#uvRow .card3 .nm{font-size:13px;line-height:1.15}
+#uvRow .card3 .ds{font-size:11px;line-height:1.25}
+.card3 .uart{width:46%;aspect-ratio:1;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #14142b;background:repeating-linear-gradient(45deg,rgba(20,20,43,.07) 0 4px,transparent 4px 8px)}
 </style>
 </head>
 <body>
@@ -442,6 +468,12 @@ body.forest #itemBtn{background:#ffd34d;color:#2b2118;border-color:#111;--hi:#ff
 </div></div>
 
 <div id="cdv"><div id="cdt">🃏 카드를 한 장 골라요!</div><div id="cdrow"></div><button id="cdre" class="pri"></button></div>
+<div id="uv" role="dialog" aria-label="업그레이드">
+  <div id="uvT">업그레이드 카드를 골라요!</div>
+  <div id="uvRow"></div>
+  <div id="uvS">고른 효과는 이번 모험 내내 쌓여요 · 웨이브마다 무료 1회</div>
+  <button id="uvC">닫기</button>
+</div>
 <div id="rv"><canvas id="rvc" width="160" height="90"></canvas><div id="rvt"></div></div>
 <div id="loadOv" aria-hidden="true"><canvas id="loadC"></canvas>
   <div class="ldWrap"><div class="ldPlate">
@@ -488,7 +520,12 @@ body.forest #itemBtn{background:#ffd34d;color:#2b2118;border-color:#111;--hi:#ff
   <div id="keyBar" aria-label="열쇠 슬롯"><span class="klbl">열쇠</span><div class="kslot" id="ks0"><canvas width="10" height="14"></canvas><span class="knum">1</span></div><div class="kslot" id="ks1"><canvas width="10" height="14"></canvas><span class="knum">2</span></div><div class="kslot" id="ks2"><canvas width="10" height="14"></canvas><span class="knum">3</span></div><span id="keyCnt">0/3</span><button id="itemBtn" title="희귀 아이템">🎁 <b id="itemCnt">0</b></button></div>
   <div id="bw"><canvas id="cB" width="160" height="90"></canvas><canvas id="cFx"></canvas></div>
   <div id="log"></div>
-  <div id="sk"></div><button class="pxb skipw" id="skipW">⏭ Skip Wave</button>
+  <div id="sk"></div>
+  <div id="upRow">
+    <button class="pxb" id="upBtn"><canvas id="upIc" width="16" height="16"></canvas><b id="upLbl">업그레이드</b><span id="upPip">무료</span></button>
+    <button class="pxb skipw" id="skipW">⏭ Skip Wave</button>
+    <div id="upBadges"></div>
+  </div>
   <div id="ab"><div class="abc" id="abC"></div><div class="abc" id="abP"></div><div class="abw" id="abW"></div></div>
 </div>
 
@@ -610,7 +647,7 @@ function mkPet(sym){const rar=RARS[sym];
   else{let i=rnd(4);while(pts-->0){st[KEYS[i%4]]++;i++}}
   return{sym,rar,st,name:RAR[rar]+" "+PETS[sym].n}
 }
-const eff=()=>{const s=G.gl?G.gl.st:{ins:0,foc:0,men:0,luk:0},b=typeof abStat==="function"?abStat():null;return b?{ins:s.ins+b.ins,foc:s.foc+b.foc,men:s.men+b.men,luk:s.luk+b.luk}:s};
+const eff=()=>{const s=G.gl?G.gl.st:{ins:0,foc:0,men:0,luk:0},b=typeof abStat==="function"?abStat():null,u=upL("luk")*2;const o=b?{ins:s.ins+b.ins,foc:s.foc+b.foc,men:s.men+b.men,luk:s.luk+b.luk}:{ins:s.ins,foc:s.foc,men:s.men,luk:s.luk};return u?{ins:o.ins,foc:o.foc,men:o.men,luk:o.luk+u}:o};
 const statHtml=g=>KEYS.map(k=>'<div class="stat"><b>'+KN[k]+'</b><i style="width:'+(g.st[k]*14)+'px"></i> '+g.st[k]+'</div>').join("");
 
 /* ---------- 슬롯 ---------- */
@@ -660,7 +697,7 @@ $("next").onclick=()=>startStage();
 let mon={hp:0,max:0},mFill=1,mTrail=1,mHold=0,cd=[0,0,0],FX=null,MA=null,busy2=false,shake=0,hurtT=0,dying=0,popups=[];
 const wait=n=>new Promise(r=>{const s=t,id=RUNID;const iv=setInterval(()=>{if(RUNID!==id){clearInterval(iv);return}if(t-s>=n){clearInterval(iv);r()}},16)});
 const sk=i=>PETS[G.gl.sym].sk[i];
-const pw=s=>Math.round(s.p*(1+eff().ins*.12)*(1+(G.lv-1)*.07)*(1+.15*cardN("atk")));
+const pw=s=>Math.round(s.p*(1+eff().ins*.12)*(1+(G.lv-1)*.07)*(1+.15*cardN("atk"))*(1+.04*upL("chest")));
 const cdE=s=>s.cd?Math.max(1,s.cd-Math.floor(eff().foc/2)-Math.floor(cardN("cool"))):0;
 function logIt(s){$("log").textContent=s}
 let hpPrev=100;
@@ -695,7 +732,7 @@ function startStage(){
 async function use(i,wp,wk){
   if(busy2||(!wp&&cd[i]>0))return;busy2=true;btns();const s=wp?{n:wp.n,p:wp.p,cd:wp.cd,fx:wp.fx}:sk(i),e=eff();
   let dmg=pw(s),crit=false;if(wp)dmg=Math.round(dmg*(1+.25*cardN("wpn")));if(isBoss(G.stage))dmg=Math.round(dmg*(1+.2*cardN("boss")));if(G.atkB>0)dmg=Math.round(dmg*1.5);if(abFlat("opener")&&G.turn===0)dmg=Math.round(dmg*(1+abFlat("opener")/100));if(abFlat("rage")&&G.hp<G.max*.4)dmg=Math.round(dmg*(1+abFlat("rage")/100));
-  if(dmg>0){crit=Math.random()<Math.min(.9,e.luk*.08+.1*cardN("crit")+(G.critB?.3:0))||(s.crit&&Math.random()<.5);if(crit)dmg=Math.round(dmg*(1.6+.3*cardN("cdmg")))}
+  if(dmg>0){crit=Math.random()<Math.min(.9,e.luk*.08+.1*cardN("crit")+(G.critB?.3:0)+.1*upL("crit"))||(s.crit&&Math.random()<.5);if(crit)dmg=Math.round(dmg*(1.6+.3*cardN("cdmg")+.2*upL("crit")))}
   FX={k:s.fx,f:0,dmg,crit,self:s.fx==="wave"||s.fx==="shield"};
   logIt(wp?wp.e+" ‘"+s.n+"’ 공격!":G.gl.name+"의 ‘"+s.n+"’ 발사!");sfxLaunch(s.fx);
   await wait(40);
@@ -1471,13 +1508,13 @@ function hud(){$("hStage").textContent=(G.isChest?"💰 BONUS":isBoss(G.stage)?"
   hpUI();$("hCoin").innerHTML="🪙 "+(G.gold||0)+" · "+fg()+" "+G.coins+"포"}
 async function win(){
   const bs=isBoss(G.stage);
-  const coinGain=Math.round((bs?30+G.stage*4:10+G.stage*2)*(1+eff().luk*.2+.25*cardN("coin")));
-  const poDrop=bs?(8+abFlat("bossPo")):((Math.random()<0.2?1:0)+abFlat("po"));
+  const coinGain=Math.round((bs?30+G.stage*4:10+G.stage*2)*(1+eff().luk*.2+.25*cardN("coin")+.1*upL("luk")));
+  const poDrop=bs?(8+abFlat("bossPo")):((Math.random()<0.2+0.02*upL("luk")?1:0)+abFlat("po"));
   G.gold=(G.gold||0)+coinGain;G.coins+=poDrop;G.score+=mon.max*10+G.hp*5+G.stage*50;dying=36;
   const poTxt=poDrop>0?" · 🐸+"+poDrop+"포!":"";
   logIt(bs?"👑 보스 격파! +"+coinGain+"코인"+poTxt:"🎉 "+monName(G.stage)+" 격파! +"+coinGain+"코인"+poTxt);
   vict=110;bubT=110;bubBoss=bs;bubTxt="";if(bs)fanfare(2);else sfxGood();jingle("win");hud();await wait(110);
-  if(!bs&&Math.random()<.25+abFlat("chest")/100)G.chestNext=1;
+  if(!bs&&Math.random()<.25+abFlat("chest")/100+.05*upL("chest"))G.chestNext=1;
   if(G.skipCd>0)G.skipCd--;G.stage++;G.lv++;G.max+=3;META.coins=G.coins;META.gold=G.gold;META.potions=G.pot;metaSave();
   G.hp=bs?G.max:Math.min(G.max,G.hp+6+abFlat("heal"));openSlot(false)}
 async function winChest(){
@@ -1669,7 +1706,7 @@ const TRD=[["불꽃 열쇠 수호자","Flame Key Guardian"],["사파이어 열�
 ["전투에서 만나면 공개돼요","Meet it in battle to reveal"],["보물상자 몬스터","Treasure Chest Monster"],
 ["불꽃 열쇠 수호자","Flame Key Guardian"],["사파이어 열쇠 수호자","Sapphire Key Guardian"],["에메랄드 열쇠 수호자","Emerald Key Guardian"],
 ["수호자","Guardian"],["보스","Boss"],["특수","Special"],
-["에픽","Epic"],["레전더리","Legendary"],["신화","Mythic"],["레어","Rare"],["웨이브가 끝없이 이어지고 갈수록 몬스터가 강해져요. 5웨이브마다 보스가 나오고, 보스를 잡으면 코인을 옹창 줘요! 웨이브를 넘길수록 레벨도 올라요", "Waves never end and monsters keep getting stronger. A boss shows up every 5 waves and drops tons of Po! You level up with every wave."], ["슬롯을 돌려 펫을 만나요 (일반·희귀·영웅·전설 12종! 좋은 펫이 나오면 특별한 연출이 나와요)", "Spin the slot to meet pets (Common · Rare · Epic · Legendary! Good pulls get a special show)"], ["펫마다 스킬 3개가 있어요. 스킬을 골라 발사하면 펫이 움직이며 공격해요", "Every pet has 3 skills. Pick one to fire and your pet attacks!"], ["능력치: 지혜=스킬 위력, 인내=쿨타임 감소, 체력=받는 피해 감소, 행운=치명타·코인", "Stats: Wisdom=skill power, Patience=less cooldown, Vitality=less damage taken, Luck=crits & Po"], ["음악과 스킬 효과음이 나와요 (오른쪽 위 버튼으로 끄고 켤 수 있어요)", "Music and skill sounds play (toggle with the icon at the top right)"], ["카드 한 장을 눌러 능력을 골라요! 새로고침으로 다시 뽑아도 돼요", "Tap a card to pick an ability! You can refresh to redraw."], ["보유한 무기가 없어요. 상인에게서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the merchant first!"], ["보유한 무기가 없어요. 상점에서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the shop first!"], ["숨어 있던 보물상자가 튀어나왔다! 해치우면 코인과 포를 줘요", "A hidden treasure chest jumped out! Beat it to earn Coins & Po"], ["게임을 시작하면 무기와 물약이 아래 바에 장착돼요", "Weapons and potions get equipped in the bottom bar when you start"], ["능력 카드 없음 · 웨이브 중간에 카드가 나타나요", "No ability cards · Cards appear mid-wave"], ["게임을 시작하면 이 무기들이 아래 바에 장착돼요", "These weapons get equipped in the bottom bar when you start"], ["아래 바의 무기와 물약도 눌러서 쓸 수 있어요!", "Tap the weapons and potions in the bottom bar to use them!"], ["소리가 안 들리면 화면을 한 번 터치해 주세요", "No sound? Tap the screen once."], ["포 · 최대 Lv5 · Lv3부터 쿨타임 -1", "Po · Max Lv5 · Lv3+: cooldown -1"], ["최대 Lv5 · Lv3부터 쿨타임 -1", "Max Lv5 · Lv3+: cooldown -1"], ["숲에서 스킬을 발사해 몬스터를 물리쳐요!", "then fire skills at monsters in the forest!"], ["물약 없음 · 상인에게서 살 수 있어요", "No potions · Buy them from the merchant"], ["펫을 동료로 맞이하면 시작할 수 있어요", "Recruit a pet to get started"], ["펫이 나오면 동료로 맞이하기를 눌러요!", "When a pet appears, tap Recruit!"], ["스킬 버튼을 눌러 몬스터를 공격해요!", "Tap a skill button to attack the monster!"], ["은(는) 기절해서 움직이지 못했어요!", " is stunned and can't move!"], ["게임 시작을 눌러 모험을 시작해요!", "Press Start Game to begin your adventure!"], ["WAVE 시작 버튼을 눌러 전투를 시작해요!", "Press the WAVE START button to begin the battle!"], ["의 공격! 하지만 방벽이 막았어요!", "'s attack! But the barrier blocked it!"], ["이(가) 나타났다! 스킬을 골라요", " appeared! Pick a skill"], ["슬롯을 돌려 AI 펫을 뽑고,", "Spin the slot to get AI pets,"], ["(즉시 회복)", "(instant heal)"], ["이번 웨이브 치명타 +30%", "This wave: crit +30%"], ["첫 번째 SPIN은 무료예요", "First SPIN is free"], ["펫과 함께 숲을 지키는 모험", "An adventure to protect the forest with your pets"], ["SPIN 버튼을 눌러 펫을 뽑아요!", "Press SPIN to draw a pet!"], ["웨이브 첫 공격 2회 무효", "Blocks the first 2 attacks each wave"], ["웨이브 첫 공격 무효", "Blocks the first attack each wave"], ["모든 공격 위력 +15%", "All attack power +15%"], ["모든 공격 위력 +", "All attack power +"], ["슬롯에서 만나면 공개돼요", "Meet it in the slot to reveal"], ["에서 쓰러졌어요", " - you fell"], ["쓰러졌어요", "fell"], ["몬스터 공격 1회 무효", "Blocks 1 monster attack"], ["3번 공격 위력 +50%", "Next 3 attacks +50% power"], ["번 공격 위력 +50%", "Next attacks +50% power"], ["보물상자 몬스터 격파!", "Treasure Chest Monster defeated!"], ["보스에게 피해 +", "Boss damage +"], ["상인에게 대답해 주세요", "Please answer the merchant"], ["아직 동료 펫이 없어요", "No companion pet yet"], ["준 피해의 10% 회복", "Heal 10% of damage dealt"], ["준 피해의 ", "Heal "], ["% 회복", "% of damage dealt"], ["카드를 한 장 골라요!", "Pick a card!"], ["클리어! 새 펫 만나기", " cleared! Meet a new pet"], ["턴마다 HP +1 회복", "Each turn: +1 HP"], ["턴마다 HP +", "Each turn: +"], [" 회복", " HP"], ["HP +16 회복", "Restore 16 HP"], ["HP +8 회복", "Restore 8 HP"], ["보스 격파! 코인 +", "Boss defeated! Po +"], ["보스 격파! 포 +", "Boss defeated! Po +"], [" 대량 획득!", " big haul!"], ["치명타 피해 +", "Crit damage +"], ["치명타 확률 +", "Crit chance +"], ["모든 쿨타임 초기화", "Reset all cooldowns"], ["보물상자를 열었다!", "Chest opened!"], ["대박! 보물이다!", "Jackpot! Treasure!"], ["대박! ", "Jackpot! "], ["격파! +", " defeated! +"], ["스킬: ", "Skills: "], ["최고 기록 WAVE", "Best record WAVE"], ["코인 획득 +", "Coin gain +"], ["포 획득 +", "Po gain +"], ["튜토리얼 다시 보기", "Replay Tutorial"], ["다음 강화에 -1", "next upgrade: -1"], ["몬스터를 잡았다!", "Monster defeated!"], ["보스를 잡았다!", "Boss defeated!"], ["윽 쓰러졌다..", "Ugh... I'm down.."], ["첫 펫을 만나요!", "Meet your first pet!"], ["포 · 무기 슬롯", "Po · Weapon slots"], ["무기 위력 +", "Weapon power +"], ["게임 방법 보기", "How to Play"], ["동료로 맞이하기", "Recruit"], ["받는 피해 -", "Damage taken -"], ["보물상자 몬스터", "Treasure Chest Monster"], ["소리 켜기/끄기", "Toggle sound"], ["스킬 쿨타임 -", "Skill cooldown -"], ["최대 HP +", "Max HP +"], ["웨이브 · 점수 ", " waves · Score "], ["클리어 웨이브", "Waves cleared"], ["탭하면 계속해요", "Tap to continue"], ["의 공격! -", "'s attack! -"], ["의 ‘", "'s ‘"], ["’ 발사!", "’ fired!"], [" 공격!", " attack!"], [" 사용! ", " used! "], [" 합류!", " joined!"], [" 유지", " kept"], ["현재 동료: ", "Current companion: "], ["카드 획득:", "Card gained:"], ["카드 획득", "Card gained"], ["전설 획득!", "Legendary obtained!"], ["영웅 획득!", "Epic obtained!"], ["새로고침 (", "Refresh ("], ["회)", " left)"], ["SPIN 비용 ", "SPIN cost "], ["코인 · 보유 ", "Coins · Have "], ["포 · 보유 ", "Po · Have "], ["보유 코인 ", "Po: "], ["발견 ", "Found "], ["무기 슬롯 ", "Weapon slots "], [" 시작 ▶", " Start ▶"], ["⚠️ 보스 웨이브 ", "⚠️ BOSS WAVE "], [" — 무기", " — Weapons"], [" — 물약", " — Potions"], ["어서오세요", "Welcome!"], ["상점에 가시겠습니까?", "Would you like to visit the shop?"], ["클리어 ", "Cleared "], ["다시 도전", "Try Again"], ["판매 +", "Sell +"], ["보유중)", "owned)"], ["그대로 두기", "Keep"], ["보내주기", "Release"], ["보냈어요", "Released"], ["슬롯 가득", "Slots full"], ["빈 슬롯", "Empty slot"], ["준비", "READY"], ["서리 늑대", "Frost Wolf"], ["태양 사자", "Sun Lion"], ["황금 용", "Golden Dragon"], ["아기 용", "Baby Dragon"], ["올빼미", "Owl"], ["거북이", "Turtle"], ["곰돌이", "Bear"], ["토끼", "Rabbit"], ["구미호", "Nine-Tailed Fox"], ["여우", "Fox"], ["늑대", "Wolf"], ["펭귄", "Penguin"], ["유니콘", "Unicorn"], ["불사조", "Phoenix"], ["고슴도치", "Hedgehog"], ["다람쥐", "Squirrel"], ["개구리", "Frog"], ["사슴", "Deer"], ["호랑이", "Tiger"], ["눈표범", "Snow Leopard"], ["그리폰", "Griffin"], ["썬더캣", "Thundercat"], ["깃털 폭풍", "Feather Storm"], ["달빛 급강하", "Moonlit Dive"], ["지혜의 눈", "Eye of Wisdom"], ["물방울 탄", "Bubble Shot"], ["등껍질 회전", "Shell Spin"], ["치유의 파도", "Healing Wave"], ["곰 발톱", "Bear Claw"], ["대지 강타", "Earth Smash"], ["겨울잠 방벽", "Hibernation Wall"], ["토끼 펀치", "Bunny Punch"], ["행운의 클로버", "Lucky Clover"], ["달토끼 점프", "Moon Hop"], ["불꽃 숨결", "Flame Breath"], ["용의 포효", "Dragon Roar"], ["드래곤 블라스트", "Dragon Blast"], ["여우불 난무", "Foxfire Dance"], ["여우불", "Foxfire"], ["환영 분신", "Phantom Clone"], ["여우구슬", "Fox Orb"], ["할퀴기", "Slash"], ["달빛 울음", "Moon Howl"], ["질풍 돌진", "Gale Rush"], ["얼음 구슬", "Ice Orb"], ["빙판 미끄럼", "Ice Slide"], ["눈보라 방벽", "Blizzard Wall"], ["무지개 빛", "Rainbow Beam"], ["뿔 돌진", "Horn Charge"], ["치유의 빛", "Healing Light"], ["불씨 폭풍", "Ember Storm"], ["화염 급강하", "Flame Dive"], ["불사조의 재탄생", "Phoenix Rebirth"], ["아홉 꼬리 베기", "Nine-Tail Slash"], ["달빛 환술", "Moon Illusion"], ["황금 숨결", "Golden Breath"], ["천둥 강하", "Thunder Fall"], ["별똥별 낙하", "Meteor Fall"], ["가시 구슬", "Spike Ball"], ["몸통 박치기", "Body Slam"], ["가시 방어", "Spike Guard"], ["도토리 탄", "Acorn Shot"], ["꼬리 휘두르기", "Tail Whip"], ["비축 간식", "Stored Snack"], ["개굴 폭탄", "Ribbit Bomb"], ["점프 압착", "Leap Crush"], ["개굴 합창", "Ribbit Chorus"], ["뿔 찌르기", "Antler Stab"], ["행운의 도약", "Lucky Leap"], ["숲의 축복", "Forest Blessing"], ["호랑이 발톱", "Tiger Claw"], ["맹호 포효", "Tiger Roar"], ["번개 도약", "Lightning Leap"], ["눈덩이", "Snowball"], ["설원 질주", "Snowfield Dash"], ["얼음 숨결", "Frost Breath"], ["폭풍 날개", "Storm Wings"], ["급강하 발톱", "Diving Talons"], ["하늘의 심판", "Sky Judgment"], ["전기 발톱", "Electric Claw"], ["번개 질주", "Lightning Dash"], ["방전", "Discharge"], ["태양 발톱", "Sun Claw"], ["일광 포효", "Sunlight Roar"], ["정오의 태양", "Noon Sun"], ["서리 송곳니", "Frost Fang"], ["눈보라 질주", "Blizzard Dash"], ["절대 영도", "Absolute Zero"], ["숲속 슬라임", "Forest Slime"], ["들판 고블린", "Field Goblin"], ["바위 오크", "Rock Orc"], ["호수 드래곤", "Lake Dragon"], ["슬라임", "Slime"], ["고블린", "Goblin"], ["오크", "Orc"], ["트롤", "Troll"], ["늑대인간", "Werewolf"], ["골렘", "Golem"], ["리치", "Lich"], ["키메라", "Chimera"], ["와이번", "Wyvern"], ["데스나이트", "Death Knight"], ["숲의 대마왕", "Forest Overlord"], ["불의 거인", "Fire Giant"], ["서리 여왕", "Frost Queen"], ["심연의 군주", "Abyss Lord"], ["폭풍 와이번", "Storm Wyvern"], ["공격 강화", "Attack Boost"], ["예리한 눈", "Keen Eye"], ["급소 가격", "Weak Spot"], ["재충전", "Recharge"], ["단단한 피부", "Tough Skin"], ["생명력", "Vitality"], ["숲의 가호", "Forest Grace"], ["황금 손", "Golden Hand"], ["선제 방어", "First Guard"], ["흡혈", "Vampirism"], ["보스 사냥꾼", "Boss Hunter"], ["무기 숙련", "Weapon Mastery"], ["큰 체력 물약", "Large Health Potion"], ["체력 물약", "Health Potion"], ["공격 물약", "Attack Potion"], ["방어 물약", "Defense Potion"], ["쿨타임 물약", "Cooldown Potion"], ["행운 물약", "Luck Potion"], ["마법봉", "Magic Wand"], ["카타나", "Katana"], ["대포", "Cannon"], ["단검", "Dagger"], ["도끼", "Axe"], ["일반", "Common"], ["희귀", "Rare"], ["영웅", "Epic"], ["전설", "Legendary"], ["지혜", "Wisdom"], ["인내", "Patience"], ["체력", "Vitality"], ["행운", "Luck"], ["스킬 위력, 인내", "skill power, Patience"], ["게임 방법", "How to Play"], ["게임 시작", "Start Game"], ["무기 강화", "Upgrade"], ["펫 도감", "Pet Dex"], ["시작화면", "Home"], ["돌아가기", "Back"], ["뒤로가기", "Back"], ["뒤로", "Back"], ["도감", "Dex"], ["상점", "Shop"], ["상인", "Merchant"], ["아니오", "No"], ["네", "Yes"], ["구매", "Buy"], ["물약", "Potions"], ["무기", "Weapons"], ["쿨타임", "Cooldown"], ["위력 ", "Power "], ["치유 ", "Heal "], ["방벽", "Barrier"], ["기절", "Stun"], ["쿨 ", "CD "], ["치명타!)", "CRIT!)"], [" 피해", " damage"], ["치명타", "Crit"], ["피해", "damage"], ["최고 점수", "Best score"], ["점수", "Score"], ["최고", "Best"], ["최대", "Max"], ["클리어!", "cleared!"], ["클리어", "Cleared"], ["코인", "Coins"], ["펫", "Pet"], ["포", "Po"], ["턴", "T"], ["강화 ", "Upgrade "], ["강화", "Upgrade"], ["보유", "Owned"], ["보스 출현! ", "Boss appears! "], ["썬더캐", "Thundercat"], ["소리", "Sound"], ["펫 슬롯", "Pet Slot"], ["다음 ▶", "Next ▶"], ["웨이브", "waves"], ["검", "Sword"], ["창", "Spear"], ["활", "Bow"], ["의", "'s"]];
+["에픽","Epic"],["레전더리","Legendary"],["신화","Mythic"],["레어","Rare"],["웨이브가 끝없이 이어지고 갈수록 몬스터가 강해져요. 5웨이브마다 보스가 나오고, 보스를 잡으면 코인을 옹창 줘요! 웨이브를 넘길수록 레벨도 올라요", "Waves never end and monsters keep getting stronger. A boss shows up every 5 waves and drops tons of Po! You level up with every wave."], ["슬롯을 돌려 펫을 만나요 (일반·희귀·영웅·전설 12종! 좋은 펫이 나오면 특별한 연출이 나와요)", "Spin the slot to meet pets (Common · Rare · Epic · Legendary! Good pulls get a special show)"], ["펫마다 스킬 3개가 있어요. 스킬을 골라 발사하면 펫이 움직이며 공격해요", "Every pet has 3 skills. Pick one to fire and your pet attacks!"], ["능력치: 지혜=스킬 위력, 인내=쿨타임 감소, 체력=받는 피해 감소, 행운=치명타·코인", "Stats: Wisdom=skill power, Patience=less cooldown, Vitality=less damage taken, Luck=crits & Po"], ["음악과 스킬 효과음이 나와요 (오른쪽 위 버튼으로 끄고 켤 수 있어요)", "Music and skill sounds play (toggle with the icon at the top right)"], ["카드 한 장을 눌러 능력을 골라요! 새로고침으로 다시 뽑아도 돼요", "Tap a card to pick an ability! You can refresh to redraw."], ["보유한 무기가 없어요. 상인에게서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the merchant first!"], ["보유한 무기가 없어요. 상점에서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the shop first!"], ["숨어 있던 보물상자가 튀어나왔다! 해치우면 코인과 포를 줘요", "A hidden treasure chest jumped out! Beat it to earn Coins & Po"], ["게임을 시작하면 무기와 물약이 아래 바에 장착돼요", "Weapons and potions get equipped in the bottom bar when you start"], ["능력 카드 없음 · 웨이브 중간에 카드가 나타나요", "No ability cards · Cards appear mid-wave"], ["게임을 시작하면 이 무기들이 아래 바에 장착돼요", "These weapons get equipped in the bottom bar when you start"], ["아래 바의 무기와 물약도 눌러서 쓸 수 있어요!", "Tap the weapons and potions in the bottom bar to use them!"], ["소리가 안 들리면 화면을 한 번 터치해 주세요", "No sound? Tap the screen once."], ["포 · 최대 Lv5 · Lv3부터 쿨타임 -1", "Po · Max Lv5 · Lv3+: cooldown -1"], ["최대 Lv5 · Lv3부터 쿨타임 -1", "Max Lv5 · Lv3+: cooldown -1"], ["숲에서 스킬을 발사해 몬스터를 물리쳐요!", "then fire skills at monsters in the forest!"], ["물약 없음 · 상인에게서 살 수 있어요", "No potions · Buy them from the merchant"], ["펫을 동료로 맞이하면 시작할 수 있어요", "Recruit a pet to get started"], ["펫이 나오면 동료로 맞이하기를 눌러요!", "When a pet appears, tap Recruit!"], ["스킬 버튼을 눌러 몬스터를 공격해요!", "Tap a skill button to attack the monster!"], ["은(는) 기절해서 움직이지 못했어요!", " is stunned and can't move!"], ["게임 시작을 눌러 모험을 시작해요!", "Press Start Game to begin your adventure!"], ["WAVE 시작 버튼을 눌러 전투를 시작해요!", "Press the WAVE START button to begin the battle!"], ["의 공격! 하지만 방벽이 막았어요!", "'s attack! But the barrier blocked it!"], ["이(가) 나타났다! 스킬을 골라요", " appeared! Pick a skill"], ["슬롯을 돌려 AI 펫을 뽑고,", "Spin the slot to get AI pets,"], ["(즉시 회복)", "(instant heal)"], ["이번 웨이브 치명타 +30%", "This wave: crit +30%"], ["첫 번째 SPIN은 무료예요", "First SPIN is free"], ["펫과 함께 숲을 지키는 모험", "An adventure to protect the forest with your pets"], ["SPIN 버튼을 눌러 펫을 뽑아요!", "Press SPIN to draw a pet!"], ["웨이브 첫 공격 2회 무효", "Blocks the first 2 attacks each wave"], ["웨이브 첫 공격 무효", "Blocks the first attack each wave"], ["모든 공격 위력 +15%", "All attack power +15%"], ["모든 공격 위력 +", "All attack power +"], ["슬롯에서 만나면 공개돼요", "Meet it in the slot to reveal"], ["에서 쓰러졌어요", " - you fell"], ["쓰러졌어요", "fell"], ["몬스터 공격 1회 무효", "Blocks 1 monster attack"], ["3번 공격 위력 +50%", "Next 3 attacks +50% power"], ["번 공격 위력 +50%", "Next attacks +50% power"], ["보물상자 몬스터 격파!", "Treasure Chest Monster defeated!"], ["보스에게 피해 +", "Boss damage +"], ["상인에게 대답해 주세요", "Please answer the merchant"], ["아직 동료 펫이 없어요", "No companion pet yet"], ["준 피해의 10% 회복", "Heal 10% of damage dealt"], ["준 피해의 ", "Heal "], ["% 회복", "% of damage dealt"], ["카드를 한 장 골라요!", "Pick a card!"], ["클리어! 새 펫 만나기", " cleared! Meet a new pet"], ["턴마다 HP +1 회복", "Each turn: +1 HP"], ["턴마다 HP +", "Each turn: +"], [" 회복", " HP"], ["HP +16 회복", "Restore 16 HP"], ["HP +8 회복", "Restore 8 HP"], ["보스 격파! 코인 +", "Boss defeated! Po +"], ["보스 격파! 포 +", "Boss defeated! Po +"], [" 대량 획득!", " big haul!"], ["치명타 피해 +", "Crit damage +"], ["치명타 확률 +", "Crit chance +"], ["모든 쿨타임 초기화", "Reset all cooldowns"], ["보물상자를 열었다!", "Chest opened!"], ["대박! 보물이다!", "Jackpot! Treasure!"], ["대박! ", "Jackpot! "], ["격파! +", " defeated! +"], ["스킬: ", "Skills: "], ["최고 기록 WAVE", "Best record WAVE"], ["코인 획득 +", "Coin gain +"], ["포 획득 +", "Po gain +"], ["튜토리얼 다시 보기", "Replay Tutorial"], ["다음 강화에 -1", "next upgrade: -1"], ["몬스터를 잡았다!", "Monster defeated!"], ["보스를 잡았다!", "Boss defeated!"], ["윽 쓰러졌다..", "Ugh... I'm down.."], ["첫 펫을 만나요!", "Meet your first pet!"], ["포 · 무기 슬롯", "Po · Weapon slots"], ["무기 위력 +", "Weapon power +"], ["게임 방법 보기", "How to Play"], ["동료로 맞이하기", "Recruit"], ["받는 피해 -", "Damage taken -"], ["보물상자 몬스터", "Treasure Chest Monster"], ["소리 켜기/끄기", "Toggle sound"], ["스킬 쿨타임 -", "Skill cooldown -"], ["최대 HP +", "Max HP +"], ["웨이브 · 점수 ", " waves · Score "], ["클리어 웨이브", "Waves cleared"], ["탭하면 계속해요", "Tap to continue"], ["의 공격! -", "'s attack! -"], ["의 ‘", "'s ‘"], ["’ 발사!", "’ fired!"], [" 공격!", " attack!"], [" 사용! ", " used! "], [" 합류!", " joined!"], [" 유지", " kept"], ["현재 동료: ", "Current companion: "], ["카드 획득:", "Card gained:"], ["카드 획득", "Card gained"], ["전설 획득!", "Legendary obtained!"], ["영웅 획득!", "Epic obtained!"], ["새로고침 (", "Refresh ("], ["회)", " left)"], ["SPIN 비용 ", "SPIN cost "], ["코인 · 보유 ", "Coins · Have "], ["포 · 보유 ", "Po · Have "], ["보유 코인 ", "Po: "], ["발견 ", "Found "], ["무기 슬롯 ", "Weapon slots "], [" 시작 ▶", " Start ▶"], ["⚠️ 보스 웨이브 ", "⚠️ BOSS WAVE "], [" — 무기", " — Weapons"], [" — 물약", " — Potions"], ["어서오세요", "Welcome!"], ["상점에 가시겠습니까?", "Would you like to visit the shop?"], ["클리어 ", "Cleared "], ["다시 도전", "Try Again"], ["판매 +", "Sell +"], ["보유중)", "owned)"], ["그대로 두기", "Keep"], ["보내주기", "Release"], ["보냈어요", "Released"], ["슬롯 가득", "Slots full"], ["빈 슬롯", "Empty slot"], ["준비", "READY"], ["서리 늑대", "Frost Wolf"], ["태양 사자", "Sun Lion"], ["황금 용", "Golden Dragon"], ["아기 용", "Baby Dragon"], ["올빼미", "Owl"], ["거북이", "Turtle"], ["곰돌이", "Bear"], ["토끼", "Rabbit"], ["구미호", "Nine-Tailed Fox"], ["여우", "Fox"], ["늑대", "Wolf"], ["펭귄", "Penguin"], ["유니콘", "Unicorn"], ["불사조", "Phoenix"], ["고슴도치", "Hedgehog"], ["다람쥐", "Squirrel"], ["개구리", "Frog"], ["사슴", "Deer"], ["호랑이", "Tiger"], ["눈표범", "Snow Leopard"], ["그리폰", "Griffin"], ["썬더캣", "Thundercat"], ["깃털 폭풍", "Feather Storm"], ["달빛 급강하", "Moonlit Dive"], ["지혜의 눈", "Eye of Wisdom"], ["물방울 탄", "Bubble Shot"], ["등껍질 회전", "Shell Spin"], ["치유의 파도", "Healing Wave"], ["곰 발톱", "Bear Claw"], ["대지 강타", "Earth Smash"], ["겨울잠 방벽", "Hibernation Wall"], ["토끼 펀치", "Bunny Punch"], ["행운의 클로버", "Lucky Clover"], ["달토끼 점프", "Moon Hop"], ["불꽃 숨결", "Flame Breath"], ["용의 포효", "Dragon Roar"], ["드래곤 블라스트", "Dragon Blast"], ["여우불 난무", "Foxfire Dance"], ["여우불", "Foxfire"], ["환영 분신", "Phantom Clone"], ["여우구슬", "Fox Orb"], ["할퀴기", "Slash"], ["달빛 울음", "Moon Howl"], ["질풍 돌진", "Gale Rush"], ["얼음 구슬", "Ice Orb"], ["빙판 미끄럼", "Ice Slide"], ["눈보라 방벽", "Blizzard Wall"], ["무지개 빛", "Rainbow Beam"], ["뿔 돌진", "Horn Charge"], ["치유의 빛", "Healing Light"], ["불씨 폭풍", "Ember Storm"], ["화염 급강하", "Flame Dive"], ["불사조의 재탄생", "Phoenix Rebirth"], ["아홉 꼬리 베기", "Nine-Tail Slash"], ["달빛 환술", "Moon Illusion"], ["황금 숨결", "Golden Breath"], ["천둥 강하", "Thunder Fall"], ["별똥별 낙하", "Meteor Fall"], ["가시 구슬", "Spike Ball"], ["몸통 박치기", "Body Slam"], ["가시 방어", "Spike Guard"], ["도토리 탄", "Acorn Shot"], ["꼬리 휘두르기", "Tail Whip"], ["비축 간식", "Stored Snack"], ["개굴 폭탄", "Ribbit Bomb"], ["점프 압착", "Leap Crush"], ["개굴 합창", "Ribbit Chorus"], ["뿔 찌르기", "Antler Stab"], ["행운의 도약", "Lucky Leap"], ["숲의 축복", "Forest Blessing"], ["호랑이 발톱", "Tiger Claw"], ["맹호 포효", "Tiger Roar"], ["번개 도약", "Lightning Leap"], ["눈덩이", "Snowball"], ["설원 질주", "Snowfield Dash"], ["얼음 숨결", "Frost Breath"], ["폭풍 날개", "Storm Wings"], ["급강하 발톱", "Diving Talons"], ["하늘의 심판", "Sky Judgment"], ["전기 발톱", "Electric Claw"], ["번개 질주", "Lightning Dash"], ["방전", "Discharge"], ["태양 발톱", "Sun Claw"], ["일광 포효", "Sunlight Roar"], ["정오의 태양", "Noon Sun"], ["서리 송곳니", "Frost Fang"], ["눈보라 질주", "Blizzard Dash"], ["절대 영도", "Absolute Zero"], ["숲속 슬라임", "Forest Slime"], ["들판 고블린", "Field Goblin"], ["바위 오크", "Rock Orc"], ["호수 드래곤", "Lake Dragon"], ["슬라임", "Slime"], ["고블린", "Goblin"], ["오크", "Orc"], ["트롤", "Troll"], ["늑대인간", "Werewolf"], ["골렘", "Golem"], ["리치", "Lich"], ["키메라", "Chimera"], ["와이번", "Wyvern"], ["데스나이트", "Death Knight"], ["숲의 대마왕", "Forest Overlord"], ["불의 거인", "Fire Giant"], ["서리 여왕", "Frost Queen"], ["심연의 군주", "Abyss Lord"], ["폭풍 와이번", "Storm Wyvern"], ["공격 강화", "Attack Boost"], ["예리한 눈", "Keen Eye"], ["급소 가격", "Weak Spot"], ["재충전", "Recharge"], ["단단한 피부", "Tough Skin"], ["생명력", "Vitality"], ["숲의 가호", "Forest Grace"], ["황금 손", "Golden Hand"], ["선제 방어", "First Guard"], ["흡혈", "Vampirism"], ["보스 사냥꾼", "Boss Hunter"], ["무기 숙련", "Weapon Mastery"], ["큰 체력 물약", "Large Health Potion"], ["체력 물약", "Health Potion"], ["공격 물약", "Attack Potion"], ["방어 물약", "Defense Potion"], ["쿨타임 물약", "Cooldown Potion"], ["행운 물약", "Luck Potion"], ["마법봉", "Magic Wand"], ["카타나", "Katana"], ["대포", "Cannon"], ["단검", "Dagger"], ["도끼", "Axe"], ["일반", "Common"], ["희귀", "Rare"], ["영웅", "Epic"], ["전설", "Legendary"], ["지혜", "Wisdom"], ["인내", "Patience"], ["체력", "Vitality"], ["행운", "Luck"], ["스킬 위력, 인내", "skill power, Patience"], ["게임 방법", "How to Play"], ["게임 시작", "Start Game"], ["무기 강화", "Upgrade"], ["펫 도감", "Pet Dex"], ["시작화면", "Home"], ["돌아가기", "Back"], ["뒤로가기", "Back"], ["뒤로", "Back"], ["도감", "Dex"], ["상점", "Shop"], ["상인", "Merchant"], ["아니오", "No"], ["네", "Yes"], ["구매", "Buy"], ["물약", "Potions"], ["무기", "Weapons"], ["쿨타임", "Cooldown"], ["위력 ", "Power "], ["치유 ", "Heal "], ["방벽", "Barrier"], ["기절", "Stun"], ["쿨 ", "CD "], ["치명타!)", "CRIT!)"], [" 피해", " damage"], ["치명타", "Crit"], ["피해", "damage"], ["최고 점수", "Best score"], ["점수", "Score"], ["최고", "Best"], ["최대", "Max"], ["클리어!", "cleared!"], ["클리어", "Cleared"], ["코인", "Coins"], ["펫", "Pet"], ["포", "Po"], ["턴", "T"], ["강화 ", "Upgrade "], ["강화", "Upgrade"], ["보유", "Owned"], ["보스 출현! ", "Boss appears! "], ["썬더캐", "Thundercat"], ["소리", "Sound"], ["펫 슬롯", "Pet Slot"], ["다음 ▶", "Next ▶"], ["웨이브", "waves"], ["검", "Sword"], ["창", "Spear"], ["활", "Bow"], ["의", "'s"],["행운 업그레이드 Lv","Luck Upgrade Lv"],["치명타 업그레이드 Lv","Crit Upgrade Lv"],["보물상자 스킬 업그레이드 Lv","Chest Skill Upgrade Lv"],["보물상자 스킬 업그레이드","Chest Skill Upgrade"],["행운 업그레이드","Luck Upgrade"],["치명타 업그레이드","Crit Upgrade"],["웨이브 업그레이드","Wave Upgrade"],["업그레이드 카드를 골라요!","Pick an upgrade card!"],["웨이브 시작! 업그레이드 카드를 뽑아요","Wave start! Draw an upgrade card"],["이번 웨이브 업그레이드는 사용했어요","This wave's upgrade is already used"],["고른 효과는 이번 모험 내내 쌓여요","Picked effects stack for this run"],["웨이브마다 무료 1회","1 free every wave"],["행운 +2 (영구)","Luck +2 (permanent)"],["코인·포 획득 +10%","Coins & Po +10%"],["치명타 확률 +10%","Crit chance +10%"],["치명타 피해 +20%","Crit damage +20%"],["상자 아이템 효과 +25%","Chest item effects +25%"],["상자 아이템 효과 +","Chest item effects +"],["상자 등장 +5%","Chest chance +5%"],["상자 등장 +","Chest chance +"],["공격력 +4%","Attack +4%"],["업그레이드","Upgrade"],["닫기","Close"],["무료","Free"]];
 TRD.sort((a,b)=>b[0].length-a[0].length);
 const HG=/[가-힣]/;
 let curLang=lsGet("lang")||"ko";
@@ -2037,6 +2074,7 @@ const INFO_KO=`
     <li><b>펫 소환:</b> 코인을 사용해 일반·희귀·영웅·전설 등급의 동물 펫 12종을 만납니다.</li>
     <li><b>전투 및 보스:</b> 펫마다 3가지 고유 스킬이 있으며, 5웨이브마다 강력한 보스가 등장합니다.</li>
     <li><b>성장 시스템:</b> 지혜(위력), 인내(쿨타임), 체력(방어), 행운(치명타·코인) 능력치와 무기 강화, 어빌리티 카드로 강해집니다.</li>
+    <li><b>웨이브 업그레이드:</b> 웨이브를 시작하면 전투 화면 아래에 업그레이드 버튼이 생겨요. 누르면 행운·치명타·보물상자 스킬 카드 3장이 나타나고, 한 장을 골라 이번 모험 동안 효과를 차곡차곡 쑿을 수 있어요 (웨이브마다 1회 무료).</li>
   </ul>
   <h3>🗝️ 보물 상자와 3개의 열쇠</h3>
   <ul>
@@ -2057,6 +2095,7 @@ const INFO_EN=`
     <li><b>Summon Pets:</b> Spend in-game coins to summon 12 unique animal pets across Common, Rare, Hero, and Legend tiers.</li>
     <li><b>Battle &amp; Bosses:</b> Each pet has 3 unique skills. A powerful boss appears every 5 waves.</li>
     <li><b>Progression:</b> Boost Wisdom, Patience, Vitality, and Luck, upgrade weapons, and pick strategic Ability cards.</li>
+    <li><b>Wave Upgrades:</b> When a wave starts, an Upgrade button appears below the battle screen. Tap it to draw three cards (Luck · Crit · Chest Skill) and pick one to stack its effect for the rest of the run (1 free per wave).</li>
   </ul>
   <h3>🗝️ Treasure Chest &amp; 3 Keys</h3>
   <ul>
@@ -3641,6 +3680,131 @@ window.__TRE={
   window.__ST={start:start,end:finish,next:advance,idx:()=>idx,isOn:()=>on,go:i=>setCut(i,true),
     text:()=>curText(),shown:()=>shown,all:()=>{shown=curText().length;TX.textContent=curText();if(HN)HN.style.visibility="visible"}};
 })();
+
+/* ================= ⬆️ 웨이브 업그레이드 시스템 (행운 · 치명타 · 보물상자 스킬) ================= */
+var uvOn=false;
+const UPKEYS=["luk","crit","chest"];
+const UPNAME={luk:"행운 업그레이드",crit:"치명타 업그레이드",chest:"보물상자 스킬 업그레이드"};
+const UPDS={luk:["행운 +2 (영구)","코인·포 획득 +10%"],
+  crit:["치명타 확률 +10%","치명타 피해 +20%"],
+  chest:["상자 아이템 효과 +25%","상자 등장 +5% · 공격력 +4%"]};
+const UPPAL={G:"#3dbd5a",g:"#9bf0b0",D:"#1f7a3a",Y:"#ffd34d",y:"#fff3a0",W:"#fff8e6",K:"#2a1f0a",B:"#8a5a2b",b:"#5e3a12",R:"#e8352b",S:"#9be7ff"};
+const UPROWS={
+  up:["................","......yYY.......",".....yYYYY......","....yYYYYYY.....","...yYYYYYYYY....","..yYYYYYYYYYY...","..YYYYYYYYYYYY..","......yYYY......","......yYYY......","......yYYY......","......yYYY......","......yYYY......","......yYYY......",".....YYYYYY.....","................","................"],
+  luk:["................","................","....GGG...GGG...","...gGGGG.GgGGG..","..DGGGGG.DGGGGG.","..GGGGGG.GGGGGG.","..GGGGGG.GGGGGG.","...GGGGGG.GGGG..",".......GG.......","...GGGG...GGGG..","..GgGGGG.GgGGGG.","..GGGGGG.GGGGGG.","..GGGGGGGGGGGGG.","...GGGGGGGGGGG..","....GGGGG.GGG...",".......GG......."],
+  crit:["................","........YY......",".......YYY......","......YYY.......",".....YYYYYYY....","....YYYYYYY.....","...YYYYYYY......","......YYYY......",".....YYYY.......","....YYYY........","...YYY..........","..YY............","................","................","................","................"],
+  chest:["................","..KKKKKKKKKKKK..",".KBBBBBBBBBBBBK.",".KBYYBBBBBBYYBK.",".KBBBBBBBBBBBBK.",".KKKKKKKKKKKKKK.",".KBBBBBBBBBBBBK.",".KBBBBYYBBBBBBK.",".KBBBBYKYBBBBBK.",".KBBBBYYBBBBBBK.",".KBBBBBBBBBBBBK.","..KKKKKKKKKKKK..","................","................","................","................"]
+};
+function upL(k){try{if(typeof G==="undefined"||!G||!G.upLv)return 0;return +G.upLv[k]||0}catch(e){return 0}}
+function upIconDraw(cv,kind){
+  if(!cv||!cv.getContext)return;
+  const c=cv.getContext("2d");if(!c)return;
+  c.clearRect(0,0,cv.width,cv.height);
+  const rows=UPROWS[kind]||UPROWS.luk;
+  const s=Math.max(1,Math.floor(Math.min(cv.width,cv.height)/16));
+  const w=16*s,h=16*s,ox=Math.round((cv.width-w)/2),oy=Math.round((cv.height-h)/2);
+  spr(c,rows,UPPAL,ox,oy,s);
+  if(s<2){R(c,ox+1,oy+2,1,1,"#fff6c0");R(c,ox+14,oy+1,1,1,"#fff6c0");R(c,ox+13,oy+13,1,1,"#fff6c0");R(c,ox+2,oy+12,1,1,"#fff6c0")}
+}
+function upRefresh(){
+  const b=$("upBtn");if(!b)return;
+  const live=(curScr==="sBattle"&&!!G&&!uvOn&&!busy2);
+  const free=(G&&G.upFree)||0;
+  b.disabled=!live||free<=0;
+  b.classList.toggle("ready",live&&free>0);
+  b.classList.toggle("done",curScr==="sBattle"&&!!G&&free<=0);
+  const pip=$("upPip");if(pip)pip.textContent=free>0?"무료":"✓";
+  const bg=$("upBadges");
+  if(bg){
+    bg.innerHTML="";
+    const any=UPKEYS.some(k=>upL(k)>0);
+    bg.classList.toggle("on",any);
+    if(any)UPKEYS.forEach(k=>{
+      if(!upL(k))return;
+      const sp=document.createElement("span");sp.className="upb";
+      const cv=document.createElement("canvas");cv.width=16;cv.height=16;sp.appendChild(cv);
+      const it=document.createElement("i");it.textContent="Lv"+upL(k);sp.appendChild(it);
+      bg.appendChild(sp);upIconDraw(cv,k);
+    });
+  }
+}
+function upDeal(){
+  const row=$("uvRow");if(!row)return;
+  row.innerHTML="";row._d=0;
+  [...UPKEYS].sort(()=>Math.random()-.5).forEach(k=>{
+    const L=upL(k),el=document.createElement("div");
+    el.className="card3 g3";
+    el.innerHTML='<div class="in"><div class="back"></div><div class="face">'+
+      '<div class="cr tl"><b></b><i></i></div><div class="cr br"><b></b><i></i></div>'+
+      '<small class="gr"></small><canvas class="uart" width="16" height="16"></canvas>'+
+      '<div class="nm"></div><div class="ds"></div></div></div>';
+    const q=s=>el.querySelector(s);
+    el.querySelectorAll(".cr").forEach(cc=>{cc.querySelector("b").textContent="▲"});
+    q(".gr").textContent="Lv"+L+" → Lv"+(L+1);
+    q(".nm").textContent=UPNAME[k];
+    q(".ds").innerHTML=UPDS[k][0]+"<br>"+UPDS[k][1];
+    upIconDraw(q(".uart"),k);
+    el.onclick=()=>upPick(k,el);
+    row.appendChild(el);
+  });
+}
+function upTake(k){
+  if(!G)return;
+  G.upLv=G.upLv||{luk:0,crit:0,chest:0};
+  G.upLv[k]=(+G.upLv[k]||0)+1;
+  const L=G.upLv[k];
+  if(k==="luk"){toast("⬆️ 행운 업그레이드 Lv"+L+" · 행운 +"+(2*L));logIt("⬆️ 행운 업그레이드 Lv"+L+" — 행운 +"+(2*L)+", 코인·포 +"+(10*L)+"%")}
+  else if(k==="crit"){toast("⬆️ 치명타 업그레이드 Lv"+L+" · 치명타 +"+(10*L)+"%");logIt("⬆️ 치명타 업그레이드 Lv"+L+" — 치명타 확률 +"+(10*L)+"%, 치명타 피해 +"+(20*L)+"%")}
+  else{toast("⬆️ 보물상자 스킬 업그레이드 Lv"+L);logIt("⬆️ 보물상자 스킬 업그레이드 Lv"+L+" — 아이템 효과 +"+(25*L)+"%, 상자 등장 +"+(5*L)+"%")}
+  hud();upRefresh();
+}
+function upPick(k,el){
+  const row=$("uvRow");if(!row||row._d)return;row._d=1;
+  [...row.children].forEach(x=>x.classList.add(x===el?"pk":"no"));
+  if(G)G.upFree=0;
+  upTake(k);
+  if(k==="chest")fanfare(2);else sfxGood();
+  setTimeout(upClose,620);
+}
+function upOpen(){
+  if(uvOn||!G||curScr!=="sBattle"||busy2||cdvOn())return;
+  if(((G.upFree)||0)<=0){toast("이번 웨이브 업그레이드는 사용했어요");return}
+  aInit();
+  uvOn=true;busy2=true;
+  $("uv").classList.add("on");
+  upDeal();
+  if(AC)sfxCards();
+  btns();upRefresh();
+}
+function upClose(){
+  if(!uvOn)return;
+  uvOn=false;
+  const o=$("uv");if(o)o.classList.remove("on");
+  const row=$("uvRow");if(row){row.innerHTML="";row._d=0}
+  busy2=false;
+  if(G&&G.gl&&curScr==="sBattle")btns();
+  upRefresh();
+}
+$("upBtn").onclick=upOpen;
+$("uvC").onclick=upClose;
+upIconDraw($("upIc"),"up");
+/* 보물상자 아이템 효과 → 업그레이드 레벨만큼 증폭 (이미 먹은 아이템에도 즉시 적용) */
+{const oi=itemSum;itemSum=function(k){const v=oi(k),L=upL("chest");if(!v||!L)return v;return Math.round(v*(1+.25*L)*100)/100}}
+if(window.__TRE)window.__TRE.sum=itemSum;
+/* 새 모험: 레벨 초기화 */
+{const ob=begin;begin=function(){ob();if(G){G.upLv={luk:0,crit:0,chest:0};G.upFree=0}upRefresh()}}
+/* 웨이브 시작: 업그레이드 1회 지급 + 버튼이 튀어나오는 연출 */
+{const os=startStage;startStage=function(){
+  os();
+  if(G){G.upLv=G.upLv||{luk:0,crit:0,chest:0};G.upFree=1}
+  const r=$("upRow");
+  if(r){r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop")}
+  upRefresh();
+}}
+/* 화면 전환 동기화 */
+{const os=scr;scr=function(id){os(id);if(id==="sBattle")upRefresh();else if(uvOn)upClose()}}
+upRefresh();
+window.__UP={open:upOpen,close:upClose,take:upTake,deal:upDeal,lv:()=>G&&G.upLv,free:()=>G&&G.upFree,luck:()=>upL("luk")};
 
 document.documentElement.lang=curLang;
 syncSetUI();
