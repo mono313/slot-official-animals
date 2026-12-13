@@ -395,8 +395,18 @@ body.forest #itemBtn{background:#ffd34d;color:#2b2118;border-color:#111;--hi:#ff
 #uvRow .card3 .face{padding:12px 4px 9px;gap:2px}
 #uvRow .card3 .face .gr{font-size:10px;top:5px}
 #uvRow .card3 .uart{width:34%}
-#uvRow .card3 .nm{font-size:12px;line-height:1.12}
-#uvRow .card3 .ds{font-size:10px;line-height:1.22}
+#uvRow .card3 .nm{font-size:12px;line-height:1.12;word-break:keep-all}
+#uvRow .card3 .ds{font-size:10px;line-height:1.22;word-break:keep-all}
+@media(max-width:430px){
+  #uv{padding:8px;gap:10px}
+  #uvRow{gap:6px}
+  #uvRow .card3 .face{padding:10px 3px 7px}
+  #uvRow .card3 .uart{width:30%}
+  #uvRow .card3 .face .gr{top:4px;font-size:9px}
+  #uvRow .card3 .nm{font-size:11px}
+  #uvS{font-size:10.5px}
+  #uvC{padding:5px 16px;font-size:12px}
+}
 .card3 .uart{width:46%;aspect-ratio:1;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #14142b;background:repeating-linear-gradient(45deg,rgba(20,20,43,.07) 0 4px,transparent 4px 8px)}
 </style>
 </head>
