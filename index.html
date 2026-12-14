@@ -4380,8 +4380,8 @@ const MAIL_GIFT_KEY="mailGift1";
 let UPD_TAB="news";
 const updEn=()=>curLang==="en";
 const UPD_NEWS=[]; /* 업데이트 내역: 정재윤님 요청으로 모두 비움 — 빈 상태 안내만 표시 */
-const MAIL_KO="안녕하세요, Slot Animals를 즐겨 주셔서 감사합니다! 소장이 준비한 작은 감사 편지와 선물을 보내드립니다. 100포로 더 멋진 동료와 모험을 즐겨 보세요! 앞으로도 재미있는 업데이트로 찾아오겠습니다.";
-const MAIL_EN="Hello! Thank you for enjoying Slot Animals. The Curator has prepared a small thank-you letter and a gift for you. Enjoy even greater companions and adventures with 100 Po! We will keep coming back with fun updates.";
+const MAIL_KO="안녕하세요, Slot Animals를 즐겨 주셔서 감사합니다! 소장이 준비한 작은 감사 편지와 선물을 보내드립니다. 25포로 더 멋진 동료와 모험을 즐겨 보세요! 앞으로도 재미있는 업데이트로 찾아오겠습니다.";
+const MAIL_EN="Hello! Thank you for enjoying Slot Animals. The Curator has prepared a small thank-you letter and a gift for you. Enjoy even greater companions and adventures with 25 Po! We will keep coming back with fun updates.";
 function mailClaimed(){return lsGet(MAIL_GIFT_KEY)==="1"}
 function updBadge(){
   const on=!mailClaimed();
@@ -4394,9 +4394,9 @@ function renderUpdMail(){
    +'<div class="mailHead"><span>'+(en?"From: Curator":"보낸 사람: 소장")+'</span><span>2026.12.13</span></div>'
    +'<div class="mailTitle">🎁 '+(en?"A Gift & Letter from the Curator":"소장의 선물과 편지")+'</div>'
    +'<div class="mailBody">'+(en?MAIL_EN:MAIL_KO)+'</div>'
-   +'<div class="mailReward">🎁 '+fg()+' +100 <span>'+(en?"Po":"포")+'</span></div>'
+   +'<div class="mailReward">🎁 '+fg()+' +25 <span>'+(en?"Po":"포")+'</span></div>'
    +'<button class="mailClaim'+(done?" done":"")+'" id="mailClaim"'+(done?" disabled":"")+'>'
-   +(done?(en?"✅ Claimed":"✅ 수령 완료"):(en?"Claim Gift (100 Po)":"선물 받기 (100포)"))+'</button>'
+   +(done?(en?"✅ Claimed":"✅ 수령 완료"):(en?"Claim Gift (25 Po)":"선물 받기 (25포)"))+'</button>'
    +'<div class="mailNote">'+(en?"You can claim this gift once.":"이 선물은 한 번만 받을 수 있어요.")+'</div>'
    +'</div>';
   const b=$("mailClaim");if(b)b.onclick=claimMail;
@@ -4425,13 +4425,13 @@ function openUpd(tab){
 function closeUpd(){$("updModal").classList.remove("on")}
 function claimMail(){
   if(mailClaimed())return;
-  META.coins=(META.coins||0)+100;
+  META.coins=(META.coins||0)+25;
   metaSave();
   lsSet(MAIL_GIFT_KEY,"1");
   updateCoinHud();
   renderUpd();
   if(typeof sfxGood==="function")sfxGood();
-  toast(updEn()?"🎁 +100 Po claimed!":"🎁 100포를 받았어요!");
+  toast(updEn()?"🎁 +25 Po claimed!":"🎁 25포를 받았어요!");
 }
 $("updBtn").onclick=e=>{if(e&&e.stopPropagation)e.stopPropagation();openUpd("news")};
 $("updBtn2").onclick=e=>{if(e&&e.stopPropagation)e.stopPropagation();openUpd("news")};
