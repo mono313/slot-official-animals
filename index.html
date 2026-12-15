@@ -16,9 +16,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1830;--panel:#2a2548;--tx:#f4efe0;--sub:#a9a2c8;--pri:#ff6b4a;--pri-tx:#1b1830;--bd:#0d0b1a;--ok:#4fd98a;--no:#ff6b6b;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1b1830;--panel:#2a2548;--tx:#f4efe0;--sub:#a9a2c8;--pri:#ff6b4a;--pri-tx:#1b1830;--bd:#0d0b1a;--ok:#4fd98a;--no:#ff6b6b;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--bg);color:var(--tx);font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16","Apple SD Gothic Neo","Noto Sans KR",monospace;font-size:15px;line-height:1.45}
-.scr{display:none;height:100%;overflow:auto;padding:14px;max-width:560px;margin:0 auto}
+.scr{display:none;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px;max-width:560px;margin:0 auto}
 .scr.on{display:block}
 h1{font-size:24px;margin:6px 0;text-align:center}
 h2{font-size:16px;margin:0 0 8px}
@@ -59,7 +59,7 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 #rv.leg{animation:sh .5s 2}
 #mute{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;z-index:40;padding:4px 10px;font-size:16px}
 .dt{color:var(--sub);font-size:12px;margin-top:2px}
-#sIntro{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:5;background:#0b1a14;cursor:pointer;overflow:hidden}
+#sIntro{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:5;background:#0b1a14;cursor:pointer;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cI{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1a14}
 .intro-t{position:absolute;top:12%;left:0;right:0;text-align:center;pointer-events:none}
 .lg{font-size:clamp(38px,13vw,68px);line-height:1.05;color:#ffe96a;text-shadow:3px 3px 0 #1d4a3a,6px 6px 0 #0f2a22}
@@ -157,7 +157,7 @@ button.skb small{color:#4a4a5e}
 #setBtn canvas{width:38px;height:30px;border:0;background:transparent;image-rendering:pixelated;display:block}
 #setModal{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;background:rgba(5,3,12,.72);padding:16px}
 #setModal.on{display:flex}
-#setBox{width:min(92vw,360px);background:#fff8e6;color:#2b2118;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:16px;font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace}
+#setBox{width:min(92vw,360px);max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff8e6;color:#2b2118;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:16px;font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace}
 #setBox h2{margin:0 0 12px;font-size:18px;text-align:center;color:#14142b}
 #infoModal{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;background:rgba(10,8,20,.78);padding:14px}
 #infoModal.on{display:flex}
@@ -174,10 +174,10 @@ button.skb small{color:#4a4a5e}
 body.forest{--panel:#fff8e6;--tx:#3b3d4e;--sub:#6a6d80;--bd:#2b2118}
 body.forest .scr>h1,body.forest .scr>h2,body.forest .scr>.sub{color:#fff!important;text-shadow:2px 2px 0 #0f2a22}
 body.forest .hud,body.forest #log{background:rgba(255,248,230,.94);color:#2b2118;border:3px solid #111;padding:5px 9px}
-#tut{position:fixed;z-index:50;display:none;left:calc(50% - 92px);width:184px;pointer-events:none}
+#tut{position:fixed;z-index:50;display:none;left:calc(50% - 92px);width:184px;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none}
 .tbox{width:184px;min-height:54px;height:auto;padding:10px 12px;background:#fff;border:3px solid #111;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #cfd3dd;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))}
 .tutT{width:100%;font-size:13px;color:#111;text-align:center;font-weight:400;line-height:1.35;display:block}
-#tutHL{position:fixed;z-index:49;display:none;pointer-events:none;border:4px solid #ffd34d}
+#tutHL{position:fixed;z-index:49;display:none;pointer-events:none;border:4px solid #ffd34d;touch-action:none;-webkit-user-select:none;user-select:none}
 .scr:not(#sIntro):not(#sAsk){padding-top:50px}
 #bk{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;z-index:35;display:none;align-items:center;gap:6px;padding:4px 10px 4px 6px;background:#eaf6ed;color:#5f8a6e;font-size:12px;border-color:#8fb89c;--hi:#fff;--lo:#cfe3d5;animation:bkIn .5s steps(5) both}
 #bk.on{display:flex}
@@ -1514,6 +1514,16 @@ function sched(){if(!song||!AC)return;const sd=60/song.bpm/2,L=song.len||song.me
   step++;nextT+=sd}}
 function startIntroAudio(){aInit();if(AC)AC.resume();bgm("intro");$("iHint").style.display="none"}
 $("sIntro").onclick=startIntroAudio;["pointerdown","touchend"].forEach(ev=>$("sIntro").addEventListener(ev,startIntroAudio));
+/* 메인 화면을 손가락으로 끌어도 iOS 사파리 바운스 스크롤(/고정 요소 밀림)이 일어나지 않게 막는다.
+   모달(#setModal·#poModal·#updModal 등)은 #sIntro 바깥 DOM이라 이 방해를 받지 않고 내부 스크롤이 그대로 된다. */
+{const si=$("sIntro");
+ si.addEventListener("touchmove",e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+ const keepTop=()=>{if(window.scrollY||window.pageYOffset)window.scrollTo(0,0);
+   const de=document.documentElement,bd=document.body;
+   if(de&&de.scrollTop)de.scrollTop=0; if(bd&&bd.scrollTop)bd.scrollTop=0};
+ window.addEventListener("scroll",keepTop,{passive:true});
+ if(window.visualViewport)window.visualViewport.addEventListener("scroll",keepTop,{passive:true});
+ keepTop()}
 $("iStart").onclick=e=>{e.stopPropagation();aInit();begin()};
 $("iHow").onclick=e=>{e.stopPropagation();aInit();scr("sTitle")};
 $("backOth").onclick=(e=>{if(e&&e.stopPropagation)e.stopPropagation();try{location.href="https://mono313.github.io/"}catch(_){location.assign("https://mono313.github.io/")}});
