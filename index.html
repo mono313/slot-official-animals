@@ -443,6 +443,41 @@ body.forest #itemBtn{background:#ffd34d;color:#2b2118;border-color:#111;--hi:#ff
 }
 .card3 .uart{width:46%;aspect-ratio:1;display:block;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #14142b;background:repeating-linear-gradient(45deg,rgba(20,20,43,.07) 0 4px,transparent 4px 8px)}
 
+/* ===== ⚔️ AI 대전 업그레이드 (행운·치명타·보물상자 — AI 대전 전용) ===== */
+#dUpRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+#dUpRow.pop{animation:upPop .55s steps(4) both}
+#dUpBtn{display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:12px;background:#ffd34d;color:#3a2a00;--hi:#fff3c4;--lo:#c99a15;white-space:nowrap}
+#dUpBtn b{font-size:12px;font-weight:700;line-height:1.1}
+#dUpBtn canvas{width:18px;height:18px;flex:0 0 auto;border:0;background:transparent;image-rendering:pixelated;image-rendering:crisp-edges}
+#dUpPip{font-size:10px;background:#3a2a00;color:#ffe96a;padding:1px 5px;border:2px solid #111;line-height:1.25;white-space:nowrap}
+#dUpBtn.done{background:#cfc7b2;color:#5a5446;--hi:#e6dfcb;--lo:#a89f88}
+#dUpBtn.done #dUpPip{background:#5a5446;color:#fff3c4}
+#dUpBtn.ready{animation:upPulse .9s steps(2) infinite}
+#dUpBadges{flex:1 1 100%;display:none;gap:7px;justify-content:center;align-items:center}
+#dUpBadges.on{display:flex}
+#duv{position:fixed;inset:0;z-index:26;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,3,12,.86);padding:12px;gap:14px}
+#duv.on{display:flex}
+#duvT{color:#ffe96a;font-size:17px;text-align:center;text-shadow:2px 2px 0 #000;line-height:1.3}
+#duvRow{display:flex;gap:10px;width:100%;max-width:560px;justify-content:center}
+#duvS{color:#d8cff5;font-size:11.5px;text-align:center;line-height:1.5;max-width:420px}
+#duvC{padding:6px 18px;font-size:13px;background:#fff8e6;color:#14142b;--hi:#fff;--lo:#d4cbb2}
+#duvRow .card3{max-width:152px;aspect-ratio:5/8}
+#duvRow .card3 .face{padding:12px 4px 9px;gap:2px}
+#duvRow .card3 .face .gr{font-size:10px;top:5px}
+#duvRow .card3 .uart{width:34%}
+#duvRow .card3 .nm{font-size:12px;line-height:1.12;word-break:keep-all}
+#duvRow .card3 .ds{font-size:10px;line-height:1.22;word-break:keep-all}
+@media(max-width:430px){
+  #duv{padding:8px;gap:10px}
+  #duvRow{gap:6px}
+  #duvRow .card3 .face{padding:10px 3px 7px}
+  #duvRow .card3 .uart{width:30%}
+  #duvRow .card3 .face .gr{top:4px;font-size:9px}
+  #duvRow .card3 .nm{font-size:11px}
+  #duvS{font-size:10.5px}
+  #duvC{padding:5px 16px;font-size:12px}
+}
+
 /* ===== ⚔️ AI 대전 · 🌐 온라인 대전 ===== */
 .irow3{position:absolute;left:0;right:0;margin:0 auto;bottom:6%;display:flex;gap:10px;width:min(92vw,380px);z-index:2}
 .irow3 button{flex:1}
@@ -590,6 +625,12 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
   <div id="uvRow"></div>
   <div id="uvS">고른 효과는 이번 모험 내내 쌓여요</div>
   <button id="uvC">닫기</button>
+</div>
+<div id="duv" role="dialog" aria-label="AI 대전 업그레이드">
+  <div id="duvT">업그레이드 카드를 골라요!</div>
+  <div id="duvRow"></div>
+  <div id="duvS">고른 효과는 이번 대전 내내 쌓여요</div>
+  <button id="duvC">닫기</button>
 </div>
 <div id="rv"><canvas id="rvc" width="160" height="90"></canvas><div id="rvt"></div></div>
 <div id="loadOv" aria-hidden="true"><canvas id="loadC"></canvas>
@@ -797,6 +838,10 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
       <button class="pri" id="dSpin">SPIN</button>
     </div>
     <div id="dSkills"></div>
+    <div id="dUpRow" style="display:none">
+      <button class="pxb" id="dUpBtn" disabled><canvas id="dUpIc" width="16" height="16"></canvas><b id="dUpLbl">업그레이드</b><span id="dUpPip">무료</span></button>
+      <div id="dUpBadges"></div>
+    </div>
   </div>
 </div>
 
@@ -4699,7 +4744,7 @@ var DUEL_HP=60, TURN_MS=30000, AFK_EXTRA=8000;
 var D={on:false,mode:"ai",diff:"mid",tr:null,over:false,busy:false,spun:false,turn:"me",
   me:null,foe:null,t:0,popups:[],shake:0,flash:0,fx:null,hurtMe:0,hurtFoe:0,
   tok:0,resWin:false,resNoRematch:false,resShownSpecial:false,wantRematch:false,otherWants:false,
-  foeSpin:null,animSym:null,seq:0,turnStart:0,passLock:false,net:null,lastTimerUpd:0};
+  foeSpin:null,animSym:null,seq:0,turnStart:0,passLock:false,net:null,lastTimerUpd:0,upLv:null,upOpen:false,lastBonus:null};
 var AI_TRAINERS=[
  {id:"easy",name:"견습 트레이너 뭉치",tag:"초급",av:3,hp:50,atkMul:0.80,critAdd:-0.02,smart:0.15,po:3,gold:20,desc:"가끔 엉뚱한 스킬을 써요"},
  {id:"mid",name:"베테랑 트레이너 여울",tag:"중급",av:5,hp:60,atkMul:1.00,critAdd:0.00,smart:0.60,po:6,gold:40,desc:"강한 스킬을 노려서 써요"},
@@ -4722,8 +4767,14 @@ function duelPetStats(pet){
   if(!pet)return {ins:0,foc:0,men:0,luk:0};
   try{ var s=petStats(pet.sym); return s||{ins:0,foc:0,men:0,luk:0}; }catch(e){ return {ins:0,foc:0,men:0,luk:0}; }
 }
+function duelRarity(luckLv){
+  /* 행운 업그레이드: Lv당 5%p를 일반 등급에서 고등급으로 끌어올린다 (최대 +35%p) */
+  var shift=Math.min(35,Math.max(0,+luckLv||0)*5);
+  var r=Math.max(0,Math.random()*100-shift);
+  return r<5?3:r<22?2:r<55?1:0;
+}
 function duelRollPet(){
-  var r=Math.random()*100, rr=r<5?3:r<22?2:r<55?1:0;
+  var rr=duelRarity(0);
   var pool=POOL[rr]||POOL[0], sym=pool[rnd(pool.length)];
   try{DEX_FN(sym);}catch(e){}
   return {sym:sym,rar:RARS[sym]};
@@ -4736,8 +4787,8 @@ function duelCompute(att,def,s,opts){
   if(s.p>0){
     var mul=(opts.atkMul||1);
     var d=Math.max(1,Math.round(s.p*0.72*(1+A.ins*0.07)*mul));
-    var cc=0.05+A.luk*0.035+(opts.critAdd||0);
-    if(Math.random()<cc||(s.crit&&Math.random()<0.4)){ out.crit=true; d=Math.round(d*1.6); }
+    var cc=0.05+A.luk*0.035+(opts.critAdd||0)+(opts.critChanceAdd||0);
+    if(Math.random()<cc||(s.crit&&Math.random()<0.4)){ out.crit=true; d=Math.round(d*(1.6+(opts.critMulAdd||0))); }
     d=Math.max(1,d-Math.floor(Bm.men/3)-Math.floor(Bm.foc/6));
     if(def.shield>0){ out.blocked=true; out.dmg=0; } else out.dmg=d;
   }
@@ -4785,7 +4836,7 @@ function duelUI(){
   renderPetBox("dMe",D.me,null);
   var sb=$("dSpin");
   if(sb){
-    var canSpin=!D.over&&!D.busy&&myTurn&&!D.spun&&D.on;
+    var canSpin=!D.over&&!D.busy&&myTurn&&!D.spun&&D.on&&!D.upOpen;
     sb.disabled=!canSpin;
     sb.textContent=D.spun&&!D.over?"SPIN ✓":"SPIN";
   }
@@ -4801,7 +4852,7 @@ function duelUI(){
         b.innerHTML="<b></b><small></small>";
         b.querySelector("b").textContent=["①","②","③"][i]+" "+s.n;
         b.querySelector("small").textContent=info+(cdLeft>0?" · ⏳"+cdLeft+"턴":"");
-        b.disabled=!(D.on&&!D.over&&!D.busy&&myTurn&&D.spun&&cdLeft<=0);
+        b.disabled=!(D.on&&!D.over&&!D.busy&&myTurn&&D.spun&&cdLeft<=0&&!D.upOpen);
         b.onclick=function(){ duelPickSkill(i); };
         box.appendChild(b);
       });
@@ -4809,6 +4860,7 @@ function duelUI(){
       box.innerHTML='<div class="duelHint">SPIN을 누르면 펫이 소환되고 스킬이 열려요</div>';
     }
   }
+  dupRefresh();
 }
 function initDuelAvatars(){
   var a=$("dMeAv"), b=$("dFoeAv"); if(!a||!b)return;
@@ -5026,10 +5078,10 @@ function duelReelAnim(fin){
   });
 }
 async function duelSpin(){
-  if(!D.on||D.over||D.busy||!duelMyTurn()||D.spun)return;
+  if(!D.on||D.over||D.busy||!duelMyTurn()||D.spun||D.upOpen)return;
   D.busy=true; D.spun=true; duelUI();
   var tok=D.tok;
-  var rr=Math.random()*100, r=rr<5?3:rr<22?2:rr<55?1:0;
+  var r=duelRarity(D.mode==="ai"?dupL("luk"):0);
   var pool=POOL[r]||POOL[0], sym=pool[rnd(pool.length)], fin=mkFin(r,sym);
   await duelReelAnim(fin);
   if(tok!==D.tok||!D.on||D.over)return;
@@ -5041,14 +5093,21 @@ async function duelSpin(){
   duelUI();
 }
 async function duelPickSkill(i){
-  if(!D.on||D.over||D.busy||!duelMyTurn()||!D.spun||!D.me.pet)return;
+  if(!D.on||D.over||D.busy||!duelMyTurn()||!D.spun||!D.me.pet||D.upOpen)return;
   var s=PETS[D.me.pet.sym].sk[i]; if(!s)return;
   if((D.me.cds[s.n]||0)>0)return;
   D.busy=true; duelUI();
   var tok=D.tok;
   await skillCutIn(s.n,s.fx);
   if(tok!==D.tok||!D.on||D.over)return;
-  var res=duelCompute(D.me,D.foe,s,{});
+  var upOpts={};
+  if(D.mode==="ai"){
+    /* 치명타 업그레이드: 확률 +10%/Lv, 배율 +20%/Lv · 보물상자 업그레이드: 스킬 위력 +4%/Lv */
+    var critL=dupL("crit"), chestL=dupL("chest");
+    if(critL){ upOpts.critChanceAdd=0.10*critL; upOpts.critMulAdd=0.20*critL; }
+    if(chestL){ upOpts.atkMul=1+0.04*chestL; }
+  }
+  var res=duelCompute(D.me,D.foe,s,upOpts);
   if(D.mode==="net"){
     D.seq++;
     netSend({t:"skill",side:NET.role,seq:D.seq,idx:i,name:s.n,sym:D.me.pet.sym,dmg:res.dmg,crit:res.crit?1:0,heal:res.heal,shield:res.shield,stun:res.stun?1:0,blocked:res.blocked?1:0,actorHp:Math.min(D.me.maxHp,D.me.hp+(res.heal||0)),targetHp:res.blocked?D.foe.hp:Math.max(0,D.foe.hp-res.dmg)});
@@ -5117,6 +5176,117 @@ async function aiTurn(){
   duelSwitchTurn();
 }
 
+/* ---------- AI 대전 업그레이드 (행운 · 치명타 · 보물상자) ---------- */
+var DUP_KEYS=["luk","crit","chest"];
+function isEnUI(){ try{ return typeof curLang!=="undefined"&&curLang==="en"; }catch(e){ return false; } }
+function dupLang(ko,en){ return isEnUI()?en:ko; }
+var DUP_NAME={luk:["행운 업그레이드","Luck Upgrade"],crit:["치명타 업그레이드","Crit Upgrade"],chest:["보물상자 업그레이드","Chest Upgrade"]};
+var DUP_DS={
+  luk:[["고등급 펫 확률 +5%p/Lv","Higher-grade chance +5%p/Lv"],["희귀·영웅·전설이 잘 나와요","More Rare·Epic·Legendary pets"]],
+  crit:[["치명타 확률 +10%/Lv","Crit chance +10%/Lv"],["치명타 피해 +20%/Lv","Crit damage +20%/Lv"]],
+  chest:[["승리 코인·포 +15%/Lv","Win Coins & Po +15%/Lv"],["HP +6 회복 · 스킬 위력 +4%/Lv","Heal 6 HP · Skill power +4%/Lv"]]
+};
+function dupL(k){ try{ return (D.upLv&&+D.upLv[k])||0; }catch(e){ return 0; } }
+function dupCost(){ var t=dupL("luk")+dupL("crit")+dupL("chest"); return t===0?0:((typeof UP_BASE!=="undefined"?UP_BASE:10)+(t-1)*5); }
+function dupGold(){ try{ return (typeof META!=="undefined"&&META&&+META.gold)||0; }catch(e){ return 0; } }
+function dupRefresh(){
+  var row=$("dUpRow"); if(!row)return;
+  var show=!!(D.on&&D.mode==="ai");
+  row.style.display=show?"":"none";
+  if(!show)return;
+  var b=$("dUpBtn"); if(!b)return;
+  var cost=dupCost(), gold=dupGold(), can=gold>=cost;
+  var live=show&&!D.over&&!D.upOpen&&duelMyTurn()&&!D.busy;
+  b.disabled=!live||!can;
+  b.classList.toggle("ready",live&&can);
+  b.classList.toggle("done",!can);
+  var pip=$("dUpPip"); if(pip)pip.textContent=cost===0?dupLang("무료","Free"):cost+dupLang("코인","c");
+  var bg=$("dUpBadges");
+  if(bg){
+    bg.innerHTML="";
+    var any=DUP_KEYS.some(function(k){return dupL(k)>0});
+    bg.classList.toggle("on",any);
+    if(any)DUP_KEYS.forEach(function(k){
+      if(!dupL(k))return;
+      var sp=document.createElement("span"); sp.className="upb";
+      var cv=document.createElement("canvas"); cv.width=16; cv.height=16; sp.appendChild(cv);
+      var it=document.createElement("i"); it.textContent="Lv"+dupL(k); sp.appendChild(it);
+      bg.appendChild(sp); upIconDraw(cv,k);
+    });
+  }
+}
+function dupDeal(){
+  var row=$("duvRow"); if(!row)return;
+  row.innerHTML=""; row._d=0;
+  var en=isEnUI();
+  DUP_KEYS.slice().sort(function(){return Math.random()-.5}).forEach(function(k){
+    var L=dupL(k), el=document.createElement("div");
+    el.className="card3 g3";
+    el.innerHTML='<div class="in"><div class="back"></div><div class="face">'+
+      '<div class="cr tl"><b></b><i></i></div><div class="cr br"><b></b><i></i></div>'+
+      '<small class="gr"></small><canvas class="uart" width="16" height="16"></canvas>'+
+      '<div class="nm"></div><div class="ds"></div></div></div>';
+    var q=function(s){return el.querySelector(s)};
+    el.querySelectorAll(".cr").forEach(function(cc){cc.querySelector("b").textContent="▲"});
+    q(".gr").textContent="Lv"+L+" → Lv"+(L+1);
+    q(".nm").textContent=en?DUP_NAME[k][1]:DUP_NAME[k][0];
+    q(".ds").innerHTML=(en?DUP_DS[k][0][1]:DUP_DS[k][0][0])+"<br>"+(en?DUP_DS[k][1][1]:DUP_DS[k][1][0]);
+    upIconDraw(q(".uart"),k);
+    el.onclick=function(){ dupPick(k,el); };
+    row.appendChild(el);
+  });
+}
+function dupTake(k){
+  D.upLv=D.upLv||{luk:0,crit:0,chest:0};
+  D.upLv[k]=(+D.upLv[k]||0)+1;
+  var L=D.upLv[k];
+  if(k==="luk"){
+    toast(dupLang("⬆️ 행운 업그레이드 Lv"+L+" · 고등급 펫 확률 +"+(5*L)+"%p","⬆️ Luck Upgrade Lv"+L+" · Higher-grade pet chance +"+(5*L)+"%p"));
+    logDuel(dupLang("⬆️ 행운 업그레이드 Lv"+L+" — 이번 대전 SPIN 고등급 펫 확률 +"+(5*L)+"%p","⬆️ Luck Upgrade Lv"+L+" — Higher-grade pet chance +"+(5*L)+"%p on your SPINs"));
+  }else if(k==="crit"){
+    toast(dupLang("⬆️ 치명타 업그레이드 Lv"+L+" · 치명타 확률 +"+(10*L)+"%","⬆️ Crit Upgrade Lv"+L+" · Crit chance +"+(10*L)+"%"));
+    logDuel(dupLang("⬆️ 치명타 업그레이드 Lv"+L+" — 치명타 확률 +"+(10*L)+"%, 치명타 피해 +"+(20*L)+"%","⬆️ Crit Upgrade Lv"+L+" — Crit chance +"+(10*L)+"%, Crit damage +"+(20*L)+"%"));
+  }else{
+    var healed=0;
+    if(D.me&&D.me.hp<D.me.maxHp){ healed=Math.min(6,D.me.maxHp-D.me.hp); D.me.hp+=healed; }
+    toast(dupLang("⬆️ 보물상자 업그레이드 Lv"+L+(healed?" · HP +"+healed:""),"⬆️ Chest Upgrade Lv"+L+(healed?" · HP +"+healed:"")));
+    logDuel(dupLang("⬆️ 보물상자 업그레이드 Lv"+L+" — 승리 보상 +"+(15*L)+"% · 스킬 위력 +"+(4*L)+"%"+(healed?" · HP +"+healed:""),"⬆️ Chest Upgrade Lv"+L+" — Win reward +"+(15*L)+"% · Skill power +"+(4*L)+"%"+(healed?" · HP +"+healed:"")));
+  }
+  try{ if(typeof sfxGood==="function")sfxGood(); }catch(e){}
+  duelUI(); dupRefresh();
+}
+function dupPick(k,el){
+  var row=$("duvRow"); if(!row||row._d)return; row._d=1;
+  var cost=dupCost();
+  if(dupGold()<cost){ try{toast(dupLang("코인이 부족해요","Not enough Coins"));}catch(e){} dupClose(); return; }
+  if(cost>0){ try{ META.gold=(+META.gold||0)-cost; metaSave(); updateCoinHud(); }catch(e){} }
+  [].slice.call(row.children).forEach(function(x){ x.classList.add(x===el?"pk":"no"); });
+  dupTake(k);
+  try{ if(k==="chest")fanfare(2); else sfxGood(); }catch(e){}
+  setTimeout(dupClose,620);
+}
+function dupOpen(){
+  if(D.upOpen||!D.on||D.mode!=="ai"||D.over||D.busy||!duelMyTurn())return;
+  var cost=dupCost(), gold=dupGold();
+  if(gold<cost){ try{toast(dupLang("코인이 부족해요 ("+cost+"코인 필요)","Not enough Coins (need "+cost+")"));}catch(e){} return; }
+  var sEl=$("duvS");
+  if(sEl)sEl.textContent=cost===0?dupLang("첫 1회 무료 · 고른 효과는 이번 대전 내내 쌓여요","First upgrade free · Picked effects stack for this duel"):dupLang("고른 효과는 이번 대전 내내 쌓여요 · 비용 "+cost+"코인 (보유 "+gold+"코인)","Picked effects stack for this duel · Cost "+cost+" Coins (Have "+gold+")");
+  try{ if(typeof aInit==="function")aInit(); }catch(e){}
+  D.upOpen=true;
+  var o=$("duv"); if(o)o.classList.add("on");
+  dupDeal();
+  try{ if(typeof sfxCards==="function")sfxCards(); }catch(e){}
+  duelUI(); dupRefresh();
+}
+function dupClose(){
+  if(!D.upOpen)return;
+  D.upOpen=false;
+  var o=$("duv"); if(o)o.classList.remove("on");
+  var row=$("duvRow"); if(row){ row.innerHTML=""; row._d=0; }
+  duelUI(); dupRefresh();
+}
+try{ upIconDraw($("dUpIc"),"up"); }catch(e){}
+
 /* ---------- 결과 ---------- */
 function showDuelResult(title,sub,reward){
   var t=$("dResT"), s=$("dResS"), rw=$("dResReward"), again=$("dResAgain"), out=$("dResOut");
@@ -5139,9 +5309,13 @@ function duelOver(winnerLocal){
     var tr=D.tr;
     if(win){
       var po=tr.po|0, gold=tr.gold|0;
-      try{ META.coins=(META.coins||0)+po; META.gold=(META.gold||0)+gold; metaSave(); updateCoinHud(); }catch(e){}
+      var chL=dupL("chest");
+      var poB=chL?Math.ceil(po*0.15*chL):0, goldB=chL?Math.round(gold*0.15*chL):0;
+      var totPo=po+poB, totGold=gold+goldB;
+      D.lastBonus={po:poB,gold:goldB,totPo:totPo,totGold:totGold};
+      try{ META.coins=(META.coins||0)+totPo; META.gold=(META.gold||0)+totGold; metaSave(); updateCoinHud(); }catch(e){}
       sub="🎉 "+tr.name+"을(를) 물리쳤어요!";
-      reward="🎁 "+fg()+" +"+po+"포 · 🪙 +"+gold+"코인";
+      reward="🎁 "+fg()+" +"+totPo+"포 · 🪙 +"+totGold+"코인"+(chL?"<br><small>🧰 "+dupLang("보물상자 보너스","Chest bonus")+": "+fg()+" +"+poB+"포 · 🪙 +"+goldB+"코인</small>":"");
     } else sub="아쉬워요! 다시 도전해 봐요.";
   } else {
     sub=win?"상대를 이겼어요!":"아쉬워요! 다시 도전해 봐요.";
@@ -5169,6 +5343,8 @@ function duelStart(mode,opt){
   D.on=true; D.mode="ai"; D.over=false; D.busy=false; D.spun=false; D.fx=null; D.popups=[];
   D.shake=0; D.flash=0; D.resNoRematch=false; D.resShownSpecial=false; D.wantRematch=false; D.otherWants=false;
   D.foeSpin=null; D.animSym=null; D.hurtMe=0; D.hurtFoe=0; D.passLock=false; D.net=null; D.seq=0;
+  D.upLv={luk:0,crit:0,chest:0}; D.upOpen=false; D.lastBonus=null;
+  var _duv=$("duv"); if(_duv)_duv.classList.remove("on");
   D.me=newSide("도전자","",DUEL_HP);
   D.foe=newSide(tr.name,tr.tag,tr.hp|0);
   D.turn="me"; D.turnStart=Date.now();
@@ -5178,6 +5354,7 @@ function duelStart(mode,opt){
   logDuel("🎰 SPIN을 눌러 펫을 소환하세요!");
 }
 function duelLeave(){
+  if(D.upOpen)dupClose();
   if(D.mode==="net"&&D.net&&NET.room){ try{ netSend({t:"leave",side:NET.role,seq:0}); }catch(e){} }
   stopRematchRetry();
   D.tok++; D.on=false; D.over=true;
@@ -5488,6 +5665,8 @@ function startOnlineDuel(){
   D.on=true; D.mode="net"; D.over=false; D.busy=false; D.spun=false; D.fx=null; D.popups=[];
   D.shake=0; D.flash=0; D.resNoRematch=false; D.resShownSpecial=false; D.wantRematch=false; D.otherWants=false;
   D.foeSpin=null; D.animSym=null; D.seq=0; D.passLock=false; D.hurtMe=0; D.hurtFoe=0;
+  D.upLv=null; D.upOpen=false; D.lastBonus=null;
+  var _duv2=$("duv"); if(_duv2)_duv2.classList.remove("on");
   D.net={role:NET.role,hostId:NET.hostId,guestId:NET.guestId};
   D.me=newSide(NET.role==="host"?"방장":"도전자","온라인",DUEL_HP);
   D.foe=newSide("상대 트레이너","온라인",DUEL_HP);
@@ -5756,6 +5935,8 @@ bind("dLeave",function(){ duelLeave(); });
 bind("dSpin",function(){ duelSpin(); });
 bind("dResAgain",function(){ try{aInit();}catch(e){} onRematchClick(); });
 bind("dResOut",function(){ duelLeave(); });
+bind("dUpBtn",function(){ try{aInit();}catch(e){} dupOpen(); });
+bind("duvC",function(){ dupClose(); });
 (function(){
   var inp=$("onCodeInput");
   if(inp){
@@ -5808,9 +5989,12 @@ window.__DUEL={
   rematch:onRematchClick,
   genCode:genCode, turnMs:function(){return TURN_MS;},
   ui:duelUI,  shiftTurn:function(ms){ D.turnStart-=ms; },
+  up:{open:dupOpen,close:dupClose,pick:dupPick,cost:dupCost,gold:dupGold,rarity:duelRarity,compute:duelCompute},
   state:function(){
     return {
       on:D.on,mode:D.mode,over:D.over,busy:D.busy,spun:D.spun,turn:D.turn,seq:D.seq,
+      up:D.upLv?{luk:D.upLv.luk|0,crit:D.upLv.crit|0,chest:D.upLv.chest|0}:null, upOpen:!!D.upOpen,
+      lastBonus:D.lastBonus||null,
       me:D.me?{hp:D.me.hp,maxHp:D.me.maxHp,pet:D.me.pet?D.me.pet.sym:null,shield:D.me.shield,stun:D.me.stun,name:D.me.name}:null,
       foe:D.foe?{hp:D.foe.hp,maxHp:D.foe.maxHp,pet:D.foe.pet?D.foe.pet.sym:null,shield:D.foe.shield,stun:D.foe.stun,name:D.foe.name}:null,
       net:D.net?{role:D.net.role}:null, phase:NET.phase, room:NET.room, quick:NET.quick, status:NET.status,
