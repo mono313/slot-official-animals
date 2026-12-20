@@ -545,9 +545,24 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
 #dResReward{font-size:14px;margin-bottom:12px;font-weight:700;color:#14532d;min-height:0}
 #dResReward:empty{display:none}
 #dResBtns{margin-top:4px}
+/* ================= 🎬 mono313 시그니처 인트로 (페이지 로드 시 1회, 최상위 z-index) ================= */
+#splashIntro{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#splashIntro.off{display:none!important;pointer-events:none!important}
+#splashIntro.play{animation:splBg 3.5s linear forwards}
+#splashWord{font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16","Courier New",monospace;font-weight:700;font-size:clamp(46px,15.5vw,104px);line-height:1;letter-spacing:.02em;white-space:nowrap;color:#fff;opacity:0;transform:scale(.92);transform-origin:50% 50%;will-change:transform}
+#splashWord>span{display:inline-block;text-shadow:0 0 6px rgba(255,255,255,.9),0 0 18px rgba(170,225,255,.75),0 0 40px rgba(90,170,255,.45),0 0 80px rgba(60,130,255,.25);will-change:opacity,filter}
+#splashIntro.play #splashWord{opacity:1;animation:splWord 3.3s linear forwards}
+#splashIntro.play #splashWord>span{animation:splTxt 3.3s linear forwards}
+@keyframes splBg{0%,85.7%{opacity:1}100%{opacity:0}}
+@keyframes splWord{0%{transform:scale(.92);animation-timing-function:ease-out}7.6%{transform:scale(1)}60.6%{transform:scale(1);animation-timing-function:cubic-bezier(.45,0,.55,1)}72.7%{transform:scale(.68);animation-timing-function:cubic-bezier(.7,0,1,.45)}97%,100%{transform:scale(22)}}
+@keyframes splTxt{0%{opacity:0;filter:blur(3px);animation-timing-function:ease-out}7.6%{opacity:1;filter:blur(0)}88%{opacity:1;filter:blur(0)}97%,100%{opacity:0;filter:blur(.45px)}}
+@media (prefers-reduced-motion:reduce){#splashIntro.play{animation:splRdBg 1.5s linear forwards}#splashIntro.play #splashWord{opacity:1;animation:none;transform:none}#splashIntro.play #splashWord>span{animation:splRdTxt 1.5s linear forwards}}
+@keyframes splRdBg{0%,66%{opacity:1}100%{opacity:0}}
+@keyframes splRdTxt{0%{opacity:0;filter:blur(0)}18%{opacity:1;filter:blur(0)}66%{opacity:1;filter:blur(0)}90%,100%{opacity:0;filter:blur(0)}}
 </style>
 </head>
 <body>
+<div id="splashIntro" aria-hidden="true"><div id="splashWord"><span id="splashTxt">mono313</span></div></div>
 <canvas id="bgf"></canvas><canvas id="wipe"></canvas><div id="tutHL"></div><div id="tut"><div class="tbox"><div class="tutT" id="tutT"></div></div></div>
 <button id="bk" title="뒤로가기"><canvas id="bkc" width="16" height="13"></canvas><span>뒤로</span></button>
 <button id="setBtn" title="설정" aria-label="설정"><canvas id="setC" width="14" height="11"></canvas></button>
@@ -6003,6 +6018,62 @@ window.__DUEL={
     };
   }
 };
+})();
+
+/* ================= 🎬 mono313 시그니처 인트로 (페이지 로드 시 1회) =================
+   검은 화면 → mono313 표시(약 2초) → 줌 아웃 → 얼굴 앞까지 급가속 줌 인 → 배경 페이드아웃.
+   탭·클릭·아무 키나 누르면 즉시 건너뛴다. prefers-reduced-motion 이면 짧은 페이드만.
+   게임 내부에서 메인으로 돌아올 때(goHome)는 다시 재생하지 않는다. */
+(function(){
+  var ov=document.getElementById("splashIntro");
+  if(!ov) return;
+  var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+  function dur(){ return (mq&&mq.matches)?1500:3500; }
+  var tmr=0, done=false, swallow=null, swallowTmr=0;
+  function disarmSwallow(){
+    if(swallow){ window.removeEventListener("click",swallow,true); swallow=null; }
+    clearTimeout(swallowTmr);
+  }
+  function armSwallow(){
+    disarmSwallow();
+    swallow=function(e){ if(e&&e.cancelable)e.preventDefault(); if(e&&e.stopPropagation)e.stopPropagation(); disarmSwallow(); };
+    window.addEventListener("click",swallow,true);
+    swallowTmr=setTimeout(disarmSwallow,600);
+  }
+  function onKey(e){
+    if(e&&(e.key==="Tab"||e.key==="Shift"||e.key==="Control"||e.key==="Alt"||e.key==="Meta"||e.key==="CapsLock")) return;
+    if(e&&e.preventDefault)e.preventDefault();
+    hide();
+  }
+  function onPtr(){ armSwallow(); hide(); }
+  function onClick(){ disarmSwallow(); hide(); }
+  function hide(){
+    if(done) return;
+    done=true;
+    clearTimeout(tmr);
+    window.removeEventListener("keydown",onKey,true);
+    window.removeEventListener("pointerdown",onPtr,true);
+    window.removeEventListener("click",onClick,true);
+    ov.classList.remove("play");
+    ov.classList.add("off");
+    ov.setAttribute("aria-hidden","true");
+  }
+  function arm(){
+    done=false;
+    disarmSwallow();
+    clearTimeout(tmr);
+    ov.classList.remove("off");
+    ov.classList.remove("play");
+    void ov.offsetWidth; /* 애니메이션 재시작 */
+    ov.classList.add("play");
+    window.addEventListener("keydown",onKey,true);
+    window.addEventListener("pointerdown",onPtr,true);
+    window.addEventListener("click",onClick,true);
+    tmr=setTimeout(hide,dur()+40);
+  }
+  arm();
+  /* 뒤로가기 등으로 bfcache 에서 복원되어 다시 진입할 때도 인트로 재생 */
+  window.addEventListener("pageshow",function(e){ if(e&&e.persisted) arm(); });
 })();
 
 </script>
