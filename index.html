@@ -559,10 +559,15 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
 @media (prefers-reduced-motion:reduce){#splashIntro.play{animation:splRdBg 1.5s linear forwards}#splashIntro.play #splashWord{opacity:1;animation:none;transform:none}#splashIntro.play #splashWord>span{animation:splRdTxt 1.5s linear forwards}}
 @keyframes splRdBg{0%,66%{opacity:1}100%{opacity:0}}
 @keyframes splRdTxt{0%{opacity:0;filter:blur(0)}18%{opacity:1;filter:blur(0)}66%{opacity:1;filter:blur(0)}90%,100%{opacity:0;filter:blur(0)}}
+/* 인트로 사운드 잠금 해제 버튼 (자동 재생이 차단된 브라우저에서만 표시) */
+#splashSnd{position:absolute;left:50%;bottom:max(42px,calc(env(safe-area-inset-bottom,0px) + 34px));transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(18,26,44,.55);color:#fff;font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16","Courier New",monospace;font-weight:700;font-size:15px;line-height:1.2;letter-spacing:.02em;white-space:nowrap;box-shadow:0 0 18px rgba(130,195,255,.4),inset 0 0 12px rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;animation:sndPulse 1.4s ease-in-out infinite}
+#splashSnd.on{display:inline-flex}
+@keyframes sndPulse{0%,100%{opacity:.8;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.045)}}
+@media (prefers-reduced-motion:reduce){#splashSnd{animation:none}}
 </style>
 </head>
 <body>
-<div id="splashIntro" aria-hidden="true"><div id="splashWord"><span id="splashTxt">mono313</span></div></div>
+<div id="splashIntro" aria-hidden="true"><div id="splashWord"><span id="splashTxt">mono313</span></div><button type="button" id="splashSnd" aria-label="소리 켜기">🔊 소리 켜기</button></div>
 <canvas id="bgf"></canvas><canvas id="wipe"></canvas><div id="tutHL"></div><div id="tut"><div class="tbox"><div class="tutT" id="tutT"></div></div></div>
 <button id="bk" title="뒤로가기"><canvas id="bkc" width="16" height="13"></canvas><span>뒤로</span></button>
 <button id="setBtn" title="설정" aria-label="설정"><canvas id="setC" width="14" height="11"></canvas></button>
@@ -6023,13 +6028,260 @@ window.__DUEL={
 /* ================= 🎬 mono313 시그니처 인트로 (페이지 로드 시 1회) =================
    검은 화면 → mono313 표시(약 2초) → 줌 아웃 → 얼굴 앞까지 급가속 줌 인 → 배경 페이드아웃.
    탭·클릭·아무 키나 누르면 즉시 건너뛴다. prefers-reduced-motion 이면 짧은 페이드만.
+   사운드: Web Audio 합성 웅장한 시네마틱 스팅(외부 파일 없음)을 3.5초 타임라인에 동기화.
+   자동 재생이 막혀 AudioContext 가 suspended 이면 하단에 🔊 소리 켜기 버튼을 띄운다.
    게임 내부에서 메인으로 돌아올 때(goHome)는 다시 재생하지 않는다. */
 (function(){
   var ov=document.getElementById("splashIntro");
   if(!ov) return;
+  var sndBtn=document.getElementById("splashSnd");
   var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
-  function dur(){ return (mq&&mq.matches)?1500:3500; }
+  function reduced(){ return !!(mq&&mq.matches); }
+  function dur(){ return reduced()?1500:3500; }
+  function nowMs(){ return (window.performance&&performance.now)?performance.now():Date.now(); }
+  function isMutedNow(){ return (typeof muted!=="undefined")&&!!muted; }
+  function isEn(){ return (typeof curLang!=="undefined")&&curLang==="en"; }
   var tmr=0, done=false, swallow=null, swallowTmr=0;
+  var startPerf=0, played=false, chkTmr=0, unlockArmed=false, stateHooked=false;
+  var sndPress=false, sndPressTmr=0, ignoreUntil=0;
+
+  /* ---------- 웅장한 시네마틱 스팅 (Web Audio 합성) ----------
+     0.0~2.0초  깊은 서브 베이스 드론(D2·A2) + 따뜻한 브라스/패드(Dm) 스웰 · 로우패스 필터 오픈
+     2.0~2.4초  빨아들이는 라이저/스윕
+     2.4~3.2초  시네마틱 임팩트 붐(드롭 피치 서브킥) + 장대한 하이 코드 히트 + 노이즈 후시
+     3.2~3.6초  합성 홀 잔향과 함께 부드럽게 감쇠 → 메인 화면 연결                          */
+  var stingOut=null, stingSrc=[], stingCleanTmr=0;
+
+  function makeIR(sec, decay){
+    var sr=AC.sampleRate, len=Math.max(1, Math.floor(sr*sec)), buf=AC.createBuffer(2, len, sr);
+    for(var c=0;c<2;c++){
+      var d=buf.getChannelData(c);
+      for(var i=0;i<len;i++){ var t=i/len; d[i]=(Math.random()*2-1)*Math.pow(1-t, decay); }
+    }
+    return buf;
+  }
+  function mkGain(v){ var g=AC.createGain(); if(v!==undefined) g.gain.value=v; return g; }
+  function mkOsc(type, freq, at, stopAt){
+    var o=AC.createOscillator(); o.type=type; o.frequency.setValueAtTime(freq, at);
+    o.start(at); o.stop(stopAt); stingSrc.push(o); return o;
+  }
+  function mkNoise(){ var s=AC.createBufferSource(); s.buffer=nb; s.loop=true; stingSrc.push(s); return s; }
+  function envExp(p, v, t){ p.exponentialRampToValueAtTime(Math.max(0.0001, v), t); }
+
+  function stopSting(fadeSec){
+    if(stingCleanTmr){ clearTimeout(stingCleanTmr); stingCleanTmr=0; }
+    var o=stingOut, src=stingSrc;
+    stingOut=null; stingSrc=[];
+    if(!AC) return;
+    var now=AC.currentTime, fade=(fadeSec===undefined)?0.18:fadeSec;
+    if(o){
+      try{
+        o.gain.cancelScheduledValues(now);
+        o.gain.setValueAtTime(o.gain.value, now);
+        o.gain.linearRampToValueAtTime(0.0001, now+fade);
+      }catch(e){}
+    }
+    for(var i=0;i<src.length;i++){ try{ src[i].stop(now+fade+0.02); }catch(e){} }
+    if(o) setTimeout(function(){ try{ o.disconnect(); }catch(e){} }, (fade+0.35)*1000);
+  }
+
+  function playSting(elapsed){
+    if(!AC || AC.state!=="running") return false;
+    if(isMutedNow()) return false;
+    if(typeof MG==="undefined" || !MG) return false;
+    stopSting(0.03);
+    var s=reduced()?1500/3500:1;
+    var el=Math.max(0, elapsed||0);
+    if(el>AC.currentTime) el=0; /* 컨텍스트가 막 깨어나 시간이 모자라면 따라잡기 대신 처음부터 */
+    var t0=AC.currentTime+0.02-el;
+    function T(x){ return t0+x*s; }
+    var last=T(3.95);
+    var out=mkGain(1); out.connect(MG); stingOut=out;
+    /* 마스터 페이드: 3.25초까지 유지 → 3.95초에 잔향 마무리 */
+    out.gain.setValueAtTime(1, t0);
+    out.gain.setValueAtTime(1, T(3.25));
+    out.gain.linearRampToValueAtTime(0.0001, last);
+    /* 합성 홀 잔향 (외부 리버브 파일 없음) */
+    var conv=AC.createConvolver(); conv.buffer=makeIR(2.0, 2.6);
+    var wet=mkGain(0.8), send=mkGain(0.7), bus=mkGain(1);
+    bus.connect(out); bus.connect(send); send.connect(conv); conv.connect(wet); wet.connect(out);
+    var stopAt=T(3.9);
+
+    /* ---- 0.0~2.0초: 서브 베이스 드론 (D2 / A2 / D1) ---- */
+    var sub=mkOsc("sine", 73.42, T(0), stopAt), subG=mkGain(0.0001);
+    subG.gain.setValueAtTime(0.0001, T(0));
+    envExp(subG.gain, 0.035, T(0.5));
+    subG.gain.linearRampToValueAtTime(0.06, T(1.2));
+    subG.gain.linearRampToValueAtTime(0.11, T(1.98));
+    subG.gain.linearRampToValueAtTime(0.0001, T(2.36));
+    sub.connect(subG); subG.connect(bus);
+
+    var sub2=mkOsc("sine", 110.0, T(0), stopAt), sub2G=mkGain(0.0001);
+    sub2G.gain.setValueAtTime(0.0001, T(0));
+    envExp(sub2G.gain, 0.015, T(0.5));
+    sub2G.gain.linearRampToValueAtTime(0.03, T(1.2));
+    sub2G.gain.linearRampToValueAtTime(0.055, T(1.98));
+    sub2G.gain.linearRampToValueAtTime(0.0001, T(2.36));
+    sub2.connect(sub2G); sub2G.connect(bus);
+
+    var subLow=mkOsc("triangle", 36.71, T(0), stopAt), subLowG=mkGain(0.0001);
+    subLowG.gain.setValueAtTime(0.0001, T(0));
+    envExp(subLowG.gain, 0.012, T(0.7));
+    subLowG.gain.linearRampToValueAtTime(0.025, T(1.3));
+    subLowG.gain.linearRampToValueAtTime(0.04, T(1.98));
+    subLowG.gain.linearRampToValueAtTime(0.0001, T(2.36));
+    subLow.connect(subLowG); subLowG.connect(bus);
+
+    /* ---- 0.0~2.0초: 따뜻한 신스 브라스/패드 (Dm) — 로우패스가 열리며 부풀어 오른다 ---- */
+    var pf=AC.createBiquadFilter(); pf.type="lowpass"; pf.Q.value=0.8;
+    pf.frequency.setValueAtTime(150, T(0));
+    pf.frequency.exponentialRampToValueAtTime(340, T(0.6));
+    pf.frequency.exponentialRampToValueAtTime(1300, T(1.4));
+    pf.frequency.exponentialRampToValueAtTime(3400, T(1.98));
+    var padG=mkGain(1);
+    padG.gain.setValueAtTime(0.0001, T(0));
+    envExp(padG.gain, 0.02, T(0.4));
+    padG.gain.linearRampToValueAtTime(0.09, T(1.1));
+    padG.gain.linearRampToValueAtTime(0.24, T(1.98));
+    padG.gain.linearRampToValueAtTime(0.0001, T(2.36));
+    pf.connect(padG); padG.connect(bus);
+    [[73.42,-5,0.50,"sawtooth"],[146.83,-7,0.44,"sawtooth"],[146.83,7,0.44,"sawtooth"],
+     [220.0,-6,0.36,"sawtooth"],[220.0,6,0.36,"sawtooth"],[293.66,-4,0.30,"sawtooth"],
+     [349.23,5,0.24,"sawtooth"],[440.0,3,0.14,"triangle"]].forEach(function(v){
+      var o=mkOsc(v[3], v[0], T(0), T(2.42)); o.detune.setValueAtTime(v[1], T(0));
+      var g=mkGain(v[2]*0.16); o.connect(g); g.connect(pf);
+    });
+
+    /* ---- 2.0~2.4초: 빨아들이는 라이저/스윕 ---- */
+    var rn=mkNoise(), rf=AC.createBiquadFilter(), rg=mkGain(0.0001);
+    rf.type="bandpass"; rf.Q.value=1.4;
+    rf.frequency.setValueAtTime(320, T(1.96));
+    rf.frequency.exponentialRampToValueAtTime(5600, T(2.40));
+    rg.gain.setValueAtTime(0.0001, T(1.96));
+    envExp(rg.gain, 0.14, T(2.14));
+    envExp(rg.gain, 0.56, T(2.40));
+    envExp(rg.gain, 0.0001, T(2.42));
+    rn.connect(rf); rf.connect(rg); rg.connect(bus);
+    rn.start(T(1.96)); rn.stop(T(2.46));
+
+    var rn2=mkNoise(), rh=AC.createBiquadFilter(), rg2=mkGain(0.0001);
+    rh.type="highpass";
+    rh.frequency.setValueAtTime(1800, T(1.96));
+    rh.frequency.exponentialRampToValueAtTime(9000, T(2.40));
+    rg2.gain.setValueAtTime(0.0001, T(1.96));
+    envExp(rg2.gain, 0.20, T(2.40));
+    envExp(rg2.gain, 0.0001, T(2.42));
+    rn2.connect(rh); rh.connect(rg2); rg2.connect(bus);
+    rn2.start(T(1.96)); rn2.stop(T(2.46));
+
+    var ro=mkOsc("sawtooth", 110, T(1.96), T(2.45)), roG=mkGain(0.0001);
+    ro.frequency.setValueAtTime(110, T(1.96));
+    ro.frequency.exponentialRampToValueAtTime(880, T(2.40));
+    ro.detune.setValueAtTime(-8, T(1.96));
+    roG.gain.setValueAtTime(0.0001, T(1.96));
+    envExp(roG.gain, 0.06, T(2.16));
+    envExp(roG.gain, 0.22, T(2.40));
+    envExp(roG.gain, 0.0001, T(2.42));
+    ro.connect(roG); roG.connect(bus);
+
+    /* ---- 2.4~3.2초: 시네마틱 임팩트 붐 (드롭 피치 서브킥 + 저역 노이즈) ---- */
+    var bo=mkOsc("sine", 130, T(2.4), T(3.5)), boG=mkGain(0.0001);
+    bo.frequency.setValueAtTime(130, T(2.4));
+    bo.frequency.exponentialRampToValueAtTime(42, T(2.56));
+    bo.frequency.exponentialRampToValueAtTime(30, T(3.5));
+    boG.gain.setValueAtTime(0.0001, T(2.39));
+    envExp(boG.gain, 1.5, T(2.42));
+    envExp(boG.gain, 0.52, T(2.80));
+    envExp(boG.gain, 0.0001, T(3.45));
+    bo.connect(boG); boG.connect(bus);
+
+    var bt=mkOsc("triangle", 92, T(2.4), T(3.2)), btG=mkGain(0.0001);
+    bt.frequency.setValueAtTime(92, T(2.4));
+    bt.frequency.exponentialRampToValueAtTime(44, T(2.75));
+    btG.gain.setValueAtTime(0.0001, T(2.39));
+    envExp(btG.gain, 0.42, T(2.42));
+    envExp(btG.gain, 0.0001, T(3.15));
+    bt.connect(btG); btG.connect(bus);
+
+    var bn=mkNoise(), bf=AC.createBiquadFilter(), bng=mkGain(0.0001);
+    bf.type="lowpass";
+    bf.frequency.setValueAtTime(2600, T(2.4));
+    bf.frequency.exponentialRampToValueAtTime(110, T(2.86));
+    bng.gain.setValueAtTime(0.0001, T(2.39));
+    envExp(bng.gain, 0.80, T(2.42));
+    envExp(bng.gain, 0.0001, T(3.0));
+    bn.connect(bf); bf.connect(bng); bng.connect(bus);
+    bn.start(T(2.4)); bn.stop(T(2.98));
+
+    /* ---- 2.4~3.2초: 장대한 하이 코드 히트 (Dm: D-A-D-F-A-D) ---- */
+    var hf=AC.createBiquadFilter(); hf.type="lowpass"; hf.Q.value=0.6;
+    hf.frequency.setValueAtTime(7000, T(2.4));
+    hf.frequency.exponentialRampToValueAtTime(2400, T(3.2));
+    var hg=mkGain(1);
+    hg.gain.setValueAtTime(0.0001, T(2.39));
+    envExp(hg.gain, 0.70, T(2.425));
+    envExp(hg.gain, 0.30, T(2.86));
+    envExp(hg.gain, 0.0001, T(3.55));
+    hf.connect(hg); hg.connect(bus);
+    [[146.83,-7,"sawtooth",0.26],[293.66,-6,"sawtooth",0.30],[293.66,6,"sawtooth",0.30],
+     [440.0,-5,"sawtooth",0.22],[587.33,-6,"sawtooth",0.26],[587.33,6,"sawtooth",0.26],
+     [698.46,5,"sawtooth",0.20],[880.0,3,"triangle",0.16],[1174.66,-4,"sawtooth",0.14],
+     [1760.0,0,"triangle",0.07]].forEach(function(v){
+      var o=mkOsc(v[2], v[0], T(2.4), stopAt); o.detune.setValueAtTime(v[1], T(2.4));
+      var g=mkGain(v[3]*0.5); o.connect(g); g.connect(hf);
+    });
+
+    /* ---- 2.4~3.1초: 앞으로 뚫고 지나가는 노이즈 후시 (좌→우 패닝) ---- */
+    var wn=mkNoise(), wf=AC.createBiquadFilter(), wg=mkGain(0.0001);
+    wf.type="bandpass"; wf.Q.value=1.1;
+    wf.frequency.setValueAtTime(300, T(2.34));
+    wf.frequency.exponentialRampToValueAtTime(4200, T(2.56));
+    wf.frequency.exponentialRampToValueAtTime(520, T(3.05));
+    wg.gain.setValueAtTime(0.0001, T(2.34));
+    envExp(wg.gain, 0.78, T(2.47));
+    envExp(wg.gain, 0.30, T(2.72));
+    envExp(wg.gain, 0.0001, T(3.15));
+    wn.connect(wf); wf.connect(wg);
+    if(AC.createStereoPanner){
+      var wp=AC.createStereoPanner();
+      wp.pan.setValueAtTime(-0.85, T(2.34));
+      wp.pan.linearRampToValueAtTime(0.85, T(2.95));
+      wg.connect(wp); wp.connect(bus);
+    } else { wg.connect(bus); }
+    wn.start(T(2.34)); wn.stop(T(3.15));
+
+    /* ---- 3.2~3.6초: 잔향 속 고음 섬광 (여운) ---- */
+    [[1174.66,0.16],[1760.0,0.10],[2349.32,0.06]].forEach(function(v){
+      var o=mkOsc("triangle", v[0], T(2.5), stopAt);
+      var g=mkGain(0.0001);
+      g.gain.setValueAtTime(0.0001, T(2.5));
+      envExp(g.gain, v[1], T(2.62));
+      envExp(g.gain, 0.0001, T(3.85));
+      o.connect(g); g.connect(send);
+    });
+
+    var life=Math.max(200, (last-AC.currentTime)*1000+500);
+    stingCleanTmr=setTimeout(function(){
+      stingCleanTmr=0;
+      if(stingOut===out){ stingOut=null; stingSrc=[]; }
+      try{ out.disconnect(); }catch(e){}
+      try{ conv.disconnect(); }catch(e){}
+    }, life);
+    return true;
+  }
+
+  /* ---------- UI: 소리 켜기 버튼 · 스킵 가드 ---------- */
+  function showBtn(on){
+    if(!sndBtn) return;
+    if(on){
+      sndBtn.textContent=isEn()?"🔊 Sound On":"🔊 소리 켜기";
+      sndBtn.setAttribute("aria-label", isEn()?"Turn sound on":"소리 켜기");
+    }
+    sndBtn.classList.toggle("on", !!on);
+  }
+  function hideBtn(){ if(sndBtn) sndBtn.classList.remove("on"); }
+  function isSnd(e){ return !!(e && e.target && e.target.closest && e.target.closest("#splashSnd")); }
+
   function disarmSwallow(){
     if(swallow){ window.removeEventListener("click",swallow,true); swallow=null; }
     clearTimeout(swallowTmr);
@@ -6041,27 +6293,101 @@ window.__DUEL={
     swallowTmr=setTimeout(disarmSwallow,600);
   }
   function onKey(e){
+    if(isSnd(e) || nowMs()<ignoreUntil) return;
     if(e&&(e.key==="Tab"||e.key==="Shift"||e.key==="Control"||e.key==="Alt"||e.key==="Meta"||e.key==="CapsLock")) return;
     if(e&&e.preventDefault)e.preventDefault();
     hide();
   }
-  function onPtr(){ armSwallow(); hide(); }
-  function onClick(){ disarmSwallow(); hide(); }
+  function onPtr(e){
+    if(isSnd(e)){ sndPress=true; clearTimeout(sndPressTmr); sndPressTmr=setTimeout(function(){ sndPress=false; }, 900); return; }
+    if(nowMs()<ignoreUntil) return;
+    armSwallow(); hide();
+  }
+  function onClick(e){ if(isSnd(e) || nowMs()<ignoreUntil) return; disarmSwallow(); hide(); }
+
   function hide(){
     if(done) return;
     done=true;
     clearTimeout(tmr);
+    clearTimeout(chkTmr); chkTmr=0;
+    unlockArmed=false;
     window.removeEventListener("keydown",onKey,true);
     window.removeEventListener("pointerdown",onPtr,true);
     window.removeEventListener("click",onClick,true);
+    hideBtn();
+    stopSting(0.28);
     ov.classList.remove("play");
     ov.classList.add("off");
     ov.setAttribute("aria-hidden","true");
+    /* 스팅 여운이 걷히는 지점에서 메인 화면 타이틀 BGM 을 자연스럽게 이어 준다 */
+    try{
+      if(typeof bgm==="function" && AC && AC.state==="running") bgm("intro");
+      if(typeof bgmG!=="undefined" && bgmG){
+        var bn=AC?AC.currentTime:0;
+        bgmG.gain.cancelScheduledValues(bn);
+        bgmG.gain.setValueAtTime(0.0001, bn);
+        bgmG.gain.linearRampToValueAtTime(0.7, bn+0.6);
+      }
+    }catch(e){}
   }
+
+  function syncStart(){
+    if(done || played) return;
+    played=true; hideBtn(); clearTimeout(chkTmr); chkTmr=0;
+    var el=(nowMs()-startPerf)/1000, s=reduced()?1500/3500:1;
+    if(el>1.6*s) el=0; /* 너무 늦었으면 처음부터 */
+    try{ playSting(el); }catch(e){}
+  }
+  function onCtxState(){
+    if(done || played || unlockArmed || sndPress) return;
+    if(AC && AC.state==="running") syncStart();
+  }
+
+  function onUnlock(e){
+    if(e){ if(e.preventDefault)e.preventDefault(); if(e.stopPropagation)e.stopPropagation(); }
+    if(done || unlockArmed || !AC || nowMs()<ignoreUntil) return;
+    if(AC.state==="running"){ ignoreUntil=nowMs()+800; hideBtn(); arm(); return; }
+    ignoreUntil=nowMs()+800; /* 이 탭의 잔여 pointerup→click 이 스킵으로 처리되지 않게 */
+    unlockArmed=true; hideBtn();
+    var settled=false, guard=0;
+    function ok(){
+      if(settled) return;
+      settled=true; clearTimeout(guard); unlockArmed=false;
+      if(done) return;
+      ignoreUntil=nowMs()+800; /* 이 탭의 잔여 클릭(pointerup→click)이 스킵으로 처리되지 않게 */
+      arm(); /* 인트로 애니메이션과 웅장한 음악을 처음부터 함께 다시 재생 */
+    }
+    function bad(){
+      if(settled) return;
+      settled=true; clearTimeout(guard); unlockArmed=false;
+      if(!done) showBtn(true);
+    }
+    function check(){ if(settled) return; if(AC && AC.state==="running") ok(); else bad(); }
+    try{
+      var p=AC.resume();
+      if(p && p.then) p.then(function(){ setTimeout(check, 10); }, function(){ setTimeout(check, 10); });
+    }catch(err){ setTimeout(check, 10); }
+    guard=setTimeout(check, 800);
+  }
+
+  if(sndBtn){
+    var sndDown=function(e){
+      if(e&&e.stopPropagation)e.stopPropagation();
+      sndPress=true; clearTimeout(sndPressTmr); sndPressTmr=setTimeout(function(){ sndPress=false; }, 900);
+      onUnlock(e);
+    };
+    sndBtn.addEventListener("pointerdown", sndDown);
+    sndBtn.addEventListener("touchstart", sndDown, {passive:false});
+    sndBtn.addEventListener("click", onUnlock);
+  }
+
   function arm(){
     done=false;
+    sndPress=false; clearTimeout(sndPressTmr);
     disarmSwallow();
     clearTimeout(tmr);
+    clearTimeout(chkTmr); chkTmr=0;
+    hideBtn();
     ov.classList.remove("off");
     ov.classList.remove("play");
     void ov.offsetWidth; /* 애니메이션 재시작 */
@@ -6070,12 +6396,29 @@ window.__DUEL={
     window.addEventListener("pointerdown",onPtr,true);
     window.addEventListener("click",onClick,true);
     tmr=setTimeout(hide,dur()+40);
+    /* 스플래시 동안 메인 타이틀 BGM 은 잠시 숨겨 두고, 끝나면 hide()에서 다시 흐르게 한다 */
+    try{ if(typeof stopBgm==="function") stopBgm(); if(typeof bgmG!=="undefined" && bgmG) bgmG.gain.value=0; }catch(e){}
+    stopSting(0.03);
+    played=false;
+    unlockArmed=false;
+    startPerf=nowMs();
+    if(!isMutedNow() && AC){
+      if(AC.state==="running"){ played=true; hideBtn(); try{ playSting(0); }catch(e){} }
+      else {
+        if(!stateHooked){ stateHooked=true; try{ AC.addEventListener("statechange", onCtxState); }catch(e){} }
+        try{ var p=AC.resume(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+        chkTmr=setTimeout(function(){
+          chkTmr=0;
+          if(done || played || unlockArmed) return;
+          if(AC && AC.state==="running") syncStart(); else showBtn(true);
+        }, 350);
+      }
+    }
   }
   arm();
   /* 뒤로가기 등으로 bfcache 에서 복원되어 다시 진입할 때도 인트로 재생 */
   window.addEventListener("pageshow",function(e){ if(e&&e.persisted) arm(); });
 })();
-
 </script>
 </body>
 </html>
