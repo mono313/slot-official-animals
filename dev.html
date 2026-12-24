@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <!-- DEV BUILD: 개발자 테스트 버전. 일반 버전은 index.html -->
-<title>Slot Animals - DEV TEST (개발자 버전)</title>
-<meta name="description" content="Slot Animals is a free pixel-art turn-based RPG web game where you summon animal companions, upgrade weapons, combine abilities, and defeat monsters and bosses. No real-money gambling.">
+<title>Apex Animals - DEV TEST (개발자 버전)</title>
+<meta name="description" content="Apex Animals is a free pixel-art turn-based RPG web game where you draw and summon animal companions, upgrade weapons, combine abilities, and defeat monsters and bosses. No real-money transactions or cash payouts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/style.css">
@@ -62,12 +62,23 @@ canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-
 #sIntro{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:5;background:#0b1a14;cursor:pointer;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cI{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1a14}
 .intro-t{position:absolute;top:12%;left:0;right:0;text-align:center;pointer-events:none}
-.lg{font-size:clamp(38px,13vw,68px);line-height:1.05;color:#ffe96a;text-shadow:3px 3px 0 #1d4a3a,6px 6px 0 #0f2a22}
-.lg2{font-size:clamp(30px,10.5vw,56px);line-height:1.1;color:#9be39a;text-shadow:3px 3px 0 #1d4a3a,6px 6px 0 #0f2a22}
+/* ===== APEX ANIMALS 타이틀 로고: 화이트골드→앰버→플레임 오렌지·크림슨 그라데이션 + 두꺼운 검정 외곽선 + 3D 섀도 + 골드/레드 글로우 ===== */
+.lg,.lg2{position:relative;display:block;font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace;font-weight:800;text-transform:uppercase;text-align:center;white-space:nowrap;color:transparent;text-shadow:none;letter-spacing:.05em;-webkit-user-select:none;user-select:none}
+.lg{font-size:clamp(46px,17.3vw,88px);line-height:1.02;--sw:11px;--d1:#6e1508;--d2:#2c0705;--d3:#120302;--g1:rgba(255,196,74,.62);--g2:rgba(255,84,22,.40)}
+.lg2{font-size:clamp(32px,12.1vw,62px);line-height:1.06;letter-spacing:.09em;--sw:8px;--d1:#5c1106;--d2:#220504;--d3:#0e0202;--g1:rgba(255,158,48,.52);--g2:rgba(228,44,20,.34)}
+.lg::before,.lg2::before,.lg::after,.lg2::after{content:attr(data-text);position:absolute;left:0;right:0;top:0;text-align:center;line-height:inherit;letter-spacing:inherit;white-space:nowrap;pointer-events:none}
+.lg::before,.lg2::before{z-index:-2;color:#180704;-webkit-text-stroke:var(--sw) #180704}
+.lg::after,.lg2::after{z-index:-1;color:transparent;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lg::after{background-image:linear-gradient(180deg,#fffdf2 0%,#fff6c4 10%,#ffe15c 22%,#ffb020 42%,#ff6f05 66%,#ff2b14 84%,#9c0d15 100%);-webkit-background-clip:text;background-clip:text}
+.lg2::after{background-image:linear-gradient(180deg,#fffbe8 0%,#ffe98a 14%,#ffbd2c 36%,#ff7d14 60%,#f23612 80%,#8c0b12 100%);-webkit-background-clip:text;background-clip:text}
+.lg{filter:drop-shadow(0 3px 0 var(--d1)) drop-shadow(0 6px 0 var(--d2)) drop-shadow(0 9px 0 var(--d3)) drop-shadow(0 0 8px var(--g1)) drop-shadow(0 0 18px var(--g2))}
+.lg2{filter:drop-shadow(0 2px 0 var(--d1)) drop-shadow(0 5px 0 var(--d2)) drop-shadow(0 0 7px var(--g1)) drop-shadow(0 0 15px var(--g2))}
+#sTitle h1 .lg{font-size:clamp(36px,11vw,54px);--sw:7px;line-height:1.02}
+#sTitle h1 .lg2{font-size:clamp(24px,7.6vw,38px);--sw:5px;line-height:1.06}
+#sTitle h1 .apex-paw{display:block;font-size:20px;line-height:1;margin-bottom:2px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.45))}
 .intro-t p{color:#cfe8c8;font-size:13px;margin:12px 0 0;text-shadow:2px 2px 0 #0f2a22}
 .blink{position:absolute;bottom:9%;left:0;right:0;text-align:center;color:#fff;font-size:15px;text-shadow:2px 2px 0 #0f2a22;animation:bl 1.1s steps(1) infinite;pointer-events:none}
 @keyframes bl{50%{opacity:0}}
-.lg,.lg2{text-shadow:none;filter:drop-shadow(3px 3px 0 #1d4a3a) drop-shadow(6px 6px 0 #0f2a22)}
 .intro-t p,.blink{text-shadow:none;filter:drop-shadow(2px 2px 0 #0f2a22)}
 .blink{bottom:6%}
 .ihint{display:none;width:max-content;max-width:88vw;margin:14px auto 0;padding:5px 12px;color:#eafff0;font-size:13px;line-height:1.3;background:rgba(7,26,20,.74);border:2px solid #6fc07e;box-shadow:2px 2px 0 #0a2018;animation:ihp 1.6s steps(2) infinite}
@@ -129,9 +140,7 @@ button:active:not(:disabled){transform:none!important;box-shadow:3px 3px 0 var(-
 .istart{left:0;right:0;margin:0 auto;width:max-content;transform:none;animation:none}
 .irow{left:0;right:0;margin:0 auto;transform:none}
 .isec{left:0;right:0;margin:0 auto;width:max-content;transform:none}
-.lg,.lg2{font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace;font-weight:400;letter-spacing:1px;filter:drop-shadow(2px 2px 0 rgba(15,42,34,.65))}
-.lg{color:#b9efb3}.lg2{color:#8fdc8c}
-#sTitle h1{font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace;font-weight:400;letter-spacing:1px;color:#4caf6c}
+#sTitle h1{font-family:"Pixelify Sans","NeoDunggeunmo","DotGothic16",monospace;font-weight:800;letter-spacing:0;color:#ffe066;margin:40px auto 8px;line-height:1}
 #wipe{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none;display:none;border:0;background:transparent;image-rendering:pixelated;image-rendering:crisp-edges}
 #sAsk.ov{position:fixed;inset:0;max-width:none;margin:0;z-index:45;background:rgba(5,3,12,.6);overflow:auto}
 .fg{width:20px;height:14px;image-rendering:pixelated;vertical-align:-3px}
@@ -619,7 +628,7 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
   <button id="setClose" class="pxb pri" style="width:100%">닫기</button>
 </div></div>
 <div id="infoModal"><div id="infoBox">
-  <h2 id="infoTitle">📖 Slot Animals 게임 안내 &amp; 정책</h2>
+  <h2 id="infoTitle">📖 Apex Animals 게임 안내 &amp; 정책</h2>
   <div id="infoBody"></div>
   <button id="infoClose" class="pxb pri" style="width:100%;margin-top:14px">닫기</button>
 </div></div>
@@ -685,16 +694,16 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
     <div class="ldPct" id="ldPct">0%</div>
   </div></div>
 </div>
-<div class="scr on" id="sIntro"><canvas id="cI"></canvas><div class="intro-t"><div class="tname"><canvas class="tgrass" id="tGrass" aria-hidden="true"></canvas><div class="lg">Slot</div><div class="lg2">Animals</div><canvas class="tfire" id="tFire" aria-hidden="true"></canvas></div><p>펫과 함께 숲을 지키는 모험</p><div class="ihint" id="iHint" style="display:none">🔊 소리가 안 들리면 화면을 한 번 터치해 주세요</div></div><button class="pxb w istart" id="iStart"><canvas id="iIcon" width="9" height="11"></canvas><span>게임 시작</span></button><div class="irow"><button class="pxb red isec2" id="iShop">🛒 상점</button><button class="pxb yellow isec2" id="iMer">🌾 상인</button><button class="pxb brown isec2" id="iUp">⬆ 무기 강화</button></div><div class="icoin" id="iCoin"></div><div class="irow2"><button class="pxb violet isec2" id="iAb">✨ Ability</button><button class="pxb isec2" id="iHow">📖 도감</button></div><div class="irow3"><button class="pxb duelAi isec2" id="iAI">🤖 AI 대전</button><button class="pxb duelOn isec2" id="iOnline">🌐 온라인 대전</button></div><button class="pxb" id="backOth" title="다른 게임 보기" aria-label="다른 게임 보기">← 다른 게임</button></div>
+<div class="scr on" id="sIntro"><canvas id="cI"></canvas><div class="intro-t"><div class="tname"><canvas class="tgrass" id="tGrass" aria-hidden="true"></canvas><div class="lg" data-text="Apex">Apex</div><div class="lg2" data-text="Animals">Animals</div><canvas class="tfire" id="tFire" aria-hidden="true"></canvas></div><p>펫과 함께 숲을 지키는 모험</p><div class="ihint" id="iHint" style="display:none">🔊 소리가 안 들리면 화면을 한 번 터치해 주세요</div></div><button class="pxb w istart" id="iStart"><canvas id="iIcon" width="9" height="11"></canvas><span>게임 시작</span></button><div class="irow"><button class="pxb red isec2" id="iShop">🛒 상점</button><button class="pxb yellow isec2" id="iMer">🌾 상인</button><button class="pxb brown isec2" id="iUp">⬆ 무기 강화</button></div><div class="icoin" id="iCoin"></div><div class="irow2"><button class="pxb violet isec2" id="iAb">✨ Ability</button><button class="pxb isec2" id="iHow">📖 도감</button></div><div class="irow3"><button class="pxb duelAi isec2" id="iAI">🤖 AI 대전</button><button class="pxb duelOn isec2" id="iOnline">🌐 온라인 대전</button></div><button class="pxb" id="backOth" title="다른 게임 보기" aria-label="다른 게임 보기">← 다른 게임</button></div>
 
 <div class="scr" id="sTitle">
-  <h1>🐾 Slot<br>Animals</h1>
-  <p class="sub">슬롯을 돌려 AI 펫을 뽑고,<br>숲에서 스킬을 발사해 몬스터를 물리쳐요!</p>
+  <h1 class="apex-h1"><span class="apex-paw" aria-hidden="true">🐾</span><span class="lg" data-text="Apex">Apex</span><span class="lg2" data-text="Animals">Animals</span></h1>
+  <p class="sub">소환 릴을 돌려 AI 펫을 뽑고,<br>숲에서 스킬을 발사해 몬스터를 물리쳐요!</p>
   <button class="updRow" id="updBtn2">📢 업데이트 정보함<i class="updDot on">1</i></button>
   <canvas id="cT" width="160" height="90"></canvas>
   <div class="box" style="margin-top:14px;font-size:13px">
     <h2>게임 방법</h2><div class="pxl">
-    ① 슬롯을 돌려 펫을 만나요 (일반·희귀·영웅·전설 12종! 좋은 펫이 나오면 특별한 연출이 나와요)<br>
+    ① 소환 릴을 돌려 펫을 만나요 (일반·희귀·영웅·전설 12종! 좋은 펫이 나오면 특별한 연출이 나와요)<br>
     ② 펫마다 스킬 3개가 있어요. 스킬을 골라 발사하면 펫이 움직이며 공격해요<br>
     ③ 능력치: 지혜=스킬 위력, 인내=쿨타임 감소, 체력=받는 피해 감소, 행운=치명타·코인<br>
     ④ 웨이브가 끝없이 이어지고 갈수록 몬스터가 강해져요. 5웨이브마다 보스가 나오고, 보스를 잡으면 코인을 옹창 줘요! 웨이브를 넘길수록 레벨도 올라요<br>🎵 RPG 음악과 스킬 효과음이 나와요 (오른쪽 위 버튼으로 끄고 켤 수 있어요)</div>
@@ -707,11 +716,11 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
 </div>
 
 <div class="scr" id="sSlot">
-  <h2 id="slTitle">🎰 펫 슬롯</h2>
+  <h2 id="slTitle">✨ 펫 소환</h2>
   <p class="sub" id="slSub"></p>
   <div class="box">
     <div class="reels"><div class="reel"><canvas width="10" height="8"></canvas></div><div class="reel"><canvas width="10" height="8"></canvas></div><div class="reel"><canvas width="10" height="8"></canvas></div></div>
-    <button class="pri" style="width:100%;font-size:18px" id="spin">SPIN</button>
+    <button class="pri" style="width:100%;font-size:18px" id="spin">소환</button>
   </div>
   <div class="box" id="res" style="display:none"></div>
   <button class="pri" style="width:100%" id="next" disabled>다음 ▶</button>
@@ -720,7 +729,7 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
 
 <div class="scr" id="sBattle">
   <div class="hud"><span id="hStage"></span><span id="hCoin"></span><div class="hpbar" id="hpBar"><div class="trk"></div><div class="trail" id="hpTrail"></div><div class="fill" id="hpFill"></div><div class="grid"></div><div class="txt"><i>❤</i><span id="hHp">20/20</span></div></div></div>
-  <div id="keyBar" aria-label="열쇠 슬롯"><span class="klbl">열쇠</span><div class="kslot" id="ks0"><canvas width="10" height="14"></canvas><span class="knum">1</span></div><div class="kslot" id="ks1"><canvas width="10" height="14"></canvas><span class="knum">2</span></div><div class="kslot" id="ks2"><canvas width="10" height="14"></canvas><span class="knum">3</span></div><span id="keyCnt">0/3</span><button id="itemBtn" title="희귀 아이템">🎁 <b id="itemCnt">0</b></button></div>
+  <div id="keyBar" aria-label="열쇠 칸"><span class="klbl">열쇠</span><div class="kslot" id="ks0"><canvas width="10" height="14"></canvas><span class="knum">1</span></div><div class="kslot" id="ks1"><canvas width="10" height="14"></canvas><span class="knum">2</span></div><div class="kslot" id="ks2"><canvas width="10" height="14"></canvas><span class="knum">3</span></div><span id="keyCnt">0/3</span><button id="itemBtn" title="희귀 아이템">🎁 <b id="itemCnt">0</b></button></div>
   <div id="bw"><canvas id="cB" width="160" height="90"></canvas><canvas id="cFx"></canvas></div>
   <div id="log"></div>
   <div id="sk"></div>
@@ -816,11 +825,11 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
 
 <div class="scr" id="sAI">
   <h2>🤖 AI 대전</h2>
-  <p class="sub" id="aiSub">AI 트레이너를 골라 1:1 슬롯 대전을 시작해요!</p>
+  <p class="sub" id="aiSub">AI 트레이너를 골라 1:1 펫 대전을 시작해요!</p>
   <div id="aiTrainers"></div>
   <div class="box" style="font-size:12.5px;line-height:1.55">
     <b>🎮 대전 방법</b><br>
-    ① 내 차례에 SPIN을 눌러 펫을 소환해요<br>
+    ① 내 차례에 소환을 눌러 펫을 소환해요<br>
     ② 스킬을 골라 상대를 공격해요 (회복·방벽·기절 스킬도 있어요)<br>
     ③ 상대 HP를 0으로 만들면 승리! 난이도가 높을수록 보상이 커요
   </div>
@@ -865,7 +874,7 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
     </div>
   </div>
   <div id="dbw"><canvas id="cD" width="160" height="90"></canvas></div>
-  <div id="dLog">🎰 SPIN을 눌러 펫을 소환하세요!</div>
+  <div id="dLog">✨ 소환을 눌러 펫을 소환하세요!</div>
   <div class="duelBottom">
     <div class="duelSide">
       <canvas class="duelAv" id="dMeAv" width="10" height="12"></canvas>
@@ -879,7 +888,7 @@ button.duelOn{background:#1f6fd0;color:#fff;--hi:#8ec4ff;--lo:#0f3f7e}
       <div class="dReel"><canvas width="10" height="8"></canvas></div>
       <div class="dReel"><canvas width="10" height="8"></canvas></div>
       <div class="dReel"><canvas width="10" height="8"></canvas></div>
-      <button class="pri" id="dSpin">SPIN</button>
+      <button class="pri" id="dSpin">소환</button>
     </div>
     <div id="dSkills"></div>
     <div id="dUpRow" style="display:none">
@@ -968,21 +977,21 @@ function mkPet(sym){const rar=RARS[sym];
 const eff=()=>{const s=G.gl?G.gl.st:{ins:0,foc:0,men:0,luk:0},b=typeof abStat==="function"?abStat():null,u=upL("luk")*2;const o=b?{ins:s.ins+b.ins,foc:s.foc+b.foc,men:s.men+b.men,luk:s.luk+b.luk}:{ins:s.ins,foc:s.foc,men:s.men,luk:s.luk};return u?{ins:o.ins,foc:o.foc,men:o.men,luk:o.luk+u}:o};
 const statHtml=g=>KEYS.map(k=>'<div class="stat"><b>'+KN[k]+'</b><i style="width:'+(g.st[k]*14)+'px"></i> '+g.st[k]+'</div>').join("");
 
-/* ---------- 슬롯 ---------- */
+/* ---------- 소환 ---------- */
 let pend=null,spinCdUntil=0,spinCdIv=null;
 function spinBtnSync(){
   const btn=$("spin");if(!btn)return;
   const ko=(typeof curLang==="undefined"||curLang==="ko");
-  if(busy){btn.disabled=true;btn.textContent="SPIN...";return}
+  if(busy){btn.disabled=true;btn.textContent=ko?"소환 중...":"DRAWING...";return}
   const rem=Math.max(0,Math.ceil((spinCdUntil-Date.now())/1000));
   const noGold=G&&!(G.first&&!G.spun)&&(G.gold||0)<SPIN;
-  if(rem>0){btn.disabled=true;btn.textContent="SPIN ("+rem+(ko?"초)":"s)")}
-  else{btn.disabled=!!noGold;btn.textContent="SPIN"}
+  if(rem>0){btn.disabled=true;btn.textContent=(ko?"소환 ":"DRAW ")+"("+rem+(ko?"초)":"s)")}
+  else{btn.disabled=!!noGold;btn.textContent=ko?"소환":"DRAW"}
 }
 function openSlot(first){
   scr("sSlot");bgm("town");G.first=first;pend=null;spinCdUntil=0;clearInterval(spinCdIv);spinCdIv=null;
-  $("slTitle").textContent=first?"🎰 첫 펫을 만나요!":"🎰 WAVE "+(G.stage-1)+" 클리어! 새 펫 만나기";
-  $("slSub").textContent=first?"첫 번째 SPIN은 무료예요":"SPIN 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";
+  $("slTitle").textContent=first?"✨ 첫 펫을 만나요!":"✨ WAVE "+(G.stage-1)+" 클리어! 새 펫 만나기";
+  $("slSub").textContent=first?"첫 번째 소환은 무료예요":"소환 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";
   $("res").style.display="none";$("next").disabled=first;$("next").textContent=first?"WAVE 1 시작 ▶":(isBoss(G.stage)?"⚠️ 보스 웨이브 ":"WAVE ")+G.stage+" 시작 ▶";
   document.querySelectorAll(".reel canvas").forEach(c=>drawGl(c,4));
   spinBtnSync();
@@ -1006,7 +1015,7 @@ function showRes(){
   $("res").innerHTML='<h2><span class="pxl">'+(g.rar===3?"🌟 ":"")+g.name+'</span> <span class="tag" style="background:'+RC[g.rar]+'">'+RAR[g.rar]+'</span></h2><canvas id="rc" width="10" height="8" style="width:100px;border:0;background:transparent"></canvas>'+statHtml(g)+
   '<p class="sub" style="text-align:left;margin:8px 0">스킬: '+PETS[g.sym].sk.map(s=>s.n).join(" · ")+'</p><p class="sub" style="text-align:left;margin:8px 0">'+(cur?"현재 동료: "+cur.name+" (지혜 "+cur.st.ins+" 인내 "+cur.st.foc+" 체력 "+cur.st.men+" 행운 "+cur.st.luk+")":"아직 동료 펫이 없어요")+'</p><div class="row"><button class="pri" id="eq">동료로 맞이하기</button><button id="kp">'+(cur?"그대로 두기":"보내주기")+'</button></div>';
   drawGl($("rc"),g.sym);
-  const fin=eq=>{if(eq)G.gl=g;pend=null;$("res").innerHTML="<h2>"+(eq?"✅ "+g.name+" 합류!":"👌 "+(cur?cur.name+" 유지":"보냈어요"))+"</h2>"+(G.gl?statHtml(G.gl):"");$("next").disabled=!G.gl;$("slSub").textContent=G.first?"펫을 동료로 맞이하면 시작할 수 있어요":"SPIN 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";spinBtnSync()};
+  const fin=eq=>{if(eq)G.gl=g;pend=null;$("res").innerHTML="<h2>"+(eq?"✅ "+g.name+" 합류!":"👌 "+(cur?cur.name+" 유지":"보냈어요"))+"</h2>"+(G.gl?statHtml(G.gl):"");$("next").disabled=!G.gl;$("slSub").textContent=G.first?"펫을 동료로 맞이하면 시작할 수 있어요":"소환 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";spinBtnSync()};
   $("eq").onclick=()=>fin(true);$("kp").onclick=()=>fin(false);
 }
 $("next").onclick=()=>startStage();
@@ -1377,7 +1386,7 @@ function drawMonBar(c){
 function drawTitle(){const c=$("cT").getContext("2d");nature(c,0);spr(c,STU,ST,70,32,2);[0,5,8,9,11].forEach((i,k)=>drawPet(c,i,10+k*30,86,2))}
 drawTitle();$("best").textContent=lsGet("best")?"🏅 최고 점수 "+lsGet("best"):"";
 
-/* ---------- 슬롯 확률 · 획득 연출 ---------- */
+/* ---------- 소환 확률 · 획득 연출 ---------- */
 const POOL=[[0,1,2,3],[5,6,7],[4,8],[9,10,11]];
 function rollRar(){const l=eff().luk,r=Math.random()*100,L=4+l*.5,E=14+l;return r<L?3:r<L+E?2:r<L+E+28?1:0}
 function mkFin(rr,s){const o=()=>{let x;do{x=rnd(12)}while(x===s);return x};let a;
@@ -1506,7 +1515,7 @@ function openDex(tab){
     PETS.forEach((p,i)=>{const got=d.includes(i),r=RARS[i],st=petStats(i),e=document.createElement("div");e.className="box";e.style.cssText="display:flex;gap:10px;align-items:center";
       e.innerHTML='<canvas width="10" height="8" style="width:70px;flex:none;border:0;background:transparent'+(got?'':';filter:brightness(0) opacity(.5)')+'"></canvas><div style="font-size:13px"><b></b> <span class="tag" style="background:'+RC[r]+'">'+RAR[r]+'</span><div class="dt"></div></div>';
       drawGl(e.querySelector("canvas"),i);e.querySelector("b").textContent=got?p.n:"???";
-      e.querySelector(".dt").textContent=got?KEYS.map(k=>KN[k]+" "+st[k]).join(" ")+" · "+p.sk.map(s=>s.n).join("/"):"슬롯에서 만나면 공개돼요";box.appendChild(e)});
+      e.querySelector(".dt").textContent=got?KEYS.map(k=>KN[k]+" "+st[k]).join(" ")+" · "+p.sk.map(s=>s.n).join("/"):"소환에서 만나면 공개돼요";box.appendChild(e)});
   }
   scr("sDex");
   if(typeof curLang!=="undefined"&&curLang==="en"&&typeof trNode==="function")trNode($("sDex"));
@@ -1868,7 +1877,7 @@ function fillBar(cEl,wEl,live){
   ids.forEach(id=>{const cd=CARDS.find(x=>x.id===id),s=document.createElement("span");s.className="chip";s.textContent=cd.e+" "+cd.n+(G.cards[id]>1?" ×"+G.cards[id]:"");cEl.appendChild(s)});
   wEl.innerHTML="";
   for(let k=0;k<3;k++){const wp=G.wpn[k],b=document.createElement("button");b.className="wbtn";
-    if(!wp){b.disabled=true;b.textContent="빈 슬롯"}
+    if(!wp){b.disabled=true;b.textContent="빈 칸"}
     else{const rem=Math.min(G.wcd[k],wp.cd);b.innerHTML="<b></b><small></small><i></i>";b.querySelector("b").textContent=wp.e+" "+wp.n;b.querySelector("small").textContent="위력 "+wpw(wp);
       b.querySelector("i").textContent="●".repeat(wp.cd-rem)+"○".repeat(rem)+(rem?"":" 준비");b.disabled=!live||busy2||rem>0;if(live){const kk=k;b.onclick=()=>use(-1,wp,kk)}}
     wEl.appendChild(b)}}
@@ -1876,13 +1885,13 @@ function renderBar(){if(!G||!G.cards)return;fillBar($("abC"),$("abW"),true);fill
 {const ob=btns;btns=function(){ob();renderBar()}}
 function askShop(){scr("sAsk");bgm("town");$("askC").textContent="🪙 "+G.coins;$("askT").textContent="WAVE "+(G.stage-1)+" 클리어!\n상점에 가시겠습니까?"}
 function openShop(){scr("sShop");bgm("town");renderBar();
-  $("shopSub").textContent="보유 코인 "+G.coins+" · 무기 슬롯 "+G.wpn.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
+  $("shopSub").textContent="보유 코인 "+G.coins+" · 무기 칸 "+G.wpn.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
   WEAPONS.forEach(w=>{const own=G.wpn.findIndex(x=>x&&x.id===w.id),full=G.wpn.every(Boolean),e=document.createElement("div");e.className="box";e.style.cssText="display:flex;gap:10px;align-items:center";
     e.innerHTML='<div style="font-size:30px;flex:none;width:44px;text-align:center"></div><div style="flex:1;font-size:13px"><b></b><div class="dt"></div></div><button></button>';
     e.querySelector("div").textContent=w.e;e.querySelector("b").textContent=w.n+" ("+w.pr+"🪙)";e.querySelector(".dt").textContent="위력 "+wpw(w)+" · 쿨타임 "+"●".repeat(w.cd)+" ("+w.cd+"턴)";
     const b=e.querySelector("button");
     if(own>=0){b.textContent="판매 +"+Math.floor(w.pr/2);b.onclick=()=>{G.coins+=Math.floor(w.pr/2);G.wpn[own]=null;sfxHeal();openShop()}}
-    else{b.textContent=full?"슬롯 가득":"구매";b.disabled=full||G.coins<w.pr;b.className="pri";b.onclick=()=>{const k=G.wpn.findIndex(x=>!x);G.coins-=w.pr;G.wpn[k]=w;sfxGood();openShop()}}
+    else{b.textContent=full?"칸 가득":"구매";b.disabled=full||G.coins<w.pr;b.className="pri";b.onclick=()=>{const k=G.wpn.findIndex(x=>!x);G.coins-=w.pr;G.wpn[k]=w;sfxGood();openShop()}}
     box.appendChild(e)})}
 $("askY").onclick=openShop;$("askN").onclick=()=>startStage();
 $("shopSlot").onclick=()=>openSlot(false);$("shopGo").onclick=()=>startStage();
@@ -1901,16 +1910,16 @@ const upCost=id=>{const w=WEAPONS.find(x=>x.id===id);return Math.round(w.pr*((ME
 function upgradeWeapon(id){const lv=META.lv[id]||0,c=upCost(id);if(!META.slots.includes(id)||lv>=5||META.coins<c)return false;META.coins-=c;META.lv[id]=lv+1;metaSave();return true}
 function fillMetaBar(cEl,wEl){cEl.innerHTML="";const s=document.createElement("span");s.className="ab0";s.textContent="게임을 시작하면 이 무기들이 아래 바에 장착돼요";cEl.appendChild(s);wEl.innerHTML="";
   for(let k=0;k<3;k++){const id=META.slots[k],b=document.createElement("button");b.className="wbtn";b.disabled=true;
-    if(!id)b.textContent="빈 슬롯";else{const w=wLvStat(id);b.innerHTML="<b></b><small></small><i></i>";b.querySelector("b").textContent=w.e+" "+w.n;b.querySelector("small").textContent="위력 "+w.p;b.querySelector("i").textContent="●".repeat(w.cd)+" 쿨 "+w.cd}
+    if(!id)b.textContent="빈 칸";else{const w=wLvStat(id);b.innerHTML="<b></b><small></small><i></i>";b.querySelector("b").textContent=w.e+" "+w.n;b.querySelector("small").textContent="위력 "+w.p;b.querySelector("i").textContent="●".repeat(w.cd)+" 쿨 "+w.cd}
     wEl.appendChild(b)}}
 function openShop(){scr("sShop");bgm("town");fillMetaBar($("sbC"),$("sbW"));
-  $("shopSub").textContent="보유 코인 "+META.coins+" · 무기 슬롯 "+META.slots.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
+  $("shopSub").textContent="보유 코인 "+META.coins+" · 무기 칸 "+META.slots.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
   WEAPONS.forEach(w=>{const own=META.slots.includes(w.id),full=META.slots.every(Boolean),e=document.createElement("div");e.className="box";e.style.cssText="display:flex;gap:10px;align-items:center";
     e.innerHTML='<div style="font-size:30px;flex:none;width:44px;text-align:center"></div><div style="flex:1;font-size:13px"><b></b><div class="dt"></div></div><button></button>';
     e.querySelector("div").textContent=w.e;e.querySelector("b").textContent=w.n+" ("+w.pr+"🪙)";e.querySelector(".dt").textContent="위력 "+w.p+" · 쿨타임 "+"●".repeat(w.cd)+" ("+w.cd+"턴)";
     const b=e.querySelector("button");
     if(own){b.textContent="판매 +"+Math.floor(w.pr/2);b.onclick=()=>{sellWeapon(w.id);sfxHeal();openShop()}}
-    else{b.textContent=full?"슬롯 가득":"구매";b.disabled=full||META.coins<w.pr;b.className="pri";b.onclick=()=>{if(buyWeapon(w.id))sfxGood();openShop()}}
+    else{b.textContent=full?"칸 가득":"구매";b.disabled=full||META.coins<w.pr;b.className="pri";b.onclick=()=>{if(buyWeapon(w.id))sfxGood();openShop()}}
     box.appendChild(e)})}
 function openUpgrade(){scr("sUp");bgm("town");fillMetaBar($("ubC"),$("ubW"));
   $("upSub").textContent="보유 코인 "+META.coins+" · 최대 Lv5 · Lv3부터 쿨타임 -1";const box=$("upList");box.innerHTML="";const owned=META.slots.filter(Boolean);
@@ -1937,7 +1946,7 @@ function fillBar(cEl,wEl,live){
   ids.forEach(id=>{const cd=CARDS.find(x=>x.id===id),o=G.cards[id],s=document.createElement("span");s.className="chip";s.style.borderColor=GR[o.r].c;s.textContent=cd.e+" "+cd.n+(o.c>1?" ×"+o.c:"");cEl.appendChild(s)});
   wEl.innerHTML="";
   for(let k=0;k<3;k++){const wp=G.wpn[k],b=document.createElement("button");b.className="wbtn";
-    if(!wp){b.disabled=true;b.textContent="빈 슬롯"}
+    if(!wp){b.disabled=true;b.textContent="빈 칸"}
     else{const rem=Math.min(G.wcd[k],wp.cd);b.innerHTML="<b></b><small></small><i></i>";b.querySelector("b").textContent=wp.e+" "+wp.n;b.querySelector("small").textContent="위력 "+wpw(wp);
       b.querySelector("i").textContent="●".repeat(wp.cd-rem)+"○".repeat(rem)+(rem?"":" 준비");b.disabled=!live||busy2||rem>0;if(live){const kk=k;b.onclick=()=>use(-1,wp,kk)}}
     wEl.appendChild(b)}}
@@ -2093,16 +2102,16 @@ function fillMetaBar(cEl,wEl){cEl.innerHTML="";const own=POTIONS.filter(p=>(META
   own.forEach(p=>{const s=document.createElement("span");s.className="chip";s.textContent=p.e+" "+p.n+" ×"+META.potions[p.id];cEl.appendChild(s)});
   wEl.innerHTML="";
   for(let k=0;k<3;k++){const id=META.slots[k],b=document.createElement("button");b.className="wbtn";b.disabled=true;
-    if(!id)b.textContent="빈 슬롯";else{const w=wLvStat(id);b.innerHTML="<b></b><small></small><i></i>";b.querySelector("b").textContent=w.e+" "+w.n;b.querySelector("small").textContent="위력 "+w.p;b.querySelector("i").textContent="●".repeat(w.cd)+" 쿨 "+w.cd}
+    if(!id)b.textContent="빈 칸";else{const w=wLvStat(id);b.innerHTML="<b></b><small></small><i></i>";b.querySelector("b").textContent=w.e+" "+w.n;b.querySelector("small").textContent="위력 "+w.p;b.querySelector("i").textContent="●".repeat(w.cd)+" 쿨 "+w.cd}
     wEl.appendChild(b)}}
 function openShop(tab){if(typeof tab==="string")shopTab=tab;scr("sShop");bgm("town");fillMetaBar($("sbC"),$("sbW"));
-  $("shopSub").innerHTML=fg()+" "+META.coins+"포 · 무기 슬롯 "+META.slots.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
+  $("shopSub").innerHTML=fg()+" "+META.coins+"포 · 무기 칸 "+META.slots.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
   const tabs=document.createElement("div");tabs.className="row";tabs.style.marginBottom="10px";
   [["potion","🧪 물약"],["weapon","⚔ 무기"]].forEach(a=>{const b=document.createElement("button");b.textContent=a[1];if(shopTab===a[0])b.className="pri";b.onclick=()=>openShop(a[0]);tabs.appendChild(b)});box.appendChild(tabs);
   if(shopTab==="potion")POTIONS.forEach(p=>{const n=META.potions[p.id]||0;shopRow(box,p.e,p.n+" (보유 "+n+")",p.d+" · "+fg()+" "+p.pr+"포",n>=9?"최대":"구매",META.coins<p.pr||n>=9,()=>{if(buyPotion(p.id))sfxGood();openShop()},1)});
   else WEAPONS.forEach(w=>{const own=META.slots.includes(w.id),full=META.slots.every(Boolean),info="위력 "+w.p+" · 쿨타임 "+"●".repeat(w.cd)+" ("+w.cd+"턴) · "+fg()+" "+w.pr+"포";
     if(own)shopRow(box,w.e,w.n+" (보유중)",info,"판매 +"+Math.floor(w.pr/2),false,()=>{sellWeapon(w.id);sfxHeal();openShop()},0);
-    else shopRow(box,w.e,w.n,info,full?"슬롯 가득":"구매",full||META.coins<w.pr,()=>{if(buyWeapon(w.id))sfxGood();openShop()},1)})}
+    else shopRow(box,w.e,w.n,info,full?"칸 가득":"구매",full||META.coins<w.pr,()=>{if(buyWeapon(w.id))sfxGood();openShop()},1)})}
 function openUpgrade(){scr("sUp");bgm("town");fillMetaBar($("ubC"),$("ubW"));
   $("upSub").innerHTML=fg()+" "+META.coins+"포 · 최대 Lv5 · Lv3부터 쿨타임 -1";const box=$("upList");box.innerHTML="";const owned=META.slots.filter(Boolean);
   if(!owned.length){const d=document.createElement("div");d.className="box";d.textContent="보유한 무기가 없어요. 상인에게서 무기를 먼저 사 보세요!";box.appendChild(d)}
@@ -2131,11 +2140,11 @@ function pixelWipeH(cb){if(wiping)return;wiping=true;
 function goShop(){pixelWipeH(()=>{hideAsk();openShop("weapon")})}
 function openShop(mode){if(typeof mode==="string")shopTab=mode;scr("sShop");bgm("town");fillMetaBar($("sbC"),$("sbW"));
   $("sShop").querySelector("h2").textContent=shopTab==="potion"?"🌾 상인 — 물약":"🛒 상점 — 무기";
-  $("shopSub").innerHTML=fg()+" "+META.coins+"포 · 무기 슬롯 "+META.slots.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
+  $("shopSub").innerHTML=fg()+" "+META.coins+"포 · 무기 칸 "+META.slots.filter(Boolean).length+"/3";const box=$("shopList");box.innerHTML="";
   if(shopTab==="potion")POTIONS.forEach(p=>{const n=META.potions[p.id]||0;shopRow(box,p.e,p.n+" (보유 "+n+")",p.d+" · "+fg()+" "+p.pr+"포",n>=9?"최대":"구매",META.coins<p.pr||n>=9,()=>{if(buyPotion(p.id))sfxGood();openShop()},1)});
   else WEAPONS.forEach(w=>{const own=META.slots.includes(w.id),full=META.slots.every(Boolean),info="위력 "+w.p+" · 쿨타임 "+"●".repeat(w.cd)+" ("+w.cd+"턴) · "+fg()+" "+w.pr+"포";
     if(own)shopRow(box,w.e,w.n+" (보유중)",info,"판매 +"+Math.floor(w.pr/2),false,()=>{sellWeapon(w.id);sfxHeal();openShop()},0);
-    else shopRow(box,w.e,w.n,info,full?"슬롯 가득":"구매",full||META.coins<w.pr,()=>{if(buyWeapon(w.id))sfxGood();openShop()},1)})}
+    else shopRow(box,w.e,w.n,info,full?"칸 가득":"구매",full||META.coins<w.pr,()=>{if(buyWeapon(w.id))sfxGood();openShop()},1)})}
 $("iStart").onclick=e=>{e.stopPropagation();aInit();pixelWipeH(begin)};
 $("iShop").onclick=e=>{e.stopPropagation();aInit();goShop()};
 $("iMer").onclick=e=>{e.stopPropagation();aInit();goMerchant()};
@@ -2300,7 +2309,7 @@ const cdvOn=()=>$("cdv").style.display==="flex";
 const TORDER=["start","spin","equip","go","skill","card","bar"];
 const TUTS={
  start:{t:"게임 시작을 눌러 모험을 시작해요!",sel:"#iStart",ok:()=>curScr===""||curScr==="sIntro",done:()=>curScr!==""&&curScr!=="sIntro"},
- spin:{t:"SPIN 버튼을 눌러 펫을 뽑아요!",sel:"#spin",ok:()=>curScr==="sSlot"&&!!G&&!G.gl&&!pend&&!busy,done:()=>curScr!=="sSlot"||busy||!!pend||!!(G&&G.gl)},
+ spin:{t:"소환 버튼을 눌러 펫을 뽑아요!",sel:"#spin",ok:()=>curScr==="sSlot"&&!!G&&!G.gl&&!pend&&!busy,done:()=>curScr!=="sSlot"||busy||!!pend||!!(G&&G.gl)},
  equip:{t:"펫이 나오면 동료로 맞이하기를 눌러요!",sel:"#eq",ok:()=>curScr==="sSlot"&&!!G&&!G.gl&&!!pend,done:()=>curScr!=="sSlot"||!pend},
  go:{t:"WAVE 시작 버튼을 눌러 전투를 시작해요!",sel:"#next",ok:()=>curScr==="sSlot"&&!!G&&!!G.gl&&!pend&&!$("next").disabled,done:()=>curScr!=="sSlot"},
  skill:{t:"스킬 버튼을 눌러 몬스터를 공격해요!",sel:"#sk",ok:()=>curScr==="sBattle"&&!!G&&!busy2&&!cdvOn(),done:()=>curScr!=="sBattle"||busy2||cdvOn()},
@@ -2340,12 +2349,12 @@ const TRD=[["불꽃 열쇠 수호자","Flame Key Guardian"],["사파이어 열�
 ["쓰러지면 한 번 부활 (HP 절반)","Revive once at half HP"],
 ["피격 시 몬스터에게 ","Monsters take "],[" 반사 피해"," damage when they hit you"],
 ["웨이브마다 HP +","Heal +"],["매 턴 HP +","Each turn HP +"],["웨이브 첫 공격 무효","Blocks the first attack each wave"],
-["열쇠 슬롯","Key slots"],["열쇠","Key"],["화면을 누르면 계속해요","Tap to continue"],["보물 상자","Treasure Chest"],
+["열쇠 칸","Key bar"],["열쇠","Key"],["화면을 누르면 계속해요","Tap to continue"],["보물 상자","Treasure Chest"],
 ["🐾 동물 도감","🐾 Pet Dex"],["👾 몬스터 도감","👾 Monster Dex"],["📖 도감","📖 Dex"],
 ["전투에서 만나면 공개돼요","Meet it in battle to reveal"],["보물상자 몬스터","Treasure Chest Monster"],
 ["불꽃 열쇠 수호자","Flame Key Guardian"],["사파이어 열쇠 수호자","Sapphire Key Guardian"],["에메랄드 열쇠 수호자","Emerald Key Guardian"],
 ["수호자","Guardian"],["보스","Boss"],["특수","Special"],
-["에픽","Epic"],["레전더리","Legendary"],["신화","Mythic"],["레어","Rare"],["웨이브가 끝없이 이어지고 갈수록 몬스터가 강해져요. 5웨이브마다 보스가 나오고, 보스를 잡으면 코인을 옹창 줘요! 웨이브를 넘길수록 레벨도 올라요", "Waves never end and monsters keep getting stronger. A boss shows up every 5 waves and drops tons of Po! You level up with every wave."], ["슬롯을 돌려 펫을 만나요 (일반·희귀·영웅·전설 12종! 좋은 펫이 나오면 특별한 연출이 나와요)", "Spin the slot to meet pets (Common · Rare · Epic · Legendary! Good pulls get a special show)"], ["펫마다 스킬 3개가 있어요. 스킬을 골라 발사하면 펫이 움직이며 공격해요", "Every pet has 3 skills. Pick one to fire and your pet attacks!"], ["능력치: 지혜=스킬 위력, 인내=쿨타임 감소, 체력=받는 피해 감소, 행운=치명타·코인", "Stats: Wisdom=skill power, Patience=less cooldown, Vitality=less damage taken, Luck=crits & Po"], ["음악과 스킬 효과음이 나와요 (오른쪽 위 버튼으로 끄고 켤 수 있어요)", "Music and skill sounds play (toggle with the icon at the top right)"], ["카드 한 장을 눌러 능력을 골라요! 새로고침으로 다시 뽑아도 돼요", "Tap a card to pick an ability! You can refresh to redraw."], ["보유한 무기가 없어요. 상인에게서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the merchant first!"], ["보유한 무기가 없어요. 상점에서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the shop first!"], ["숨어 있던 보물상자가 튀어나왔다! 해치우면 코인과 포를 줘요", "A hidden treasure chest jumped out! Beat it to earn Coins & Po"], ["게임을 시작하면 무기와 물약이 아래 바에 장착돼요", "Weapons and potions get equipped in the bottom bar when you start"], ["능력 카드 없음 · 웨이브 중간에 카드가 나타나요", "No ability cards · Cards appear mid-wave"], ["게임을 시작하면 이 무기들이 아래 바에 장착돼요", "These weapons get equipped in the bottom bar when you start"], ["아래 바의 무기와 물약도 눌러서 쓸 수 있어요!", "Tap the weapons and potions in the bottom bar to use them!"], ["소리가 안 들리면 화면을 한 번 터치해 주세요", "No sound? Tap the screen once."], ["포 · 최대 Lv5 · Lv3부터 쿨타임 -1", "Po · Max Lv5 · Lv3+: cooldown -1"], ["최대 Lv5 · Lv3부터 쿨타임 -1", "Max Lv5 · Lv3+: cooldown -1"], ["숲에서 스킬을 발사해 몬스터를 물리쳐요!", "then fire skills at monsters in the forest!"], ["물약 없음 · 상인에게서 살 수 있어요", "No potions · Buy them from the merchant"], ["펫을 동료로 맞이하면 시작할 수 있어요", "Recruit a pet to get started"], ["펫이 나오면 동료로 맞이하기를 눌러요!", "When a pet appears, tap Recruit!"], ["스킬 버튼을 눌러 몬스터를 공격해요!", "Tap a skill button to attack the monster!"], ["은(는) 기절해서 움직이지 못했어요!", " is stunned and can't move!"], ["게임 시작을 눌러 모험을 시작해요!", "Press Start Game to begin your adventure!"], ["WAVE 시작 버튼을 눌러 전투를 시작해요!", "Press the WAVE START button to begin the battle!"], ["의 공격! 하지만 방벽이 막았어요!", "'s attack! But the barrier blocked it!"], ["이(가) 나타났다! 스킬을 골라요", " appeared! Pick a skill"], ["슬롯을 돌려 AI 펫을 뽑고,", "Spin the slot to get AI pets,"], ["(즉시 회복)", "(instant heal)"], ["이번 웨이브 치명타 +30%", "This wave: crit +30%"], ["첫 번째 SPIN은 무료예요", "First SPIN is free"], ["펫과 함께 숲을 지키는 모험", "An adventure to protect the forest with your pets"], ["SPIN 버튼을 눌러 펫을 뽑아요!", "Press SPIN to draw a pet!"], ["웨이브 첫 공격 2회 무효", "Blocks the first 2 attacks each wave"], ["웨이브 첫 공격 무효", "Blocks the first attack each wave"], ["모든 공격 위력 +15%", "All attack power +15%"], ["모든 공격 위력 +", "All attack power +"], ["슬롯에서 만나면 공개돼요", "Meet it in the slot to reveal"], ["에서 쓰러졌어요", " - you fell"], ["쓰러졌어요", "fell"], ["몬스터 공격 1회 무효", "Blocks 1 monster attack"], ["3번 공격 위력 +50%", "Next 3 attacks +50% power"], ["번 공격 위력 +50%", "Next attacks +50% power"], ["보물상자 몬스터 격파!", "Treasure Chest Monster defeated!"], ["보스에게 피해 +", "Boss damage +"], ["상인에게 대답해 주세요", "Please answer the merchant"], ["아직 동료 펫이 없어요", "No companion pet yet"], ["준 피해의 10% 회복", "Heal 10% of damage dealt"], ["준 피해의 ", "Heal "], ["% 회복", "% of damage dealt"], ["카드를 한 장 골라요!", "Pick a card!"], ["클리어! 새 펫 만나기", " cleared! Meet a new pet"], ["턴마다 HP +1 회복", "Each turn: +1 HP"], ["턴마다 HP +", "Each turn: +"], [" 회복", " HP"], ["HP +16 회복", "Restore 16 HP"], ["HP +8 회복", "Restore 8 HP"], ["보스 격파! 코인 +", "Boss defeated! Po +"], ["보스 격파! 포 +", "Boss defeated! Po +"], [" 대량 획득!", " big haul!"], ["치명타 피해 +", "Crit damage +"], ["치명타 확률 +", "Crit chance +"], ["모든 쿨타임 초기화", "Reset all cooldowns"], ["보물상자를 열었다!", "Chest opened!"], ["대박! 보물이다!", "Jackpot! Treasure!"], ["대박! ", "Jackpot! "], ["격파! +", " defeated! +"], ["스킬: ", "Skills: "], ["최고 기록 WAVE", "Best record WAVE"], ["코인 획득 +", "Coin gain +"], ["포 획득 +", "Po gain +"], ["튜토리얼 다시 보기", "Replay Tutorial"], ["다음 강화에 -1", "next upgrade: -1"], ["몬스터를 잡았다!", "Monster defeated!"], ["보스를 잡았다!", "Boss defeated!"], ["윽 쓰러졌다..", "Ugh... I'm down.."], ["첫 펫을 만나요!", "Meet your first pet!"], ["포 · 무기 슬롯", "Po · Weapon slots"], ["무기 위력 +", "Weapon power +"], ["게임 방법 보기", "How to Play"], ["동료로 맞이하기", "Recruit"], ["받는 피해 -", "Damage taken -"], ["보물상자 몬스터", "Treasure Chest Monster"], ["소리 켜기/끄기", "Toggle sound"], ["스킬 쿨타임 -", "Skill cooldown -"], ["최대 HP +", "Max HP +"], ["웨이브 · 점수 ", " waves · Score "], ["클리어 웨이브", "Waves cleared"], ["탭하면 계속해요", "Tap to continue"], ["의 공격! -", "'s attack! -"], ["의 ‘", "'s ‘"], ["’ 발사!", "’ fired!"], [" 공격!", " attack!"], [" 사용! ", " used! "], [" 합류!", " joined!"], [" 유지", " kept"], ["현재 동료: ", "Current companion: "], ["카드 획득:", "Card gained:"], ["카드 획득", "Card gained"], ["전설 획득!", "Legendary obtained!"], ["영웅 획득!", "Epic obtained!"], ["새로고침 (", "Refresh ("], ["회)", " left)"], ["SPIN 비용 ", "SPIN cost "], ["코인 · 보유 ", "Coins · Have "], ["포 · 보유 ", "Po · Have "], ["보유 코인 ", "Po: "], ["발견 ", "Found "], ["무기 슬롯 ", "Weapon slots "], [" 시작 ▶", " Start ▶"], ["⚠️ 보스 웨이브 ", "⚠️ BOSS WAVE "], [" — 무기", " — Weapons"], [" — 물약", " — Potions"], ["어서오세요", "Welcome!"], ["상점에 가시겠습니까?", "Would you like to visit the shop?"], ["클리어 ", "Cleared "], ["다시 도전", "Try Again"], ["판매 +", "Sell +"], ["보유중)", "owned)"], ["그대로 두기", "Keep"], ["보내주기", "Release"], ["보냈어요", "Released"], ["슬롯 가득", "Slots full"], ["빈 슬롯", "Empty slot"], ["준비", "READY"], ["서리 늑대", "Frost Wolf"], ["태양 사자", "Sun Lion"], ["황금 용", "Golden Dragon"], ["아기 용", "Baby Dragon"], ["올빼미", "Owl"], ["거북이", "Turtle"], ["곰돌이", "Bear"], ["토끼", "Rabbit"], ["구미호", "Nine-Tailed Fox"], ["여우", "Fox"], ["늑대", "Wolf"], ["펭귄", "Penguin"], ["유니콘", "Unicorn"], ["불사조", "Phoenix"], ["고슴도치", "Hedgehog"], ["다람쥐", "Squirrel"], ["개구리", "Frog"], ["사슴", "Deer"], ["호랑이", "Tiger"], ["눈표범", "Snow Leopard"], ["그리폰", "Griffin"], ["썬더캣", "Thundercat"], ["깃털 폭풍", "Feather Storm"], ["달빛 급강하", "Moonlit Dive"], ["지혜의 눈", "Eye of Wisdom"], ["물방울 탄", "Bubble Shot"], ["등껍질 회전", "Shell Spin"], ["치유의 파도", "Healing Wave"], ["곰 발톱", "Bear Claw"], ["대지 강타", "Earth Smash"], ["겨울잠 방벽", "Hibernation Wall"], ["토끼 펀치", "Bunny Punch"], ["행운의 클로버", "Lucky Clover"], ["달토끼 점프", "Moon Hop"], ["불꽃 숨결", "Flame Breath"], ["용의 포효", "Dragon Roar"], ["드래곤 블라스트", "Dragon Blast"], ["여우불 난무", "Foxfire Dance"], ["여우불", "Foxfire"], ["환영 분신", "Phantom Clone"], ["여우구슬", "Fox Orb"], ["할퀴기", "Slash"], ["달빛 울음", "Moon Howl"], ["질풍 돌진", "Gale Rush"], ["얼음 구슬", "Ice Orb"], ["빙판 미끄럼", "Ice Slide"], ["눈보라 방벽", "Blizzard Wall"], ["무지개 빛", "Rainbow Beam"], ["뿔 돌진", "Horn Charge"], ["치유의 빛", "Healing Light"], ["불씨 폭풍", "Ember Storm"], ["화염 급강하", "Flame Dive"], ["불사조의 재탄생", "Phoenix Rebirth"], ["아홉 꼬리 베기", "Nine-Tail Slash"], ["달빛 환술", "Moon Illusion"], ["황금 숨결", "Golden Breath"], ["천둥 강하", "Thunder Fall"], ["별똥별 낙하", "Meteor Fall"], ["가시 구슬", "Spike Ball"], ["몸통 박치기", "Body Slam"], ["가시 방어", "Spike Guard"], ["도토리 탄", "Acorn Shot"], ["꼬리 휘두르기", "Tail Whip"], ["비축 간식", "Stored Snack"], ["개굴 폭탄", "Ribbit Bomb"], ["점프 압착", "Leap Crush"], ["개굴 합창", "Ribbit Chorus"], ["뿔 찌르기", "Antler Stab"], ["행운의 도약", "Lucky Leap"], ["숲의 축복", "Forest Blessing"], ["호랑이 발톱", "Tiger Claw"], ["맹호 포효", "Tiger Roar"], ["번개 도약", "Lightning Leap"], ["눈덩이", "Snowball"], ["설원 질주", "Snowfield Dash"], ["얼음 숨결", "Frost Breath"], ["폭풍 날개", "Storm Wings"], ["급강하 발톱", "Diving Talons"], ["하늘의 심판", "Sky Judgment"], ["전기 발톱", "Electric Claw"], ["번개 질주", "Lightning Dash"], ["방전", "Discharge"], ["태양 발톱", "Sun Claw"], ["일광 포효", "Sunlight Roar"], ["정오의 태양", "Noon Sun"], ["서리 송곳니", "Frost Fang"], ["눈보라 질주", "Blizzard Dash"], ["절대 영도", "Absolute Zero"], ["숲속 슬라임", "Forest Slime"], ["들판 고블린", "Field Goblin"], ["바위 오크", "Rock Orc"], ["호수 드래곤", "Lake Dragon"], ["슬라임", "Slime"], ["고블린", "Goblin"], ["오크", "Orc"], ["트롤", "Troll"], ["늑대인간", "Werewolf"], ["골렘", "Golem"], ["리치", "Lich"], ["키메라", "Chimera"], ["와이번", "Wyvern"], ["데스나이트", "Death Knight"], ["숲의 대마왕", "Forest Overlord"], ["불의 거인", "Fire Giant"], ["서리 여왕", "Frost Queen"], ["심연의 군주", "Abyss Lord"], ["폭풍 와이번", "Storm Wyvern"], ["공격 강화", "Attack Boost"], ["예리한 눈", "Keen Eye"], ["급소 가격", "Weak Spot"], ["재충전", "Recharge"], ["단단한 피부", "Tough Skin"], ["생명력", "Vitality"], ["숲의 가호", "Forest Grace"], ["황금 손", "Golden Hand"], ["선제 방어", "First Guard"], ["흡혈", "Vampirism"], ["보스 사냥꾼", "Boss Hunter"], ["무기 숙련", "Weapon Mastery"], ["큰 체력 물약", "Large Health Potion"], ["체력 물약", "Health Potion"], ["공격 물약", "Attack Potion"], ["방어 물약", "Defense Potion"], ["쿨타임 물약", "Cooldown Potion"], ["행운 물약", "Luck Potion"], ["마법봉", "Magic Wand"], ["카타나", "Katana"], ["대포", "Cannon"], ["단검", "Dagger"], ["도끼", "Axe"], ["일반", "Common"], ["희귀", "Rare"], ["영웅", "Epic"], ["전설", "Legendary"], ["지혜", "Wisdom"], ["인내", "Patience"], ["체력", "Vitality"], ["행운", "Luck"], ["스킬 위력, 인내", "skill power, Patience"], ["게임 방법", "How to Play"], ["게임 시작", "Start Game"], ["무기 강화", "Upgrade"], ["펫 도감", "Pet Dex"], ["시작화면", "Home"], ["돌아가기", "Back"], ["뒤로가기", "Back"], ["뒤로", "Back"], ["도감", "Dex"], ["상점", "Shop"], ["상인", "Merchant"], ["아니오", "No"], ["네", "Yes"], ["구매", "Buy"], ["물약", "Potions"], ["무기", "Weapons"], ["쿨타임", "Cooldown"], ["위력 ", "Power "], ["치유 ", "Heal "], ["방벽", "Barrier"], ["기절", "Stun"], ["쿨 ", "CD "], ["치명타!)", "CRIT!)"], [" 피해", " damage"], ["치명타", "Crit"], ["피해", "damage"], ["최고 점수", "Best score"], ["점수", "Score"], ["최고", "Best"], ["최대", "Max"], ["클리어!", "cleared!"], ["클리어", "Cleared"], ["코인", "Coins"], ["펫", "Pet"], ["포", "Po"], ["턴", "T"], ["강화 ", "Upgrade "], ["강화", "Upgrade"], ["보유", "Owned"], ["보스 출현! ", "Boss appears! "], ["썬더캐", "Thundercat"], ["소리", "Sound"], ["펫 슬롯", "Pet Slot"], ["다음 ▶", "Next ▶"], ["웨이브", "waves"], ["검", "Sword"], ["창", "Spear"], ["활", "Bow"], ["의", "'s"],["행운 업그레이드 Lv","Luck Upgrade Lv"],["치명타 업그레이드 Lv","Crit Upgrade Lv"],["보물상자 스킬 업그레이드 Lv","Chest Skill Upgrade Lv"],["보물상자 스킬 업그레이드","Chest Skill Upgrade"],["행운 업그레이드","Luck Upgrade"],["치명타 업그레이드","Crit Upgrade"],["웨이브 업그레이드","Wave Upgrade"],["업그레이드 카드를 골라요!","Pick an upgrade card!"],["웨이브 시작! 업그레이드 카드를 뽑아요","Wave start! Draw an upgrade card"],["이번 웨이브 업그레이드는 사용했어요","This wave's upgrade is already used"],["고른 효과는 이번 모험 내내 쌓여요","Picked effects stack for this run"],["웨이브마다 무료 1회","1 free every wave"],["행운 +2 (영구)","Luck +2 (permanent)"],["코인·포 획득 +10%","Coins & Po +10%"],["코인·포 +","Coins & Po +"],["아이템 효과 +","Item effects +"],["행운 +","Luck +"],["치명타 확률 +10%","Crit chance +10%"],["치명타 피해 +20%","Crit damage +20%"],["상자 아이템 효과 +25%","Chest item effects +25%"],["상자 아이템 효과 +","Chest item effects +"],["상자 등장 +5%","Chest chance +5%"],["상자 등장 +","Chest chance +"],["공격력 +4%","Attack +4%"],["업그레이드","Upgrade"],["닫기","Close"],["무료","Free"],["코인이 부족해요","Not enough Coins"],["비용 ","Cost "],
+["에픽","Epic"],["레전더리","Legendary"],["신화","Mythic"],["레어","Rare"],["웨이브가 끝없이 이어지고 갈수록 몬스터가 강해져요. 5웨이브마다 보스가 나오고, 보스를 잡으면 코인을 옹창 줘요! 웨이브를 넘길수록 레벨도 올라요", "Waves never end and monsters keep getting stronger. A boss shows up every 5 waves and drops tons of Po! You level up with every wave."], ["소환 릴을 돌려 펫을 만나요 (일반·희귀·영웅·전설 12종! 좋은 펫이 나오면 특별한 연출이 나와요)", "Turn the summon reel to meet pets (Common · Rare · Epic · Legendary! Great pulls get a special show)"], ["펫마다 스킬 3개가 있어요. 스킬을 골라 발사하면 펫이 움직이며 공격해요", "Every pet has 3 skills. Pick one to fire and your pet attacks!"], ["능력치: 지혜=스킬 위력, 인내=쿨타임 감소, 체력=받는 피해 감소, 행운=치명타·코인", "Stats: Wisdom=skill power, Patience=less cooldown, Vitality=less damage taken, Luck=crits & Po"], ["음악과 스킬 효과음이 나와요 (오른쪽 위 버튼으로 끄고 켤 수 있어요)", "Music and skill sounds play (toggle with the icon at the top right)"], ["카드 한 장을 눌러 능력을 골라요! 새로고침으로 다시 뽑아도 돼요", "Tap a card to pick an ability! You can refresh to redraw."], ["보유한 무기가 없어요. 상인에게서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the merchant first!"], ["보유한 무기가 없어요. 상점에서 무기를 먼저 사 보세요!", "You have no weapons. Buy one from the shop first!"], ["숨어 있던 보물상자가 튀어나왔다! 해치우면 코인과 포를 줘요", "A hidden treasure chest jumped out! Beat it to earn Coins & Po"], ["게임을 시작하면 무기와 물약이 아래 바에 장착돼요", "Weapons and potions get equipped in the bottom bar when you start"], ["능력 카드 없음 · 웨이브 중간에 카드가 나타나요", "No ability cards · Cards appear mid-wave"], ["게임을 시작하면 이 무기들이 아래 바에 장착돼요", "These weapons get equipped in the bottom bar when you start"], ["아래 바의 무기와 물약도 눌러서 쓸 수 있어요!", "Tap the weapons and potions in the bottom bar to use them!"], ["소리가 안 들리면 화면을 한 번 터치해 주세요", "No sound? Tap the screen once."], ["포 · 최대 Lv5 · Lv3부터 쿨타임 -1", "Po · Max Lv5 · Lv3+: cooldown -1"], ["최대 Lv5 · Lv3부터 쿨타임 -1", "Max Lv5 · Lv3+: cooldown -1"], ["숲에서 스킬을 발사해 몬스터를 물리쳐요!", "then fire skills at monsters in the forest!"], ["물약 없음 · 상인에게서 살 수 있어요", "No potions · Buy them from the merchant"], ["펫을 동료로 맞이하면 시작할 수 있어요", "Recruit a pet to get started"], ["펫이 나오면 동료로 맞이하기를 눌러요!", "When a pet appears, tap Recruit!"], ["스킬 버튼을 눌러 몬스터를 공격해요!", "Tap a skill button to attack the monster!"], ["은(는) 기절해서 움직이지 못했어요!", " is stunned and can't move!"], ["게임 시작을 눌러 모험을 시작해요!", "Press Start Game to begin your adventure!"], ["WAVE 시작 버튼을 눌러 전투를 시작해요!", "Press the WAVE START button to begin the battle!"], ["의 공격! 하지만 방벽이 막았어요!", "'s attack! But the barrier blocked it!"], ["이(가) 나타났다! 스킬을 골라요", " appeared! Pick a skill"], ["소환 릴을 돌려 AI 펫을 뽑고,", "Turn the summon reel to draw AI pets,"], ["(즉시 회복)", "(instant heal)"], ["이번 웨이브 치명타 +30%", "This wave: crit +30%"], ["첫 번째 소환은 무료예요", "First DRAW is free"], ["펫과 함께 숲을 지키는 모험", "An adventure to protect the forest with your pets"], ["소환 버튼을 눌러 펫을 뽑아요!", "Press DRAW to draw a pet!"], ["웨이브 첫 공격 2회 무효", "Blocks the first 2 attacks each wave"], ["웨이브 첫 공격 무효", "Blocks the first attack each wave"], ["모든 공격 위력 +15%", "All attack power +15%"], ["모든 공격 위력 +", "All attack power +"], ["소환에서 만나면 공개돼요", "Meet it during a summon to reveal"], ["에서 쓰러졌어요", " - you fell"], ["쓰러졌어요", "fell"], ["몬스터 공격 1회 무효", "Blocks 1 monster attack"], ["3번 공격 위력 +50%", "Next 3 attacks +50% power"], ["번 공격 위력 +50%", "Next attacks +50% power"], ["보물상자 몬스터 격파!", "Treasure Chest Monster defeated!"], ["보스에게 피해 +", "Boss damage +"], ["상인에게 대답해 주세요", "Please answer the merchant"], ["아직 동료 펫이 없어요", "No companion pet yet"], ["준 피해의 10% 회복", "Heal 10% of damage dealt"], ["준 피해의 ", "Heal "], ["% 회복", "% of damage dealt"], ["카드를 한 장 골라요!", "Pick a card!"], ["클리어! 새 펫 만나기", " cleared! Meet a new pet"], ["턴마다 HP +1 회복", "Each turn: +1 HP"], ["턴마다 HP +", "Each turn: +"], [" 회복", " HP"], ["HP +16 회복", "Restore 16 HP"], ["HP +8 회복", "Restore 8 HP"], ["보스 격파! 코인 +", "Boss defeated! Po +"], ["보스 격파! 포 +", "Boss defeated! Po +"], [" 대량 획득!", " big haul!"], ["치명타 피해 +", "Crit damage +"], ["치명타 확률 +", "Crit chance +"], ["모든 쿨타임 초기화", "Reset all cooldowns"], ["보물상자를 열었다!", "Chest opened!"], ["대박! 보물이다!", "Amazing! Treasure!"], ["대박! ", "Amazing! "], ["격파! +", " defeated! +"], ["스킬: ", "Skills: "], ["최고 기록 WAVE", "Best record WAVE"], ["코인 획득 +", "Coin gain +"], ["포 획득 +", "Po gain +"], ["튜토리얼 다시 보기", "Replay Tutorial"], ["다음 강화에 -1", "next upgrade: -1"], ["몬스터를 잡았다!", "Monster defeated!"], ["보스를 잡았다!", "Boss defeated!"], ["윽 쓰러졌다..", "Ugh... I'm down.."], ["첫 펫을 만나요!", "Meet your first pet!"], ["포 · 무기 칸", "Po · Weapons"], ["무기 위력 +", "Weapon power +"], ["게임 방법 보기", "How to Play"], ["동료로 맞이하기", "Recruit"], ["받는 피해 -", "Damage taken -"], ["보물상자 몬스터", "Treasure Chest Monster"], ["소리 켜기/끄기", "Toggle sound"], ["스킬 쿨타임 -", "Skill cooldown -"], ["최대 HP +", "Max HP +"], ["웨이브 · 점수 ", " waves · Score "], ["클리어 웨이브", "Waves cleared"], ["탭하면 계속해요", "Tap to continue"], ["의 공격! -", "'s attack! -"], ["의 ‘", "'s ‘"], ["’ 발사!", "’ fired!"], [" 공격!", " attack!"], [" 사용! ", " used! "], [" 합류!", " joined!"], [" 유지", " kept"], ["현재 동료: ", "Current companion: "], ["카드 획득:", "Card gained:"], ["카드 획득", "Card gained"], ["전설 획득!", "Legendary obtained!"], ["영웅 획득!", "Epic obtained!"], ["새로고침 (", "Refresh ("], ["회)", " left)"], ["소환 비용 ", "DRAW cost "], ["코인 · 보유 ", "Coins · Have "], ["포 · 보유 ", "Po · Have "], ["보유 코인 ", "Po: "], ["발견 ", "Found "], ["무기 칸 ", "Weapons "], [" 시작 ▶", " Start ▶"], ["⚠️ 보스 웨이브 ", "⚠️ BOSS WAVE "], [" — 무기", " — Weapons"], [" — 물약", " — Potions"], ["어서오세요", "Welcome!"], ["상점에 가시겠습니까?", "Would you like to visit the shop?"], ["클리어 ", "Cleared "], ["다시 도전", "Try Again"], ["판매 +", "Sell +"], ["보유중)", "owned)"], ["그대로 두기", "Keep"], ["보내주기", "Release"], ["보냈어요", "Released"], ["칸 가득", "Full"], ["빈 칸", "Empty"], ["준비", "READY"], ["서리 늑대", "Frost Wolf"], ["태양 사자", "Sun Lion"], ["황금 용", "Golden Dragon"], ["아기 용", "Baby Dragon"], ["올빼미", "Owl"], ["거북이", "Turtle"], ["곰돌이", "Bear"], ["토끼", "Rabbit"], ["구미호", "Nine-Tailed Fox"], ["여우", "Fox"], ["늑대", "Wolf"], ["펭귄", "Penguin"], ["유니콘", "Unicorn"], ["불사조", "Phoenix"], ["고슴도치", "Hedgehog"], ["다람쥐", "Squirrel"], ["개구리", "Frog"], ["사슴", "Deer"], ["호랑이", "Tiger"], ["눈표범", "Snow Leopard"], ["그리폰", "Griffin"], ["썬더캣", "Thundercat"], ["깃털 폭풍", "Feather Storm"], ["달빛 급강하", "Moonlit Dive"], ["지혜의 눈", "Eye of Wisdom"], ["물방울 탄", "Bubble Shot"], ["등껍질 회전", "Shell Roll"], ["치유의 파도", "Healing Wave"], ["곰 발톱", "Bear Claw"], ["대지 강타", "Earth Smash"], ["겨울잠 방벽", "Hibernation Wall"], ["토끼 펀치", "Bunny Punch"], ["행운의 클로버", "Lucky Clover"], ["달토끼 점프", "Moon Hop"], ["불꽃 숨결", "Flame Breath"], ["용의 포효", "Dragon Roar"], ["드래곤 블라스트", "Dragon Blast"], ["여우불 난무", "Foxfire Dance"], ["여우불", "Foxfire"], ["환영 분신", "Phantom Clone"], ["여우구슬", "Fox Orb"], ["할퀴기", "Slash"], ["달빛 울음", "Moon Howl"], ["질풍 돌진", "Gale Rush"], ["얼음 구슬", "Ice Orb"], ["빙판 미끄럼", "Ice Slide"], ["눈보라 방벽", "Blizzard Wall"], ["무지개 빛", "Rainbow Beam"], ["뿔 돌진", "Horn Charge"], ["치유의 빛", "Healing Light"], ["불씨 폭풍", "Ember Storm"], ["화염 급강하", "Flame Dive"], ["불사조의 재탄생", "Phoenix Rebirth"], ["아홉 꼬리 베기", "Nine-Tail Slash"], ["달빛 환술", "Moon Illusion"], ["황금 숨결", "Golden Breath"], ["천둥 강하", "Thunder Fall"], ["별똥별 낙하", "Meteor Fall"], ["가시 구슬", "Spike Ball"], ["몸통 박치기", "Body Slam"], ["가시 방어", "Spike Guard"], ["도토리 탄", "Acorn Shot"], ["꼬리 휘두르기", "Tail Whip"], ["비축 간식", "Stored Snack"], ["개굴 폭탄", "Ribbit Bomb"], ["점프 압착", "Leap Crush"], ["개굴 합창", "Ribbit Chorus"], ["뿔 찌르기", "Antler Stab"], ["행운의 도약", "Lucky Leap"], ["숲의 축복", "Forest Blessing"], ["호랑이 발톱", "Tiger Claw"], ["맹호 포효", "Tiger Roar"], ["번개 도약", "Lightning Leap"], ["눈덩이", "Snowball"], ["설원 질주", "Snowfield Dash"], ["얼음 숨결", "Frost Breath"], ["폭풍 날개", "Storm Wings"], ["급강하 발톱", "Diving Talons"], ["하늘의 심판", "Sky Judgment"], ["전기 발톱", "Electric Claw"], ["번개 질주", "Lightning Dash"], ["방전", "Discharge"], ["태양 발톱", "Sun Claw"], ["일광 포효", "Sunlight Roar"], ["정오의 태양", "Noon Sun"], ["서리 송곳니", "Frost Fang"], ["눈보라 질주", "Blizzard Dash"], ["절대 영도", "Absolute Zero"], ["숲속 슬라임", "Forest Slime"], ["들판 고블린", "Field Goblin"], ["바위 오크", "Rock Orc"], ["호수 드래곤", "Lake Dragon"], ["슬라임", "Slime"], ["고블린", "Goblin"], ["오크", "Orc"], ["트롤", "Troll"], ["늑대인간", "Werewolf"], ["골렘", "Golem"], ["리치", "Lich"], ["키메라", "Chimera"], ["와이번", "Wyvern"], ["데스나이트", "Death Knight"], ["숲의 대마왕", "Forest Overlord"], ["불의 거인", "Fire Giant"], ["서리 여왕", "Frost Queen"], ["심연의 군주", "Abyss Lord"], ["폭풍 와이번", "Storm Wyvern"], ["공격 강화", "Attack Boost"], ["예리한 눈", "Keen Eye"], ["급소 가격", "Weak Spot"], ["재충전", "Recharge"], ["단단한 피부", "Tough Skin"], ["생명력", "Vitality"], ["숲의 가호", "Forest Grace"], ["황금 손", "Golden Hand"], ["선제 방어", "First Guard"], ["흡혈", "Vampirism"], ["보스 사냥꾼", "Boss Hunter"], ["무기 숙련", "Weapon Mastery"], ["큰 체력 물약", "Large Health Potion"], ["체력 물약", "Health Potion"], ["공격 물약", "Attack Potion"], ["방어 물약", "Defense Potion"], ["쿨타임 물약", "Cooldown Potion"], ["행운 물약", "Luck Potion"], ["마법봉", "Magic Wand"], ["카타나", "Katana"], ["대포", "Cannon"], ["단검", "Dagger"], ["도끼", "Axe"], ["일반", "Common"], ["희귀", "Rare"], ["영웅", "Epic"], ["전설", "Legendary"], ["지혜", "Wisdom"], ["인내", "Patience"], ["체력", "Vitality"], ["행운", "Luck"], ["스킬 위력, 인내", "skill power, Patience"], ["게임 방법", "How to Play"], ["게임 시작", "Start Game"], ["무기 강화", "Upgrade"], ["펫 도감", "Pet Dex"], ["시작화면", "Home"], ["돌아가기", "Back"], ["뒤로가기", "Back"], ["뒤로", "Back"], ["도감", "Dex"], ["상점", "Shop"], ["상인", "Merchant"], ["아니오", "No"], ["네", "Yes"], ["구매", "Buy"], ["물약", "Potions"], ["무기", "Weapons"], ["쿨타임", "Cooldown"], ["위력 ", "Power "], ["치유 ", "Heal "], ["방벽", "Barrier"], ["기절", "Stun"], ["쿨 ", "CD "], ["치명타!)", "CRIT!)"], [" 피해", " damage"], ["치명타", "Crit"], ["피해", "damage"], ["최고 점수", "Best score"], ["점수", "Score"], ["최고", "Best"], ["최대", "Max"], ["클리어!", "cleared!"], ["클리어", "Cleared"], ["코인", "Coins"], ["펫", "Pet"], ["포", "Po"], ["턴", "T"], ["강화 ", "Upgrade "], ["강화", "Upgrade"], ["보유", "Owned"], ["보스 출현! ", "Boss appears! "], ["썬더캐", "Thundercat"], ["소리", "Sound"], ["펫 소환", "Pet Summon"], ["다음 ▶", "Next ▶"], ["웨이브", "waves"], ["검", "Sword"], ["창", "Spear"], ["활", "Bow"], ["의", "'s"],["행운 업그레이드 Lv","Luck Upgrade Lv"],["치명타 업그레이드 Lv","Crit Upgrade Lv"],["보물상자 스킬 업그레이드 Lv","Chest Skill Upgrade Lv"],["보물상자 스킬 업그레이드","Chest Skill Upgrade"],["행운 업그레이드","Luck Upgrade"],["치명타 업그레이드","Crit Upgrade"],["웨이브 업그레이드","Wave Upgrade"],["업그레이드 카드를 골라요!","Pick an upgrade card!"],["웨이브 시작! 업그레이드 카드를 뽑아요","Wave start! Draw an upgrade card"],["이번 웨이브 업그레이드는 사용했어요","This wave's upgrade is already used"],["고른 효과는 이번 모험 내내 쌓여요","Picked effects stack for this run"],["웨이브마다 무료 1회","1 free every wave"],["행운 +2 (영구)","Luck +2 (permanent)"],["코인·포 획득 +10%","Coins & Po +10%"],["코인·포 +","Coins & Po +"],["아이템 효과 +","Item effects +"],["행운 +","Luck +"],["치명타 확률 +10%","Crit chance +10%"],["치명타 피해 +20%","Crit damage +20%"],["상자 아이템 효과 +25%","Chest item effects +25%"],["상자 아이템 효과 +","Chest item effects +"],["상자 등장 +5%","Chest chance +5%"],["상자 등장 +","Chest chance +"],["공격력 +4%","Attack +4%"],["업그레이드","Upgrade"],["닫기","Close"],["무료","Free"],["코인이 부족해요","Not enough Coins"],["비용 ","Cost "],
 ["📢 업데이트 정보함","📢 Update Center"],["업데이트 정보함","Update Center"],["📢 업데이트","📢 Updates"],["업데이트 내역","Patch Notes"],["업데이트","Updates"],["우편함","Mailbox"],["소장의 선물과 편지","A Gift & Letter from the Curator"],["다른 게임 보기","See other games"],["← 다른 게임","← Other Games"],["다른 게임","Other Games"]];
 TRD.sort((a,b)=>b[0].length-a[0].length);
 const HG=/[가-힣]/;
@@ -2815,7 +2824,7 @@ $("skipW").onclick=()=>{if(busy2||!G||curScr!=="sBattle"||G.skipCd>0)return;
   if(!skipArm){skipArm=1;$("skipW").textContent="⏭ Tap again to skip!";clearTimeout(skipT);skipT=setTimeout(()=>{skipArm=0;$("skipW").textContent="⏭ Skip Wave"},2200);return}
   clearTimeout(skipT);skipArm=0;$("skipW").textContent="⏭ Skip Wave";pixelWipeH(skipDo)};
 $("skipPre").onclick=()=>{if(!G||!G.gl||curScr!=="sSlot"||G.skipCd>0)return;pixelWipeH(()=>{G.chestNext=0;G.stage++;G.skipFlag=1;G.skipCd=3;openSlot(false)})};
-{const o=openSlot;openSlot=function(f){o(f);$("skipPre").textContent="⏭ Skip WAVE "+G.stage;if(!f&&G.skipFlag){$("slTitle").textContent="🎰 WAVE "+(G.stage-1)+" skipped! Meet a new pet";G.skipFlag=0}}}
+{const o=openSlot;openSlot=function(f){o(f);$("skipPre").textContent="⏭ Skip WAVE "+G.stage;if(!f&&G.skipFlag){$("slTitle").textContent="✨ WAVE "+(G.stage-1)+" skipped! Meet a new pet";G.skipFlag=0}}}
 setInterval(()=>{const b=$("skipPre");if(b)b.style.display=(curScr==="sSlot"&&G&&G.gl&&!pend&&!G.first)?"block":"none"},300);
 TUTS.skip={t:"Too hard? Press Skip Wave to jump to the next wave!",sel:"#skipW",ok:()=>curScr==="sBattle"&&!!tutDone.skill&&!!G&&G.hp<G.max*.5&&!G.skipCd&&!busy2&&!cdvOn(),done:()=>curScr!=="sBattle"||busy2||Date.now()-tutT0>7000};TORDER.push("skip");
 /* ---------- Tutorial repeats every run + wave-skip cooldown UI ---------- */
@@ -2888,9 +2897,11 @@ function setLang(lang){
   if(curScr==="sUp")openUpgrade();
   if(curScr==="sDex")openDex();
   if(curScr==="sSlot"){
-    $("slTitle").textContent=G.first?"🎰 첫 펫을 만나요!":"🎰 WAVE "+(G.stage-1)+" 클리어! 새 펫 만나기";
-    $("slSub").textContent=G.first?"첫 번째 SPIN은 무료예요":"SPIN 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";
+    $("slTitle").textContent=G.first?"✨ 첫 펫을 만나요!":"✨ WAVE "+(G.stage-1)+" 클리어! 새 펫 만나기";
+    $("slSub").textContent=G.first?"첫 번째 소환은 무료예요":"소환 비용 "+SPIN+"코인 · 보유 "+(G.gold||0)+"코인";
+    spinBtnSync();
   }
+  if(curScr==="sDuel"&&typeof duelUI==="function")duelUI();
   if(typeof tutBtn==="function")tutBtn();
 }
 $("setBtn").onclick=e=>{if(e&&e.stopPropagation)e.stopPropagation();syncSetUI();$("setModal").classList.add("on")};
@@ -2900,8 +2911,8 @@ $("langKo").onclick=()=>setLang("ko");
 $("langEn").onclick=()=>setLang("en");
 $("setMute").onclick=()=>{$("mute").click();syncSetUI()};
 const INFO_KO=`
-  <h3>🎮 게임 소개 (비사행성 순수 RPG)</h3>
-  <p><b>Slot Animals</b>는 실제 현금 거래나 도박 요소가 전혀 없는 무료 픽셀 턴제 RPG 웹 게임입니다. 슬롯 UI로 귀여운 동물 동료(펫)를 소환하고, 스킬과 무기 강화, 어빌리티 카드를 조합해 몬스터와 보스를 물리치는 전략 게임입니다.</p>
+  <h3>🎮 게임 소개 (무료 픽셀 턴제 RPG)</h3>
+  <p><b>Apex Animals</b>는 실제 현금 거래나 캐시 보상이 없는 100% 무료 픽셀 턴제 RPG 웹 게임입니다. 소환 릴로 귀여운 동물 동료(펫)를 불러내고, 스킬과 무기 강화, 어빌리티 카드를 조합해 몬스터와 보스를 물리치는 전략 게임입니다.</p>
   <h3>🕹️ 플레이 방법</h3>
   <ul>
     <li><b>펫 소환:</b> 코인을 사용해 일반·희귀·영웅·전설 등급의 동물 펫 12종을 만납니다.</li>
@@ -2911,7 +2922,7 @@ const INFO_KO=`
   </ul>
   <h3>🗝️ 보물 상자와 3개의 열쇠</h3>
   <ul>
-    <li><b>열쇠 몬스터:</b> 일정 웨이브마다 불꽃·얼음·숲 열쇠를 지닌 수호자가 나타납니다. 처치하면 도트 열쇠를 얻고 전투 화면 위 열쇠 슬롯(3칸)에 저장됩니다.</li>
+    <li><b>열쇠 몬스터:</b> 일정 웨이브마다 불꽃·얼음·숲 열쇠를 지닌 수호자가 나타납니다. 처치하면 도트 열쇠를 얻고 전투 화면 위 열쇠 칸(3칸)에 저장됩니다.</li>
     <li><b>보물 상자:</b> 열쇠 3개를 모두 모으면 웅장한 인트로와 함께 고대의 보물 상자가 등장합니다. 1·2·3번 자물쇠에 열쇠를 꽂으면 상자가 열립니다.</li>
     <li><b>희귀 아이템 35종:</b> 상자에서는 레어·에픽·레전더리·신화 등급의 희귀 아이템 35종 중 하나를 얻습니다. 획득한 아이템 효과(공격력·치명타·최대 HP·흡혈·반사 피해·부활 등)는 그 모험 동안 실제 전투에 적용되며, 아래 아이템 목록에서 확인할 수 있습니다. 상자를 열면 열쇠 3개는 다시 초기화됩니다.</li>
   </ul>
@@ -2921,8 +2932,8 @@ const INFO_KO=`
   <p>3. <b>맞춤 광고 거부:</b> 사용자는 Google 광고 설정(adssettings.google.com)에서 언제든지 맞춤형 광고 사용을 중지할 수 있습니다.</p>
 `;
 const INFO_EN=`
-  <h3>🎮 About Slot Animals (Non-Gambling RPG)</h3>
-  <p><b>Slot Animals</b> is a 100% free pixel-art turn-based RPG web game with no real-money gambling or cash payouts. Spin to summon animal companions, combine abilities, upgrade weapons, and defeat waves of monsters and bosses.</p>
+  <h3>🎮 About Apex Animals (Free Pixel RPG)</h3>
+  <p><b>Apex Animals</b> is a 100% free pixel-art turn-based RPG web game with no real-money transactions or cash payouts. Draw from the summon reel to meet animal companions, combine abilities, upgrade weapons, and defeat waves of monsters and bosses.</p>
   <h3>🕹️ How to Play</h3>
   <ul>
     <li><b>Summon Pets:</b> Spend in-game coins to summon 12 unique animal pets across Common, Rare, Hero, and Legend tiers.</li>
@@ -2932,7 +2943,7 @@ const INFO_EN=`
   </ul>
   <h3>🗝️ Treasure Chest &amp; 3 Keys</h3>
   <ul>
-    <li><b>Key Guardians:</b> On certain waves, guardians holding the Flame, Frost, or Forest key appear. Defeat one to earn a pixel key, stored in the 3-slot key bar above the battle screen.</li>
+    <li><b>Key Guardians:</b> On certain waves, guardians holding the Flame, Frost, or Forest key appear. Defeat one to earn a pixel key, stored in the 3-key bar above the battle screen.</li>
     <li><b>Treasure Chest:</b> When all three keys are gathered, a grand intro reveals an ancient treasure chest. Insert the keys into locks 1, 2, and 3 to open it.</li>
     <li><b>35 Rare Items:</b> The chest grants one of 35 rare items across Rare, Epic, Legendary, and Mythic tiers. Each item's effect (attack, crit, max HP, lifesteal, thorns, revive and more) applies in real combat for that run and is listed in the item panel. Opening the chest resets the three keys.</li>
   </ul>
@@ -2943,7 +2954,7 @@ const INFO_EN=`
 `;
 function renderInfo(){
   const isEn=(typeof curLang!=="undefined"?curLang:"ko")==="en";
-  $("infoTitle").textContent=isEn?"📖 Game Guide & Privacy Policy":"📖 Slot Animals 게임 안내 & 정책";
+  $("infoTitle").textContent=isEn?"📖 Game Guide & Privacy Policy":"📖 Apex Animals 게임 안내 & 정책";
   $("infoClose").textContent=isEn?"Close":"닫기";
   $("infoBody").innerHTML=isEn?INFO_EN:INFO_KO;
   $("infoBody").scrollTop=0;
@@ -3318,7 +3329,7 @@ function finishWaveLoad(){
 /* ==================================================================
    🗝️ 보물 상자 · 3열쇠 시스템 (Treasure Chest & 3 Keys)
    ==================================================================
-   · 열쇠 몬스터 처치 → 도트 열쇠 획득 → HUD 3칸 슬롯에 저장
+   · 열쇠 몬스터 처치 → 도트 열쇠 획득 → HUD 3칸 열쇠 칸에 저장
    · 3개가 모이면 웅장한 인트로와 함께 보물 상자 등장
    · 열쇠를 1·2·3번 자물쇠에 꽂으면 상자가 열리고 희귀 아이템 35종 중 1개 획득
    · 획득한 아이템 효과는 abBonus/abFlat/abStat 후크를 통해 실제 전투에 적용
@@ -3491,7 +3502,7 @@ function itemApply(id){
   syncKeyBar(true);
 }
 
-/* ---------------- 4. 전투 HUD 열쇠 슬롯 ---------------- */
+/* ---------------- 4. 전투 HUD 열쇠 칸 ---------------- */
 let kbSig="";
 function syncKeyBar(force){
   const bar=document.getElementById("keyBar");if(!bar)return;
@@ -3609,7 +3620,7 @@ function keyCut(idx){
     const cv=$("kgC"),c=cv.getContext("2d");
     c.clearRect(0,0,cv.width,cv.height);tkDraw(c,idx,1);
     $("kgT").textContent=TKD[idx].n+" 획득!";
-    $("kgS").innerHTML="열쇠 슬롯 <b>"+((G&&G.keys)?G.keys.filter(Boolean).length:0)+"/3</b>"+(G&&G.keys&&G.keys.every(Boolean)?" · 모두 모았다!":"");
+    $("kgS").innerHTML="열쇠 칸 <b>"+((G&&G.keys)?G.keys.filter(Boolean).length:0)+"/3</b>"+(G&&G.keys&&G.keys.every(Boolean)?" · 모두 모았다!":"");
     o.classList.add("on");
     cv.classList.remove("kgPop");void cv.offsetWidth;cv.classList.add("kgPop");
     sfxKeyGet();vib([16,40,26]);
@@ -3883,7 +3894,7 @@ $("itemBtn").onclick=e=>{e.stopPropagation();aInit();openItemList()};
   G.items=[];G.keys=[0,0,0];G.isKey=-1;G.keySprite=-1;G.keyStage=-1;
   kbSig="";syncKeyBar(true);
 }}
-/* 전투 화면에 들어올 때 슬롯을 한 번 그려 둔다 */
+/* 전투 화면에 들어올 때 열쇠 칸을 한 번 그려 둔다 */
 {const os2=scr;scr=function(id){os2(id);if(id==="sBattle")syncKeyBar()}}
 syncKeyBar(true);
 /* 테스트/디버그용 (게임 동작에는 영향 없음) */
@@ -4650,8 +4661,8 @@ const MAIL_GIFT_KEY="mailGift1";
 let UPD_TAB="news";
 const updEn=()=>curLang==="en";
 const UPD_NEWS=[]; /* 업데이트 내역: 정재윤님 요청으로 모두 비움 — 빈 상태 안내만 표시 */
-const MAIL_KO="안녕하세요, Slot Animals를 즐겨 주셔서 감사합니다! 소장이 준비한 작은 감사 편지와 선물을 보내드립니다. 25포로 더 멋진 동료와 모험을 즐겨 보세요! 앞으로도 재미있는 업데이트로 찾아오겠습니다.";
-const MAIL_EN="Hello! Thank you for enjoying Slot Animals. The Curator has prepared a small thank-you letter and a gift for you. Enjoy even greater companions and adventures with 25 Po! We will keep coming back with fun updates.";
+const MAIL_KO="안녕하세요, Apex Animals를 즐겨 주셔서 감사합니다! 소장이 준비한 작은 감사 편지와 선물을 보내드립니다. 25포로 더 멋진 동료와 모험을 즐겨 보세요! 앞으로도 재미있는 업데이트로 찾아오겠습니다.";
+const MAIL_EN="Hello! Thank you for enjoying Apex Animals. The Curator has prepared a small thank-you letter and a gift for you. Enjoy even greater companions and adventures with 25 Po! We will keep coming back with fun updates.";
 function mailClaimed(){return lsGet(MAIL_GIFT_KEY)==="1"}
 function updBadge(){
   const on=!mailClaimed();
@@ -4728,9 +4739,9 @@ syncSetUI();
 var TRN=[
 ["🤖 AI 대전","🤖 AI Battle"],["🌐 온라인 대전","🌐 Online Battle"],
 ["AI 대전","AI Battle"],["온라인 대전","Online Battle"],
-["AI 트레이너를 골라 1:1 슬롯 대전을 시작해요!","Pick an AI trainer and start a 1:1 slot duel!"],
+["AI 트레이너를 골라 1:1 펫 대전을 시작해요!","Pick an AI trainer and start a 1:1 pet duel!"],
 ["🎮 대전 방법","🎮 How to Duel"],
-["① 내 차례에 SPIN을 눌러 펫을 소환해요","① On your turn, press SPIN to summon a pet"],
+["① 내 차례에 소환을 눌러 펫을 소환해요","① On your turn, press DRAW to summon a pet"],
 ["② 스킬을 골라 상대를 공격해요 (회복·방벽·기절 스킬도 있어요)","② Pick a skill to attack (heal, barrier, stun skills too!)"],
 ["③ 상대 HP를 0으로 만들면 승리! 난이도가 높을수록 보상이 커요","③ Bring the rival's HP to 0 to win! Higher difficulty, bigger rewards"],
 ["⚔️ 대전 시작!","⚔️ Start Duel!"],["← 시작화면","← Home"],
@@ -4757,8 +4768,8 @@ var TRN=[
 ["취소","Cancel"],
 ["내 차례!","Your turn!"],["상대 차례...","Rival's turn..."],["대전 종료","Duel over"],
 ["상대의 차례를 기다리는 중...","Waiting for the rival's turn..."],
-["🎰 SPIN을 눌러 펫을 소환하세요!","🎰 Press SPIN to summon a pet!"],
-["SPIN을 누르면 펫이 소환되고 스킬이 열려요","Press SPIN to summon a pet and unlock skills"],
+["✨ 소환을 눌러 펫을 소환하세요!","✨ Press DRAW to summon a pet!"],
+["소환을 누르면 펫이 소환되고 스킬이 열려요","Press DRAW to summon a pet and unlock skills"],
 ["소환! 스킬을 골라 공격!"," summoned! Pick a skill to attack!"],
 ["펫 없음","No pet"],["도전자","Challenger"],["방장","Host"],["상대 트레이너","Rival Trainer"],["온라인","Online"],
 ["견습 트레이너 뭉치","Rookie Trainer Mongchi"],["베테랑 트레이너 여울","Veteran Trainer Yeoul"],["대장 트레이너 용왕","Master Trainer Yongwang"],
@@ -4773,10 +4784,10 @@ var TRN=[
 ["상대의 재대결 요청!","The rival wants a rematch!"],["재대결을 기다리는 중...","Waiting for a rematch..."],
 ["상대를 이겼어요!","You defeated the rival!"],["아쉬워요! 다시 도전해 봐요.","Too bad! Try again."],
 ["을(를) 물리쳤어요!"," defeated!"],
-["🎰 상대가 슬롯을 돌리는 중...","🎰 The rival is spinning the slot..."],
-["🎰 상대의 ","🎰 Rival's "],[" 소환!"," summoned!"],
-["🎰 방 코드: ","🎰 Room code: "],
-["이(가) 슬롯을 돌리는 중..."," is spinning the slot..."],
+["✨ 상대가 소환 릴을 돌리는 중...","✨ The rival is turning the summon reel..."],
+["✨ 상대의 ","✨ Rival's "],[" 소환!"," summoned!"],
+["✨ 방 코드: ","✨ Room code: "],
+["이(가) 소환 릴을 돌리는 중..."," is turning the summon reel..."],
 ["은(는) 기절해서 움직이지 못했어요!"," is stunned and can't move!"],
 ["기절! 이번 턴을 건너뜁니다","Stunned! Skipping this turn"],
 ["상대가 기절해서 턴을 건너뜁니다","Rival is stunned and skips the turn"],
@@ -4886,7 +4897,8 @@ function duelUI(){
   if(sb){
     var canSpin=!D.over&&!D.busy&&myTurn&&!D.spun&&D.on&&!D.upOpen;
     sb.disabled=!canSpin;
-    sb.textContent=D.spun&&!D.over?"SPIN ✓":"SPIN";
+    var koD=(typeof curLang==="undefined"||curLang==="ko");
+    sb.textContent=koD?(D.spun&&!D.over?"소환 ✓":"소환"):(D.spun&&!D.over?"DRAW ✓":"DRAW");
   }
   var box=$("dSkills");
   if(box){
@@ -4905,7 +4917,7 @@ function duelUI(){
         box.appendChild(b);
       });
     } else {
-      box.innerHTML='<div class="duelHint">SPIN을 누르면 펫이 소환되고 스킬이 열려요</div>';
+      box.innerHTML='<div class="duelHint">소환을 누르면 펫이 소환되고 스킬이 열려요</div>';
     }
   }
   dupRefresh();
@@ -4990,7 +5002,7 @@ function duelLoop(){
     } else {
       var sym=D.foeSpin.sym; D.foeSpin=null; D.animSym=null;
       D.foe.pet={sym:sym,rar:RARS[sym]};
-      if(D.mode==="net")logDuel("🎰 상대의 "+petName(D.foe.pet)+" 소환!");
+      if(D.mode==="net")logDuel("✨ 상대의 "+petName(D.foe.pet)+" 소환!");
       try{ if(typeof sfxGood==="function")sfxGood(); }catch(e){}
       duelUI();
     }
@@ -5069,7 +5081,7 @@ function duelSwitchTurn(){
     else aiTurn();
   } else {
     if(duelMyTurn()&&D.me.stun>0)duelStunSkip();
-    else if(duelMyTurn())logDuel("🎰 SPIN을 눌러 펫을 소환하세요!");
+    else if(duelMyTurn())logDuel("✨ 소환을 눌러 펫을 소환하세요!");
     else logDuel("상대의 차례를 기다리는 중...");
   }
 }
@@ -5110,7 +5122,7 @@ function duelTick(){
   }
 }
 
-/* ---------- 내 스핀 · 스킬 선택 ---------- */
+/* ---------- 내 소환 · 스킬 선택 ---------- */
 function duelReelAnim(fin){
   return new Promise(function(res){
     var cvs=[].slice.call(document.querySelectorAll("#dReels .dReel canvas"));
@@ -5136,7 +5148,7 @@ async function duelSpin(){
   var pet={sym:sym,rar:RARS[sym]}; try{DEX_FN(sym);}catch(e){}
   D.me.pet=pet; D.busy=false;
   try{ if(typeof sfxGood==="function")sfxGood(); }catch(e){}
-  logDuel("🎰 "+petName(pet)+" 소환! 스킬을 골라 공격!");
+  logDuel("✨ "+petName(pet)+" 소환! 스킬을 골라 공격!");
   if(D.mode==="net"){ D.seq++; netSend({t:"spin",side:NET.role,seq:D.seq,sym:sym}); }
   duelUI();
 }
@@ -5182,13 +5194,13 @@ async function aiTurn(){
     await sleep(650); if(tok!==D.tok||D.over||!D.on)return;
     duelSwitchTurn(); return;
   }
-  logDuel("🎰 "+D.foe.name+"이(가) 슬롯을 돌리는 중...");
+  logDuel("✨ "+D.foe.name+"이(가) 소환 릴을 돌리는 중...");
   var pet=duelRollPet();
   foeSpinStart(pet.sym,700);
   await sleep(760); if(tok!==D.tok||D.over||!D.on)return;
   D.foe.pet=pet; D.animSym=null; D.foeSpin=null;
   try{ if(typeof sfxGood==="function")sfxGood(); }catch(e){}
-  logDuel("🎰 "+D.foe.name+"의 "+petName(pet)+" 소환!"); duelUI();
+  logDuel("✨ "+D.foe.name+"의 "+petName(pet)+" 소환!"); duelUI();
   await sleep(420); if(tok!==D.tok||D.over||!D.on)return;
 
   var sk=PETS[pet.sym].sk;
@@ -5290,7 +5302,7 @@ function dupTake(k){
   var L=D.upLv[k];
   if(k==="luk"){
     toast(dupLang("⬆️ 행운 업그레이드 Lv"+L+" · 고등급 펫 확률 +"+(5*L)+"%p","⬆️ Luck Upgrade Lv"+L+" · Higher-grade pet chance +"+(5*L)+"%p"));
-    logDuel(dupLang("⬆️ 행운 업그레이드 Lv"+L+" — 이번 대전 SPIN 고등급 펫 확률 +"+(5*L)+"%p","⬆️ Luck Upgrade Lv"+L+" — Higher-grade pet chance +"+(5*L)+"%p on your SPINs"));
+    logDuel(dupLang("⬆️ 행운 업그레이드 Lv"+L+" — 이번 대전 소환 고등급 펫 확률 +"+(5*L)+"%p","⬆️ Luck Upgrade Lv"+L+" — Higher-grade pet chance +"+(5*L)+"%p on your DRAWs"));
   }else if(k==="crit"){
     toast(dupLang("⬆️ 치명타 업그레이드 Lv"+L+" · 치명타 확률 +"+(10*L)+"%","⬆️ Crit Upgrade Lv"+L+" · Crit chance +"+(10*L)+"%"));
     logDuel(dupLang("⬆️ 치명타 업그레이드 Lv"+L+" — 치명타 확률 +"+(10*L)+"%, 치명타 피해 +"+(20*L)+"%","⬆️ Crit Upgrade Lv"+L+" — Crit chance +"+(10*L)+"%, Crit damage +"+(20*L)+"%"));
@@ -5399,7 +5411,7 @@ function duelStart(mode,opt){
   $("dRes").classList.remove("on");
   scr("sDuel"); try{ bgm(tr.id==="hard"?"boss":"battle"); }catch(e){}
   initDuelAvatars(); resetReels(); duelUI(); startDuelLoop();
-  logDuel("🎰 SPIN을 눌러 펫을 소환하세요!");
+  logDuel("✨ 소환을 눌러 펫을 소환하세요!");
 }
 function duelLeave(){
   if(D.upOpen)dupClose();
@@ -5723,7 +5735,7 @@ function startOnlineDuel(){
   $("dRes").classList.remove("on");
   scr("sDuel"); try{ bgm("battle"); }catch(e){}
   initDuelAvatars(); resetReels(); duelUI(); startDuelLoop();
-  logDuel(duelMyTurn()?"🎰 SPIN을 눌러 펫을 소환하세요!":"상대의 차례를 기다리는 중...");
+  logDuel(duelMyTurn()?"✨ 소환을 눌러 펫을 소환하세요!":"상대의 차례를 기다리는 중...");
   startHeartbeat();
   if(duelMyTurn()&&D.me.stun>0)duelStunSkip();
 }
@@ -5792,7 +5804,7 @@ function netApplySpin(m){
   if(D.over||!D.on)return;
   var sym=m.sym|0; if(!(sym>=0&&sym<PETS.length))return;
   D.foeSpin={end:Date.now()+650,sym:sym};
-  logDuel("🎰 상대가 슬롯을 돌리는 중...");
+  logDuel("✨ 상대가 소환 릴을 돌리는 중...");
   duelUI();
 }
 function netApplySkill(m){
@@ -5892,7 +5904,7 @@ function applyReset(){
   D.me.shield=0; D.foe.shield=0; D.me.stun=0; D.foe.stun=0; D.me.cds={}; D.foe.cds={};
   $("dRes").classList.remove("on");
   resetReels();
-  logDuel(D.turn===D.net.role?"🎰 SPIN을 눌러 펫을 소환하세요!":"상대의 차례를 기다리는 중...");
+  logDuel(D.turn===D.net.role?"✨ 소환을 눌러 펫을 소환하세요!":"상대의 차례를 기다리는 중...");
   duelUI();
 }
 function hostSendReset(){
@@ -6469,7 +6481,7 @@ window.__DUEL={
     if(DEV.inv&&G){G.hp=G.max;hud();busy2=false;if(G.gl&&inBattle())btns();return}
     return _die.apply(this,arguments);
   };
-  /* 잭팟: 다음 rollRar 1회를 전설(등급 3)로 고정 */
+  /* 전설 확정: 다음 rollRar 1회를 전설(등급 3)로 고정 */
   const _rollRar=rollRar;
   rollRar=function(){if(DEV.jackpot){DEV.jackpot=false;return 3}return _rollRar.apply(this,arguments)};
   /* 무적 중에는 매 틱 HP를 가득 채워 HUD도 어긋나지 않게 */
@@ -6489,7 +6501,7 @@ window.__DUEL={
       '<button id="devClose" aria-label="닫기">✕</button>'+
     '</div>'+
     '<div class="dbody">'+
-      '<p class="dnote">저장 키 <b>slotdev_*</b> 로 일반 게임과 분리 · 광고(AdSense) 없음 · <b>index.html</b> 의 포·도감·업그레이드는 그대로예요.</p>'+
+      '<p class="dnote">저장 데이터는 일반 게임과 분리 · 광고(AdSense) 없음 · <b>index.html</b> 의 포·도감·업그레이드는 그대로예요.</p>'+
       '<div class="dsec">💰 재화 &amp; 해금</div>'+
       '<div class="dgrid">'+
         '<button class="dbtn" data-dev="po100">+100 포</button>'+
@@ -6500,14 +6512,14 @@ window.__DUEL={
         '<button class="dbtn wide" data-dev="maxup">모든 업그레이드 MAX</button>'+
         '<button class="dbtn wide warn" data-dev="reset">우편함/세이브 초기화</button>'+
       '</div>'+
-      '<div class="dsec">⚔ 전투 / 슬롯 테스트 <span style="color:#5c7b93;font-weight:400">(게임 중)</span></div>'+
+      '<div class="dsec">⚔ 전투 / 소환 테스트 <span style="color:#5c7b93;font-weight:400">(게임 중)</span></div>'+
       '<div class="dgrid">'+
         '<button class="dbtn wide" id="devInv">무적(체력 무한): OFF</button>'+
         '<button class="dbtn" data-dev="kill">즉시 적 처치</button>'+
         '<button class="dbtn" data-dev="next">다음 웨이브 +1</button>'+
         '<button class="dbtn wide" data-dev="boss">보스 웨이브 바로 가기</button>'+
         '<button class="dbtn" data-dev="cd">쿨타임 초기화</button>'+
-        '<button class="dbtn" data-dev="jackpot">즉시 3매치(잭팟)</button>'+
+        '<button class="dbtn" data-dev="jackpot">즉시 전설 소환</button>'+
         '<button class="dbtn wide" data-dev="quick">🎮 테스트 전투 시작</button>'+
       '</div>'+
       '<div class="dsec">📊 실시간 디버그 HUD</div>'+
@@ -6574,7 +6586,7 @@ window.__DUEL={
       try{hud();upRefresh();renderBar();if(inBattle()&&G.gl)btns()}catch(e){}
     }
     try{if(curScr==="sUp")openUpgrade();else if(curScr==="sShop")openShop(shopTab)}catch(e){}
-    devLog("무기 전부 Lv5 · 무기 3슬롯 · 어빌리티 "+META.abOwned.length+"종 보유/"+META.loadout.length+"개 장착 · 물약 9개씩 · 웨이브 업그레이드 Lv10"+(G?" (장착 어빌리티는 다음 모험부터)" : ""));
+    devLog("무기 전부 Lv5 · 무기 3칸 · 어빌리티 "+META.abOwned.length+"종 보유/"+META.loadout.length+"개 장착 · 물약 9개씩 · 웨이브 업그레이드 Lv10"+(G?" (장착 어빌리티는 다음 모험부터)" : ""));
   }
 
   /* ---------- 세이브 초기화 (dev 키만) ---------- */
@@ -6583,7 +6595,7 @@ window.__DUEL={
     if(Date.now()>armedReset){
       armedReset=Date.now()+4000;
       if(btn)btn.classList.add("arm");
-      devLog("한 번 더 누르면 이 판의 저장 데이터(slotdev_*)를 모두 지우고 새로고침합니다.");
+      devLog("한 번 더 누르면 이 판의 저장 데이터를 모두 지우고 새로고침합니다.");
       setTimeout(()=>{if(btn)btn.classList.remove("arm")},4000);
       return;
     }
@@ -6629,11 +6641,11 @@ window.__DUEL={
     busy2=false;
     try{spinBtnSync()}catch(e){}
     if(inBattle()&&G.gl)btns();
-    devLog("스킬·무기·스핀 쿨타임 초기화");
+    devLog("스킬·무기·소환 쿨타임 초기화");
   }
   function jackpot(){
     if(!G)return devLog("먼저 게임을 시작하세요");
-    if(busy)return devLog("이미 스핀 중이에요");
+    if(busy)return devLog("이미 소환 중이에요");
     try{
       if(curScr!=="sSlot"){G.chestNext=0;G.isChest=0;openSlot(!!(G.first&&!G.spun))}
       if(!(G.first&&!G.spun)&&(G.gold||0)<SPIN){G.gold=(G.gold||0)+SPIN;META.gold=G.gold;metaSave()}
@@ -6642,7 +6654,7 @@ window.__DUEL={
       spinBtnSync();
       const b=D("spin");
       if(b){b.disabled=false;b.click()}
-      devLog("잭팟 스핀! 다음 스핀은 전설 등급 확정");
+      devLog("전설 확정! 다음 소환은 전설 등급");
     }catch(e){DEV.jackpot=false;devLog("오류: "+e.message)}
   }
   function quickBattle(){
